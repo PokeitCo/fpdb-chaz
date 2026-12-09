@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Stars-format hand histories written by other sites.
 
-Sisal, Chico, Betfair, RedDragon, IgnitionCasino and SwCPoker write hand
+Sisal, Chico, Betfair, RedDragon, IgnitionCasino, SwCPoker and PokerBROS write hand
 histories in PokerStars format with their own name in place of 'PokerStars'.
 PokerStarsToFpdb must recognise them, read the game type, and file them under
 the right site. The headers below are the first lines of the anonymised
@@ -86,6 +86,14 @@ def test_ignition_anonymous_table():
 
 def test_swcpoker_named_tournament():
     _check(*CASES[6])
+
+
+def test_pokerbros_uppercase():
+    # Newer PokerBros clients write 'PokerBROS Hand #'; same site as 'PokerBros Hand #'.
+    _check(u"PokerBROS Hand #1000000000014: 5 Card Omaha Pot Limit (\xa55/\xa510 CNY) - 2023/12/02 23:14:23 UTC\n"
+           u"Table 'ClubId:88888,Table:PBRS_88888_10000014' 6-max Seat #3 is the button",
+           {'type': 'ring', 'base': 'hold', 'category': '5_omahahi', 'limitType': 'pl', 'sb': '5', 'bb': '10', 'currency': 'CNY'},
+           'PokerBros', 29)
 
 
 def test_betonline_still_betonline():
