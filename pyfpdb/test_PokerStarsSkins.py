@@ -107,7 +107,7 @@ def test_site_does_not_stick_to_next_hand():
 
 
 def test_plain_pokerstars_still_pokerstars():
-    _check(u"PokerStars Hand #250019213416: Hold'em No Limit ($0.05/$0.10 USD) - 2024/01/01 12:00:00 ET\n"
+    _check(u"PokerStars Hand #100000000031: Hold'em No Limit ($0.05/$0.10 USD) - 2024/01/01 12:00:00 ET\n"
            u"Table 'Test' 6-max Seat #1 is the button",
            {'type': 'ring', 'limitType': 'nl', 'sb': '0.05', 'bb': '0.10', 'currency': 'USD'},
            'PokerStars', 2)
