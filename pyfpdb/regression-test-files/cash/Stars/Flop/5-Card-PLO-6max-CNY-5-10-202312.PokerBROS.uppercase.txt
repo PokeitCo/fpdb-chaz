@@ -1,5 +1,5 @@
-PokerBROS Hand #1000000000014: 5 Card Omaha Pot Limit (¥5/¥10 CNY) - 2023/12/02 23:14:23 UTC
-Table 'ClubId:88888,Table:PBRS_88888_10000014' 6-max Seat #3 is the button
+PokerBROS Hand #2944723700173: 5 Card Omaha Pot Limit (¥5/¥10 CNY) - 2023/12/11 23:55:23 UTC
+Table 'ClubId:88888,Table:PBRS_88888_29447237' 6-max Seat #3 is the button
 Seat 1: Hero (¥1708.93 in chips)
 Seat 2: Player0 (¥2194.92 in chips)
 Seat 3: Player1 (¥3721.64 in chips)
@@ -47,4 +47,4 @@ Seat 3: Player1 (button) folded on the Flop
 Seat 4: Player2 (small blind) folded before Flop
 Seat 5: Player3 (big blind) showed [8h 2s 2d Js Kd]
 Seat 6: Player4 folded before Flop (didn't bet)
-Hand ended at 2023/12/02 23:16:24
+Hand ended at 2023/12/11 23:57:24

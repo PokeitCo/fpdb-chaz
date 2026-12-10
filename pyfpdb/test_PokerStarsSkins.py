@@ -20,32 +20,32 @@ config = Configuration.Config(file="HUD_config.test.xml")
 # siteId 2 is PokerStars: sites with no Sites row import as PokerStars, as MPLPoker does.
 # Chico is BetOnline's network, so it files under BetOnline (19) like 'BetOnline Hand #'.
 CASES = (
-    (u"Sisal Hand #100000000002: Hold'em No Limit (€0.25/€0.50 EUR) [ADM ID: M0000000000000PS] - 2026/10/02 15:50:42 CET [2026/10/02 9:50:42 ET]\n"
-     u"Table 'Testa I' 6-max Seat #3 is the button",
+    (u"Sisal Hand #262282300593: Hold'em No Limit (\u20ac0.25/\u20ac0.50 EUR) [ADM ID: M66A43049B2C4EPS] - 2026/10/03 15:13:42 CET [2026/10/03 9:13:42 ET]\n"
+     u"Table 'Lupus V' 6-max Seat #3 is the button",
      {'type': 'ring', 'base': 'hold', 'category': 'holdem', 'limitType': 'nl', 'sb': '0.25', 'bb': '0.50', 'currency': 'EUR'},
      'PokerStars', 2),
-    (u"RedDragon Hand #100000003: Hold'em No Limit ($1/$2 USD) - 2025/07/02 02:42:12 UTC\n"
-     u"Table 'MasaCash1000004' 9-max Seat #2 is the button",
+    (u"RedDragon Hand #973188867: Hold'em No Limit ($1/$2 USD) - 2025/07/05 02:05:12 UTC\n"
+     u"Table 'MasaCash6169490' 9-max Seat #2 is the button",
      {'type': 'ring', 'base': 'hold', 'category': 'holdem', 'limitType': 'nl', 'sb': '1', 'bb': '2', 'currency': 'USD'},
      'PokerStars', 2),
-    (u"PokerStars Hand #100000000001: Hold'em No Limit (\xa50.10/\xa50.20 RMB) - 2022/07/02 17:54:36 UTC\n"
-     u"Table 'SPMA_10000_1000001' 6-max Seat #4 is the button",
+    (u"PokerStars Hand #606006400283: Hold'em No Limit (\xa50.10/\xa50.20 RMB) - 2022/07/12 17:17:36 UTC\n"
+     u"Table 'SPMA_14625_6060064' 6-max Seat #4 is the button",
      {'type': 'ring', 'base': 'hold', 'category': 'holdem', 'limitType': 'nl', 'sb': '0.10', 'bb': '0.20', 'currency': 'CNY'},
      'PokerStars', 2),
-    (u"Chico Hand #1000000008: Tournament #200000009, $50+$5 USD Hold'em No Limit - Level (600000/1200000 - Ante 150000) - 2026/11/02 3:18:48 UTC\n"
-     u"Table 'CHC_200000009 3' 8-max Seat #7 is the button",
+    (u"Chico Hand #1688900985: Tournament #242256415, $50+$5 USD Hold'em No Limit - Level (600000/1200000 - Ante 150000) - 2026/11/09 2:41:48 UTC\n"
+     u"Table 'CHC_242256415 3' 8-max Seat #7 is the button",
      {'type': 'tour', 'base': 'hold', 'category': 'holdem', 'limitType': 'nl', 'sb': '600000', 'bb': '1200000', 'currency': 'T$'},
      'BetOnline', 19),
-    (u"Betfair Hand #100000000010: Tournament #2000000011, $0.98+$0.12 USD Hold'em No Limit - Level XXVI (1800/3600) - 2026/10/02 4:55:50 WET [2026/10/01 23:55:50 ET]\n"
-     u"Table '2000000011 4' 9-max Seat #6 is the button",
+    (u"Betfair Hand #262352115442: Tournament #4037821494, $0.98+$0.12 USD Hold'em No Limit - Level XXVI (1800/3600) - 2026/10/10 4:18:50 WET [2026/10/09 23:18:50 ET]\n"
+     u"Table '4037821494 4' 9-max Seat #6 is the button",
      {'type': 'tour', 'base': 'hold', 'category': 'holdem', 'limitType': 'nl', 'sb': '1800', 'bb': '3600', 'currency': 'T$'},
      'Betfair', 7),
-    (u"IgnitionCasino Hand #1000000012: Tournament #20000000013, $27+$3 USD Hold'em No Limit Anonymous - Level (75/150) - 2025/06/02 19:46:07 UTC\n"
-     u"Table 'IGN_20000000013 1' 9-max Seat #7 is the button",
+    (u"IgnitionCasino Hand #5181767512: Tournament #36421955982, $27+$3 USD Hold'em No Limit Anonymous - Level (75/150) - 2025/06/25 19:09:07 UTC\n"
+     u"Table 'IGN_36421955982 1' 9-max Seat #7 is the button",
      {'type': 'tour', 'base': 'hold', 'category': 'holdem', 'limitType': 'nl', 'sb': '75', 'bb': '150', 'currency': 'T$'},
      'Bovada', 21),
-    (u"SwCPoker Hand #100000005: Tournament (12-Game Freeroll [10 Chips])#200000006, 0+0 Hold'em No Limit - Level VII (25/50) - 2025/07/02 16:25:44 UTC\n"
-     u"Table '200000006 4'(300000007) 6-max Seat #2 is the button",
+    (u"SwCPoker Hand #266274898: Tournament (12-Game Freeroll [10 Chips])#266275731, 0+0 Hold'em No Limit - Level VII (25/50) - 2025/07/11 15:48:44 UTC\n"
+     u"Table '266275731 4'(266274724) 6-max Seat #2 is the button",
      {'type': 'tour', 'base': 'hold', 'category': 'holdem', 'limitType': 'nl', 'sb': '25', 'bb': '50', 'currency': 'T$'},
      'SealsWithClubs', 23),
 )
@@ -90,8 +90,8 @@ def test_swcpoker_named_tournament():
 
 def test_pokerbros_uppercase():
     # Newer PokerBros clients write 'PokerBROS Hand #'; same site as 'PokerBros Hand #'.
-    _check(u"PokerBROS Hand #1000000000014: 5 Card Omaha Pot Limit (\xa55/\xa510 CNY) - 2023/12/02 23:14:23 UTC\n"
-           u"Table 'ClubId:88888,Table:PBRS_88888_10000014' 6-max Seat #3 is the button",
+    _check(u"PokerBROS Hand #2944723700173: 5 Card Omaha Pot Limit (\xa55/\xa510 CNY) - 2023/12/11 23:55:23 UTC\n"
+           u"Table 'ClubId:88888,Table:PBRS_88888_29447237' 6-max Seat #3 is the button",
            {'type': 'ring', 'base': 'hold', 'category': '5_omahahi', 'limitType': 'pl', 'sb': '5', 'bb': '10', 'currency': 'CNY'},
            'PokerBros', 29)
 

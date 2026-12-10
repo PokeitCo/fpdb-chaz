@@ -1,5 +1,5 @@
-Sisal Hand #100000000002: Hold'em No Limit (€0.25/€0.50 EUR) [ADM ID: M0000000000000PS] - 2026/10/02 15:50:42 CET [2026/10/02 9:50:42 ET]
-Table 'Testa I' 6-max Seat #3 is the button
+Sisal Hand #262282300593: Hold'em No Limit (€0.25/€0.50 EUR) [ADM ID: M66A43049B2C4EPS] - 2026/10/03 15:13:42 CET [2026/10/03 9:13:42 ET]
+Table 'Lupus V' 6-max Seat #3 is the button
 Seat 5: Player0 (€57.90 in chips) is sitting out
 Seat 1: Player1 (€15.28 in chips)
 Seat 2: Player2 (€13.49 in chips)

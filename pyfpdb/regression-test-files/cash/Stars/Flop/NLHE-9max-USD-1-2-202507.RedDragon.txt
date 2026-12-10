@@ -1,5 +1,5 @@
-RedDragon Hand #100000003: Hold'em No Limit ($1/$2 USD) - 2025/07/02 02:42:12 UTC
-Table 'MasaCash1000004' 9-max Seat #2 is the button
+RedDragon Hand #973188867: Hold'em No Limit ($1/$2 USD) - 2025/07/05 02:05:12 UTC
+Table 'MasaCash6169490' 9-max Seat #2 is the button
 Seat 1: Hero ($494.3 in chips)
 Seat 2: Player0 ($1201.93 in chips)
 Seat 8: Player1 ($344.98 in chips)
