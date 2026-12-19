@@ -1,0 +1,53 @@
+Poker Hand #RC3966911438: Hold'em No Limit ($0.02/$0.05) - 2025/10/17 22:12:42
+Table '1' 6-max Seat #1 is the button
+Seat 1: Player5 ($11.56 in chips)
+Seat 2: Player3 ($5.33 in chips)
+Seat 3: Player4 ($10.95 in chips)
+Seat 4: Player1 ($17.33 in chips)
+Seat 5: Player2 ($6.6 in chips)
+Seat 6: Player0 ($7.81 in chips)
+Player3: posts small blind $0.02
+Player4: posts big blind $0.05
+*** HOLE CARDS ***
+Dealt to Player5 [9d 7d]
+Dealt to Player3 
+Dealt to Player4 
+Dealt to Player1 
+Dealt to Player2 
+Dealt to Player0 
+Player1: folds
+Player2: folds
+Player0: raises $0.08 to $0.13
+Player5: folds
+Player3: calls $0.11
+Player4: folds
+*** FIRST FLOP *** [7s Qh 6h]
+Player3: checks
+Player0: bets $0.16
+Player3: raises $0.48 to $0.64
+Player0: raises $0.9 to $1.54
+Player3: raises $1.12 to $2.66
+Player0: raises $5.02 to $7.68 and is all-in
+Player3: calls $2.54 and is all-in
+Uncalled bet ($2.48) returned to Player0
+Player0: shows [7h Kh] (a pair of Sevens)
+Player3: shows [6s 6d] (three of a kind, Sixes)
+*** FIRST TURN *** [7s Qh 6h] [4s]
+*** FIRST RIVER *** [7s Qh 6h 4s] [Qc]
+*** SECOND TURN *** [7s Qh 6h] [4d]
+*** SECOND RIVER *** [7s Qh 6h 4d] [6c]
+*** FIRST SHOWDOWN ***
+Player3 collected $5.25 from pot
+*** SECOND SHOWDOWN ***
+Player3 collected $5.25 from pot
+*** SUMMARY ***
+Total pot $10.71 | Rake $0.14 | Jackpot $0.07 | Bingo $0 | Fortune $0 | Tax $0
+Hand was run two times
+FIRST Board [7s Qh 6h 4s Qc]
+SECOND Board [4d 6c]
+Seat 1: Player5 (button) folded before Flop (didn't bet)
+Seat 2: Player3 (small blind) showed [6s 6d] and won ($5.25) with a full house, Sixes full of Queens, and won ($5.25)
+Seat 3: Player4 (big blind) folded before Flop
+Seat 4: Player1 folded before Flop (didn't bet)
+Seat 5: Player2 folded before Flop (didn't bet)
+Seat 6: Player0 showed [7h Kh] and lost with two pair, Queens and Sevens, and lost

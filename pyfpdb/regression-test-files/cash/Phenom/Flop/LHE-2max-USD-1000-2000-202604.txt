@@ -1,0 +1,32 @@
+Phenom Poker Hand #011f63cf2016: Hold'em Limit ($1000.00/$2000.00 USD) - 2026/04/16 01:34:29 ET
+Table 'Table 1' 6-max Seat #1 is the button
+Seat 1: Player0 ($227640.85 in chips)
+Seat 2: Player1 ($51239.15 in chips)
+Player0: posts small blind $1000.00
+Player1: posts big blind $2000.00
+*** HOLE CARDS ***
+Dealt to Player0 [3d 4c]
+Player1: raises $2000.00 to $4000.00
+Player0: calls $3000.00
+*** FLOP *** [3h 9s Qc]
+Player0: checks
+Player1: bets $2000.00
+Player0: raises $2000.00 to $4000.00
+Player1: calls $2000.00
+*** TURN *** [3h 9s Qc] [4h]
+Player0: bets $4000.00
+Player1: raises $4000.00 to $8000.00
+Player0: raises $4000.00 to $12000.00
+Player1: calls $4000.00
+*** RIVER *** [3h 9s Qc 4h] [7c]
+Player0: bets $4000.00
+Player1: calls $4000.00
+*** SHOW DOWN ***
+Player0: shows [3d 4c]
+Player1: shows [Qd Ac]
+Player0 collected $47995.00 from pot
+*** SUMMARY ***
+Total pot $48000.00 | Rake $5.00
+Board [3h 9s Qc 4h 7c]
+Seat 1: Player0 showed [3d 4c] and won with two pair, Fours and Threes
+Seat 2: Player1 showed [Qd Ac] and lost with a pair of Queens

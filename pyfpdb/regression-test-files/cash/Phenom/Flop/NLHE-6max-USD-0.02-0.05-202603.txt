@@ -1,0 +1,34 @@
+Phenom Poker Hand #abcae6d4d94b: Hold'em No Limit ($0.02/$0.05 USD) - 2026/03/15 20:53:43 ET
+Table 'Table 1' 6-max Seat #1 is the button
+Seat 1: Player2 ($5.61 in chips)
+Seat 2: Player1 ($7.29 in chips)
+Seat 3: Player3 ($12.38 in chips)
+Seat 4: Player0 ($4.16 in chips)
+Player2: posts small blind $0.02
+Player1: posts big blind $0.05
+*** HOLE CARDS ***
+Dealt to Player1 [Tc Ts]
+Player3: folds
+Player0: raises $0.20 to $0.25
+Player2: folds
+Player1: calls $0.20
+*** FLOP *** [4s Th 7c]
+Player1: checks
+Player0: bets $0.37
+Player1: calls $0.37
+*** TURN *** [4s Th 7c] [8d]
+Player1: checks
+Player0: bets $3.54 and is all-in
+Player1: calls $3.54
+*** RIVER *** [4s Th 7c 8d] [Kd]
+*** SHOW DOWN ***
+Player0: shows [Ad Ac]
+Player1: shows [Tc Ts]
+Player1 collected $8.34 from pot
+*** SUMMARY ***
+Total pot $8.34 | Rake $0.00
+Board [4s Th 7c 8d Kd]
+Seat 1: Player2 folded before Flop
+Seat 2: Player1 showed [Tc Ts] and won with three of a kind, Tens
+Seat 3: Player3 folded before Flop (didn't bet)
+Seat 4: Player0 showed [Ad Ac] and lost with a pair of Aces

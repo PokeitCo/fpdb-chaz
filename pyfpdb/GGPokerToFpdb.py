@@ -128,6 +128,7 @@ class GGPoker(HandHistoryConverter):
           (?P<CURRENCY>%(LS)s|)?
           (ante\s\d+,\s)?
           ((?P<SB>[,.0-9]+)/(%(LS)s)?(?P<BB>[,.0-9]+)|(?P<BUB>[,.0-9]+))
+          (\((?P<LEVELANTE>[,.0-9]+)\))?   # tournament level ante: Level28(8,000/16,000(2,000))
           (?P<CAP>\s-\s[%(LS)s]?(?P<CAPAMT>[,.0-9]+)\sCap\s-\s)?        # Optional Cap part
           \s?(?P<ISO>%(LEGAL_ISO)s)?
           \)                        # close paren of the stakes
@@ -465,6 +466,16 @@ class GGPoker(HandHistoryConverter):
                 hand.handText = ""
                 for i in discard_split:
                     hand.handText += i
+
+        # Run it twice from the flop or turn: GG labels the streets dealt once
+        # 'FIRST FLOP'/'FIRST TURN' too, and the betting on them sits there.
+        # A street with no SECOND run is shared by every board: read it as a
+        # normal street, so its actions count and only the later streets split.
+        if hand.gametype['base'] == 'hold':
+            for street in ('FLOP', 'TURN', 'RIVER'):
+                if ('*** FIRST %s ***' % street in hand.handText
+                        and '*** SECOND %s ***' % street not in hand.handText):
+                    hand.handText = hand.handText.replace('*** FIRST %s ***' % street, '*** %s ***' % street)
 
         # PREFLOP = ** Dealing down cards **
         # This re fails if,  say, river is missing; then we don't get the ** that starts the river.

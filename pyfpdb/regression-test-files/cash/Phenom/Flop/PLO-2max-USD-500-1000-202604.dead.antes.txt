@@ -1,0 +1,32 @@
+Phenom Poker Hand #105ad35072a6: Omaha Pot Limit ($500.00/$1000.00 USD) - 2026/04/16 00:23:55 ET
+Table 'Table 1' 6-max Seat #1 is the button
+Seat 1: Player0 ($40000.00 in chips)
+Seat 2: Player1 ($40000.00 in chips)
+Player0: posts the ante $500.00
+Player1: posts the ante $1000.00
+Player0: posts small blind $500.00
+Player1: posts big blind $1000.00
+*** HOLE CARDS ***
+Dealt to Player0 [4c Ks 5s Ah]
+Player1: checks
+Player0: raises $2000.00 to $3000.00
+Player1: calls $2000.00
+*** FLOP *** [Qd 6c 7s]
+Player0: checks
+Player1: bets $4946.70
+Player0: calls $4946.70
+*** TURN *** [Qd 6c 7s] [3c]
+Player0: checks
+Player1: bets $13041.30
+Player0: raises $18012.00 to $31053.30
+Player1: calls $18012.00 and is all-in
+*** RIVER *** [Qd 6c 7s 3c] [9h]
+*** SHOW DOWN ***
+Player0: shows [4c Ks 5s Ah]
+Player1: shows [6s 6d Ac 9d]
+Player0 collected $79495.00 from pot
+*** SUMMARY ***
+Total pot $79500.00 | Rake $5.00
+Board [Qd 6c 7s 3c 9h]
+Seat 1: Player0 showed [4c Ks 5s Ah] and won with a straight, Seven high
+Seat 2: Player1 showed [6s 6d Ac 9d] and lost with three of a kind, Sixes
