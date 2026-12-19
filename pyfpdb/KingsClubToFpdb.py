@@ -104,6 +104,7 @@ class KingsClub(HandHistoryConverter):
                               'Badacey' : ('draw','badacey'),
                              'Badeucey' : ('draw','badeucey'),
                          '2-7 Drawmaha' : ('draw','drawmaha'),
+                             'Drawmaha' : ('draw','drawmaha'),
                               'Captain' : ('draw','drawmaha')
                }
     mixes = {
@@ -124,9 +125,12 @@ class KingsClub(HandHistoryConverter):
     re_GameInfo     = re.compile(u"""
           \#(?P<HID>[0-9]+):\s+
           (?P<LIMIT>No\sLimit|Limit|Pot\sLimit)\s
-          (?P<GAME>Holdem|Short\sDeck\sHoldem|Razz|Seven\sCard\sStud|Seven\sCard\sStud\sHi\-Lo|Omaha|Omaha\s(5|6)\sCard|Omaha\sHi\-Lo|Badugi|2\-7\sTriple\sDraw|2\-7\sSingle\sDraw|5\sCard\sDraw|Big\sO|2\-7\sRazz|Badacey|Badeucey|A\-5\sTriple\sDraw|A\-5\sSingle\sDraw|2\-7\sDrawmaha|Captain)\s
+          (?P<GAME>Holdem|Short\sDeck\sHoldem|Razz|Seven\sCard\sStud|Seven\sCard\sStud\sHi\-Lo|Omaha|Omaha\s(5|6)\sCard|Omaha\sHi\-Lo|Badugi|2\-7\sTriple\sDraw|2\-7\sSingle\sDraw|5\sCard\sDraw|Big\sO|2\-7\sRazz|Badacey|Badeucey|A\-5\sTriple\sDraw|A\-5\sSingle\sDraw|2\-7\sDrawmaha|Drawmaha|Captain)\s
           \-\s(?P<SB>[,.0-9]+)/(?P<BB>[,.0-9]+)
         """ % substitutions, re.MULTILINE|re.VERBOSE)
+
+    # Games fpdb has no model for (scored in points, or not in Card.games): skipped, not errors
+    re_Unsupported  = re.compile(r"^\#[0-9]+:\s+((No\sLimit|Limit|Pot\sLimit)\s)?(Taiwanese|Super\sStud\sHi\-Lo|Ari|Dramadugi|Progressive\sOpen\sFace|Pineapple\sOpen\sFace(\s[0-9\-]+)?)\s\-", re.MULTILINE)
 
     re_PlayerInfo   = re.compile(u"""
           ^\s?Seat\s(?P<SEAT>[0-9]+):\s
@@ -243,6 +247,8 @@ class KingsClub(HandHistoryConverter):
         info = {}
         m = self.re_GameInfo.search(handText)
         if not m:
+            if self.re_Unsupported.search(handText):
+                raise FpdbHandSkipped(_("Unsupported game"))
             tmp = handText[0:200]
             log.error(_("KingsClubToFpdb.determineGameType: '%s'") % tmp)
             raise FpdbParseError
@@ -272,7 +278,8 @@ class KingsClub(HandHistoryConverter):
             info['split'] = False
             
         m3 = self.re_Table.search(handText)
-        if m3 and 'AOF' in m3.group('TABLE'):
+        # All-in-or-fold Omaha deals the flop before the action; AOF Holdem tables play normally
+        if m3 and 'AOF' in m3.group('TABLE') and info['category'] == 'omahahi':
             info['category'] = 'aof_omaha'
 
         if info['limitType'] == 'fl' and info['bb'] is not None:
@@ -659,6 +666,10 @@ class KingsClub(HandHistoryConverter):
             else:
                 cards = [x for x in shows.group('CARDS').split(' ') if x != 'X']
                 hand.addShownCards(cards, player, shown=True, mucked=False)
+        if runIt and 'DRAWTWO' in hand.holeStreets:
+            # Run it twice in a triple draw: DRAWTWO is already a real street, and fpdb has
+            # no room for a fifth set of hole cards, so keep the first run's cards only
+            runIt = False
         if runIt:
             hand.streetList += ['DRAWTWO']
             hand.allStreets += ['DRAWTWO']

@@ -1,0 +1,24 @@
+#73745853: Taiwanese - 40/pt
+2026-11-16 23:34:56
+Table 'Table' Seat 3 is the button
+Seat 2: Player1 (9,761.93)
+Seat 3: Player0 (6,047.62)
+Dealt to Player1: [Qh 4s 4h 8s 6h J1 6s]
+Dealt to Player0: [X X X X X X X]
+Player1 places [Qh] [8s J1] [4s 6h 4h 6s]
+Player0 places [Ah] [2h 2s] [7h 4d Jh J2]
+*** FLOP *** [Ts Qd 7d]
+*** TURN *** [Ts Qd 7d] [6c]
+*** RIVER *** [Ts Qd 7d 6c] [9s]
+*** BOARD 1 - FLOP *** [Ts Qd 7d]
+*** BOARD 2 - FLOP *** [5d 5c 7s]
+*** BOARD 1 - TURN *** [Ts Qd 7d] [6c]
+*** BOARD 2 - TURN *** [5d 5c 7s] [6d]
+*** BOARD 1 - RIVER *** [Ts Qd 7d 6c] [9s]
+*** BOARD 2 - RIVER *** [5d 5c 7s 6d] [8h]
+*** SUMMARY * **
+Seat 2: Player1 (9,681.93) -80
+Seat 3: Player0 (6,125.62) +78
+Rake 2
+
+
