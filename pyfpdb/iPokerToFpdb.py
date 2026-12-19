@@ -397,8 +397,9 @@ class iPoker(HandHistoryConverter):
                 hand.cashedOut = True
             if a.group('RAKE'):
                 rake += Decimal(self.clearMoneyString(a.group('RAKE')))
-        if hand.cashedOut and rake:
-            # The pot minus the winnings is not the rake when someone cashed out; use the rake iPoker reports
+        if hand.cashedOut:
+            # The pot minus the winnings is not the rake when someone cashed out (it can go
+            # negative); use the rake iPoker reports, 0 when no player has a rakeamount
             hand.rake = rake
                     
         if len(plist)<=1:
