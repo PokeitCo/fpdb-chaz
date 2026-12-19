@@ -25,11 +25,11 @@ CASES = (
      {'type': 'ring', 'base': 'hold', 'category': 'holdem', 'limitType': 'nl', 'sb': '0.25', 'bb': '0.50', 'currency': 'EUR'},
      'PokerStars', 2),
     (u"RedDragon Hand #973188867: Hold'em No Limit ($1/$2 USD) - 2025/07/05 02:05:12 UTC\n"
-     u"Table 'MasaCash6169490' 9-max Seat #2 is the button",
+     u"Table 'Table 1' 9-max Seat #2 is the button",
      {'type': 'ring', 'base': 'hold', 'category': 'holdem', 'limitType': 'nl', 'sb': '1', 'bb': '2', 'currency': 'USD'},
      'PokerStars', 2),
     (u"PokerStars Hand #606006400283: Hold'em No Limit (\xa50.10/\xa50.20 RMB) - 2022/07/12 17:17:36 UTC\n"
-     u"Table 'SPMA_14625_6060064' 6-max Seat #4 is the button",
+     u"Table 'Table 1' 6-max Seat #4 is the button",
      {'type': 'ring', 'base': 'hold', 'category': 'holdem', 'limitType': 'nl', 'sb': '0.10', 'bb': '0.20', 'currency': 'CNY'},
      'PokerStars', 2),
     (u"Chico Hand #1688900985: Tournament #242256415, $50+$5 USD Hold'em No Limit - Level (600000/1200000 - Ante 150000) - 2026/11/09 2:41:48 UTC\n"
@@ -91,7 +91,7 @@ def test_swcpoker_named_tournament():
 def test_pokerbros_uppercase():
     # Newer PokerBros clients write 'PokerBROS Hand #'; same site as 'PokerBros Hand #'.
     _check(u"PokerBROS Hand #2944723700173: 5 Card Omaha Pot Limit (\xa55/\xa510 CNY) - 2023/12/11 23:55:23 UTC\n"
-           u"Table 'ClubId:88888,Table:PBRS_88888_29447237' 6-max Seat #3 is the button",
+           u"Table 'Table 1' 6-max Seat #3 is the button",
            {'type': 'ring', 'base': 'hold', 'category': '5_omahahi', 'limitType': 'pl', 'sb': '5', 'bb': '10', 'currency': 'CNY'},
            'PokerBros', 29)
 
