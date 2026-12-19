@@ -883,7 +883,7 @@ class Database:
     # Sites added after customer databases were created. fillDefaultData() puts
     # them in a new database; get_sites() adds them to an existing one the first
     # time it connects, so a new site needs no change to each database by hand.
-    newSites = ((31, 'Phenom', 'PH'),)
+    newSites = ((31, 'Phenom', 'PH'), (32, 'RedDragon', 'RD'))
 
     def get_sites(self):
         self.cursor.execute("SELECT name,id FROM Sites")
