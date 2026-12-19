@@ -168,8 +168,8 @@ class iPoker(HandHistoryConverter):
     re_Buyin = re.compile(r"""(?P<BUYIN>[%(NUM)s]+)""" % substitutions, re.MULTILINE|re.VERBOSE)
     re_TotalBuyin  = re.compile(r"""(?P<BUYIN>(?P<BIAMT>[%(LS)s%(NUM)s]+)\s\+\s?(?P<BIRAKE>[%(LS)s%(NUM)s]+)?)""" % substitutions, re.MULTILINE|re.VERBOSE)
     re_HandInfo = re.compile(r'code="(?P<HID>[0-9]+)">\s*?<general>\s*?<startdate>(?P<DATETIME>[\.a-zA-Z-/: 0-9]+)</startdate>', re.MULTILINE)
-    re_PlayerInfo = re.compile(r'<player( (seat="(?P<SEAT>[0-9]+)"|name="%(PLYR)s"|chips="(%(LS)s)?(?P<CASH>[%(NUM)s]+)(%(LS)s)?"|dealer="(?P<BUTTONPOS>(0|1))"|win="(%(LS)s)?(?P<WIN>[%(NUM)s]+)(%(LS)s)?"|bet="(%(LS)s)?(?P<BET>[^"]+)(%(LS)s)?"|addon="\d*"|rebuy="\d*"|merge="\d*"|reg_code="[\d-]*"))+\s*/?>' % substitutions, re.MULTILINE)
-    re_Board = re.compile(r'<cards( (type="(?P<STREET>Flop|Turn|River)"|player=""))+>(?P<CARDS>.+?)</cards>', re.MULTILINE)
+    re_PlayerInfo = re.compile(r'<player( (seat="(?P<SEAT>[0-9]+)"|name="%(PLYR)s"|chips="(%(LS)s)?(?P<CASH>[%(NUM)s]+)(%(LS)s)?"|dealer="(?P<BUTTONPOS>(0|1))"|win="(%(LS)s)?(?P<WIN>[%(NUM)s]+)(%(LS)s)?"|bet="(%(LS)s)?(?P<BET>[^"]+)(%(LS)s)?"|addon="\d*"|rebuy="\d*"|merge="\d*"|reg_code="[\d-]*"|cashout="(?P<CASHOUT>\d+)"|rakeamount="(%(LS)s)?(?P<RAKE>[%(NUM)s]+)(%(LS)s)?"|(?!(seat|name|chips|dealer|win|bet)=)[a-z_0-9]+="[^"]*"))+\s*/?>' % substitutions, re.MULTILINE)
+    re_Board = re.compile(r'<cards( (type="(?P<STREET>Flop|Turn|River)"|player=""|board="board(?P<BOARD>\d+)"))+>(?P<CARDS>.+?)</cards>', re.MULTILINE)
     re_EndOfHand = re.compile(r'<round id="END_OF_GAME"', re.MULTILINE)
     re_Hero = re.compile(r'<nickname>(?P<HERO>.+)</nickname>', re.MULTILINE)
     re_HeroCards = re.compile(r'<cards( (type="(Pocket|Second\sStreet|Third\sStreet|Fourth\sStreet|Fifth\sStreet|Sixth\sStreet|River)"|player="%(PLYR)s"))+>(?P<CARDS>.+?)</cards>' % substitutions, re.MULTILINE)
@@ -385,12 +385,21 @@ class iPoker(HandHistoryConverter):
 
     def readPlayerStacks(self, hand):
         self.playerWinnings, plist = {}, {}
+        rake = Decimal(0)
         m = self.re_PlayerInfo.finditer(hand.handText)
         for a in m:
             ag = a.groupdict()
             plist[a.group('PNAME')] = [int(a.group('SEAT')), self.clearMoneyString(a.group('CASH')), self.clearMoneyString(a.group('WIN')), False]
             if a.group('BUTTONPOS') == '1':
                 hand.buttonpos = int(a.group('SEAT'))
+            # Cash Out: the player sold their all-in equity, so their win is not a share of the pot
+            if a.group('CASHOUT') == '1':
+                hand.cashedOut = True
+            if a.group('RAKE'):
+                rake += Decimal(self.clearMoneyString(a.group('RAKE')))
+        if hand.cashedOut and rake:
+            # The pot minus the winnings is not the rake when someone cashed out; use the rake iPoker reports
+            hand.rake = rake
                     
         if len(plist)<=1:
             # Hand cancelled
@@ -437,12 +446,18 @@ class iPoker(HandHistoryConverter):
 
     def readCommunityCards(self, hand, street):
         cards = []
-        m = self.re_Board.search(hand.streets[street])
-        if m:
+        found = list(self.re_Board.finditer(hand.streets[street]))
+        for m in found:
             cards = m.group('CARDS').strip().split(' ')
             cards = [c[1:].replace('10', 'T') + c[0].lower() for c in cards]
-            hand.setCommunityCards(street, cards)
-        else:
+            if m.group('BOARD'):
+                # Run it twice: <cards board="board1" ...> and board2 for each street run twice,
+                # stored as FLOP1/FLOP2 etc. like the PokerStars parser does
+                hand.setCommunityCards(street + m.group('BOARD'), cards)
+                hand.runItTimes = max(hand.runItTimes, int(m.group('BOARD')))
+            else:
+                hand.setCommunityCards(street, cards)
+        if not found:
             log.error(_("iPokerToFpdb.readCommunityCards: '%s'") % hand.handid)
             raise FpdbParseError
 
