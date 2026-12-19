@@ -17,7 +17,8 @@ import PokerStarsToFpdb
 config = Configuration.Config(file="HUD_config.test.xml")
 
 # (header, expected game info, expected sitename, expected siteId)
-# siteId 2 is PokerStars: sites with no Sites row import as PokerStars, as MPLPoker does.
+# siteId 2 is PokerStars: Sisal joined the PokerStars.it player pool, so it imports as PokerStars.
+# RedDragon is a separate room (own player pool), so it gets its own site, 32.
 # Chico is BetOnline's network, so it files under BetOnline (19) like 'BetOnline Hand #'.
 CASES = (
     (u"Sisal Hand #262282300593: Hold'em No Limit (\u20ac0.25/\u20ac0.50 EUR) [ADM ID: M66A43049B2C4EPS] - 2026/10/03 15:13:42 CET [2026/10/03 9:13:42 ET]\n"
@@ -27,7 +28,7 @@ CASES = (
     (u"RedDragon Hand #973188867: Hold'em No Limit ($1/$2 USD) - 2025/07/05 02:05:12 UTC\n"
      u"Table 'Table 1' 9-max Seat #2 is the button",
      {'type': 'ring', 'base': 'hold', 'category': 'holdem', 'limitType': 'nl', 'sb': '1', 'bb': '2', 'currency': 'USD'},
-     'PokerStars', 2),
+     'RedDragon', 32),
     (u"PokerStars Hand #606006400283: Hold'em No Limit (\xa50.10/\xa50.20 RMB) - 2022/07/12 17:17:36 UTC\n"
      u"Table 'Table 1' 6-max Seat #4 is the button",
      {'type': 'ring', 'base': 'hold', 'category': 'holdem', 'limitType': 'nl', 'sb': '0.10', 'bb': '0.20', 'currency': 'CNY'},
@@ -94,6 +95,11 @@ def test_pokerbros_uppercase():
            u"Table 'Table 1' 6-max Seat #3 is the button",
            {'type': 'ring', 'base': 'hold', 'category': '5_omahahi', 'limitType': 'pl', 'sb': '5', 'bb': '10', 'currency': 'CNY'},
            'PokerBros', 29)
+
+
+def test_reddragon_site_row_exists():
+    import Database
+    assert (32, 'RedDragon', 'RD') in Database.Database.newSites
 
 
 def test_betonline_still_betonline():
