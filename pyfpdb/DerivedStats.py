@@ -124,6 +124,15 @@ def _buildStatsInitializer():
 
 _INIT_STATS = _buildStatsInitializer()
 
+def inPath(hand):
+    """The hand's file name for a log line: a byte string with non-ASCII
+    characters (a curly apostrophe, say) would crash the formatting."""
+    path = hand.in_path
+    if isinstance(path, str):
+        path = path.decode('utf-8', 'replace')
+    return path
+
+
 class DerivedStats():
     def __init__(self):
         self.hands        = {}
@@ -340,7 +349,7 @@ class DerivedStats():
             try:
                 player_stats['startCards'] = calcStartCards(hand, player_name)
             except IndexError:
-                log.error("IndexError: string index out of range %s %s" % (hand.handid, hand.in_path))
+                log.error("IndexError: string index out of range %s %s" % (hand.handid, inPath(hand)))
 
         self.setPositions(hand)
         self.calcEffectiveStack(hand)
@@ -434,7 +443,7 @@ class DerivedStats():
                                             _cards = None
                                         self.handsstove.append( [hand.dbid_hands, hand.dbid_pids[pname], streetId, boardId, hl, rankId, value, _cards, 0] )
                                     except RuntimeError:
-                                        log.error("assembleHandsStove: error determining value and rank for hand %s %s" % (hand.handid, hand.in_path))
+                                        log.error("assembleHandsStove: error determining value and rank for hand %s %s" % (hand.handid, inPath(hand)))
                                         self.handsstove.append( [hand.dbid_hands, hand.dbid_pids[pname], streetId, boardId, 'n', 1, 0, None, 0] )
                             else:
                                 self.handsstove.append( [hand.dbid_hands, hand.dbid_pids[pname], streetId, boardId, 'n', 1, 0, None, 0] )
@@ -481,7 +490,7 @@ class DerivedStats():
                                 )
                                 equities = [e['ev'] for e in evs['eval']]
                             except RuntimeError:
-                                log.error("getAllInEV: error running poker_eval for hand %s %s" % (hand.handid, hand.in_path))
+                                log.error("getAllInEV: error running poker_eval for hand %s %s" % (hand.handid, inPath(hand)))
                                 equities = [1000]
                         else:
                             equities = [1000]
@@ -619,7 +628,7 @@ class DerivedStats():
                             win = pokereval.winners(game = evalgame, pockets = holecards, board = board)
                         except RuntimeError:
                             #log.error((evalgame, holecards, board))
-                            log.error("awardPots: error evaluating winners for hand %s %s" % (hand.handid, hand.in_path))
+                            log.error("awardPots: error evaluating winners for hand %s %s" % (hand.handid, inPath(hand)))
                             win = {}
                             win[hiLoKey[hilo][0]] = [0]
                     else:
@@ -700,7 +709,7 @@ class DerivedStats():
                         try:
                             win = pokereval.winners(game = evalgame, pockets = holecards, board = board)
                         except RuntimeError:
-                            log.error("assembleHandsPots: error evaluating winners for hand %s %s" % (hand.handid, hand.in_path))
+                            log.error("assembleHandsPots: error evaluating winners for hand %s %s" % (hand.handid, inPath(hand)))
                             win = {}
                             win[hiLoKey[hilo][0]] = [0]
                     else:

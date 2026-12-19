@@ -168,6 +168,7 @@ class Winning(HandHistoryConverter):
           \(?                            # open paren of the stakes
           (?P<CURRENCY>%(LS)s|)?
           ((?P<SB>[.0-9]+)/(%(LS)s)?(?P<BB>[.0-9]+))
+          (,\sAnte\s(%(LS)s)?(?P<ANTE>[.0-9]+))?   # stud: '$2.00/$4.00, Ante $0.50'
           \)?                        # close paren of the stakes
           \s?\-\s
           (?P<DATETIME>.*$)

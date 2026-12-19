@@ -112,7 +112,7 @@ class GGPoker(HandHistoryConverter):
     #Poker Hand #TM247771977: Tournament #5259595, Daily Special $250 Hold'em No Limit - Level2 (60/120) - 2020/06/02 19:17:33
     # Static regexes
     re_GameInfo     = re.compile(u"""
-          Poker\sHand\s\#[A-Z]{0,2}(?P<HID>[0-9]+):\s+
+          Poker\sHand\s\#([A-Z]{0,2}|ring_)(?P<HID>[0-9]+):\s+
           (\{.*\}\s+)?((?P<TOUR>((Zoom|Rush)\s)?(Tournament))\s\#                # open paren of tournament info
           (?P<TOURNO>\d+),\s
           # here's how I plan to use LS
@@ -153,7 +153,10 @@ class GGPoker(HandHistoryConverter):
           (Seat\s\#(?P<BUTTON>\d+)\sis\sthe\sbutton)?""", 
           re.MULTILINE|re.VERBOSE)
 
-    re_Identify     = re.compile(u'(?<!Coin)Poker\sHand\s\#[A-Z]{0,2}?\d+:')   # CoinPoker is not GG
+    re_Ring         = re.compile(u'^\s*Poker\sHand\s\#ring_')
+    re_TotalPot     = re.compile(u'^Total\spot\s%(CUR)s(?P<POT>[,.\d]+)' % substitutions, re.MULTILINE)
+    re_PLOCards     = re.compile(u'^Dealt\sto\s.+?\s\[(?P<CARDS>[^\]]+)\]', re.MULTILINE)
+    re_Identify     = re.compile(u'(?<!Coin)Poker\sHand\s\#([A-Z]{0,2}?|ring_)\d+:')   # CoinPoker is not GG; ring_: GG private tables
     re_SplitHands   = re.compile('(?:\s?\n){2,}')
     re_TailSplitHands   = re.compile('(\n\n\n+)')
     re_Button       = re.compile('Seat #(?P<BUTTON>\d+) is the button', re.MULTILINE)
@@ -270,6 +273,13 @@ class GGPoker(HandHistoryConverter):
             info['limitType'] = 'pl'
         if 'GAME' in mg:
             (info['base'], info['category']) = self.games[mg['GAME']]
+            if mg['GAME'] == 'PLO' and self.re_Ring.match(handText):
+                # 'Poker Hand #ring_' hands call their 5-card game 'PLO'. It is
+                # played hi/lo (Big O): the split pots in these hands match
+                # Omaha 8-or-better, not high only. So count the hero's cards.
+                d = self.re_PLOCards.search(handText)
+                if d and len(d.group('CARDS').split()) == 5:
+                    (info['base'], info['category']) = ('hold', '5_omaha8')
         if 'SB' in mg and mg['SB'] is not None:
             info['sb'] = self.clearMoneyString(mg['SB'])
         if 'BB' in mg and mg['BB'] is not None:
@@ -678,7 +688,10 @@ class GGPoker(HandHistoryConverter):
         i=0
         pre, post = hand.handText.split('*** SUMMARY ***')
         hand.cashedOut = self.re_CashedOut.search(pre) != None
-        if hand.runItTimes==0 and hand.cashedOut == False:
+        # 'Poker Hand #ring_' hands (GG private tables) write summary lines as
+        # 'Seat 1: Hero(big blind)won ($15) with': read their 'collected' lines instead
+        ring = self.re_Ring.match(hand.handText) is not None
+        if hand.runItTimes==0 and hand.cashedOut == False and not ring:
             for m in self.re_CollectPot.finditer(post):
                 pot = self.clearMoneyString(m.group('POT'))
                 hand.addCollectPot(player=m.group('PNAME'),pot=pot)
@@ -702,6 +715,68 @@ class GGPoker(HandHistoryConverter):
                     hand.rake += Decimal(m.group('JACKPOT'))
                 if m.group('BINGO'):
                     hand.rake += Decimal(m.group('BINGO'))
+
+    def processHand(self, handText):
+        if self.re_Ring.match(handText):
+            handText = self.ringToGG(handText)
+        return HandHistoryConverter.processHand(self, handText)
+
+    re_RunStreet = re.compile(u'^\*\*\* (FIRST|SECOND|THIRD) (FLOP|TURN|RIVER) \*\*\*')
+
+    def ringToGG(self, handText):
+        """'Poker Hand #ring_' hands deal an all-in run-out board by board in turn
+        (FIRST FLOP, SECOND FLOP, FIRST TURN, ...); GG writes each board in full
+        (FIRST FLOP, FIRST TURN, FIRST RIVER, SECOND FLOP, ...), which is what
+        markStreets reads. Reorder each block of run-out street lines."""
+        runs = {u'FIRST': 0, u'SECOND': 1, u'THIRD': 2}
+        streets = {u'FLOP': 0, u'TURN': 1, u'RIVER': 2}
+        lines, out, block = handText.split(u'\n'), [], []
+        def key(line):
+            m = self.re_RunStreet.match(line)
+            return (runs[m.group(1)], streets[m.group(2)])
+        for line in lines:
+            if self.re_RunStreet.match(line):
+                block.append(line)
+                continue
+            out.extend(sorted(block, key=key))
+            block = []
+            out.append(line)
+        out.extend(sorted(block, key=key))
+        return u'\n'.join(out).replace(u'Hand was run two timesFIRST', u'Hand was run two times\nFIRST').replace(u'Hand was run three timesFIRST', u'Hand was run three times\nFIRST')
+
+    def getRake(self, hand):
+        """'Poker Hand #ring_' hands do not always hand back a bet nobody called:
+        in a walk the big blind 'collected' both blinds and there is no 'Uncalled
+        bet' line. When the collected amounts add up to the hand's total pot, put
+        back in the pot what fpdb returned as uncalled."""
+        if (self.re_Ring.match(hand.handText) and hand.totalcollected > hand.totalpot
+                and 'Uncalled bet' not in hand.handText):
+            m = self.re_TotalPot.search(hand.handText)
+            if m and Decimal(self.clearMoneyString(m.group('POT'))) == hand.totalcollected:
+                kept = hand.totalcollected - hand.totalpot
+                for player in sorted(hand.pot.returned):
+                    back = min(hand.pot.returned[player], kept)
+                    if back > 0:
+                        hand.pot.returned[player] -= back
+                        hand.pot.committed[player] += back
+                        kept -= back
+                if kept == 0:
+                    hand.totalpot = hand.totalcollected
+                    self.sidePots(hand.pot)
+        HandHistoryConverter.getRake(self, hand)
+
+    @staticmethod
+    def sidePots(pot):
+        """Work out the side pots again, as Pot.end() does."""
+        pots, commits = [], sorted([(v, k) for (k, v) in pot.committed.items() if v > 0])
+        while commits:
+            live = [(v, k) for (v, k) in commits if k in pot.contenders]
+            if not live:
+                break
+            v1 = live[0][0]
+            pots.append((sum([min(v, v1) for (v, k) in commits]), set(k for (v, k) in commits if k in pot.contenders)))
+            commits = [(v - v1, k) for (v, k) in commits if v - v1 > 0]
+        pot.pots = pots
 
     def readShownCards(self,hand):                
         for m in self.re_ShownCards.finditer(hand.handText):
