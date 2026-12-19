@@ -67,9 +67,15 @@ players = []
 for a in m:
     players = players + [a.group('PNAME')]
 
+# The hero's name can appear in a file header even in hands they sat out of
+re_Hero = getattr(hhc, 're_Hero', None)
+if re_Hero is not None:
+    players = players + [h.group('HERO') for h in re_Hero.finditer(filecontents)]
+
 uniq = set(players)
 
-for i, name in enumerate(uniq):
+# Longest names first, so "Player 1" cannot rewrite part of "Player 10"
+for i, name in enumerate(sorted(uniq, key=lambda n: (-len(n), n))):
     filecontents = filecontents.replace(name, 'Player%d' %i)
 
 print(filecontents.encode('utf-8'))

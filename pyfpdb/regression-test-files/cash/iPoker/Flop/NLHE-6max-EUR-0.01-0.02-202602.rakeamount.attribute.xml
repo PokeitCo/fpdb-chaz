@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<session sessioncode="8567743094">
+ <general>
+  <client_version>25.9.1.20</client_version>
+  <mode>real</mode>
+  <gametype>Holdem NL €0.01/€0.02</gametype>
+  <tablename>Table, 817770147</tablename>
+  <tablecurrency>EUR</tablecurrency>
+  <smallblind>€0.01</smallblind>
+  <bigblind>€0.02</bigblind>
+  <duration>00:01:00</duration>
+  <gamecount>1</gamecount>
+  <startdate>2026-02-10 20:36:38</startdate>
+  <currency>RON</currency>
+  <nickname>Player5</nickname>
+  <bets>€0</bets>
+  <wins>€0</wins>
+  <chipsin>€0</chipsin>
+  <chipsout>€0</chipsout>
+  <statuspoints>0.01</statuspoints>
+  <awardpoints>0.00</awardpoints>
+  <ipoints>0.01</ipoints>
+  <tablesize>6</tablesize>
+ </general>
+ <game gamecode="12036900056">
+  <general>
+   <startdate>2026-02-10 20:36:38</startdate>
+   <players>
+    <player bet="€0.02" chips="€2" dealer="0" name="Player1" seat="1" win="€0"/>
+    <player bet="€0.24" chips="€1.75" dealer="0" name="Player2" seat="3" win="€0"/>
+    <player bet="€0" chips="€2" dealer="0" name="Player3" seat="5" win="€0"/>
+    <player bet="€0" chips="€2" dealer="1" name="Player4" seat="8" win="€0"/>
+    <player bet="€0.49" chips="€2" dealer="0" name="Player0" rakeamount="€0.03" seat="10" win="€0.47"/>
+   </players>
+  </general>
+  <round no="0">
+   <action no="1" player="Player0" sum="€0.01" type="1"/>
+   <action no="2" player="Player1" sum="€0.02" type="2"/>
+  </round>
+  <round no="1">
+   <cards player="Player2" type="Pocket">X X</cards>
+   <action no="3" player="Player2" sum="€0.06" type="23"/>
+   <cards player="Player3" type="Pocket">X X</cards>
+   <action no="4" player="Player3" sum="€0" type="0"/>
+   <cards player="Player4" type="Pocket">X X</cards>
+   <action no="5" player="Player4" sum="€0" type="0"/>
+   <cards player="Player0" type="Pocket">X X</cards>
+   <action no="6" player="Player0" sum="€0.24" type="23"/>
+   <cards player="Player1" type="Pocket">X X</cards>
+   <action no="7" player="Player1" sum="€0" type="0"/>
+   <action no="8" player="Player2" sum="€0.18" type="3"/>
+  </round>
+  <round no="2">
+   <cards type="Flop">HK C5 C8</cards>
+   <action no="9" player="Player0" sum="€0.25" type="5"/>
+   <action no="10" player="Player2" sum="€0" type="0"/>
+  </round>
+ </game>
+</session>
+
