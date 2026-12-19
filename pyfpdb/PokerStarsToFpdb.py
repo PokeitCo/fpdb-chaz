@@ -346,6 +346,10 @@ class PokerStars(HandHistoryConverter):
                 # Chico is BetOnline's network (BetOnline, SportsBetting.ag, Tiger Gaming)
                 self.sitename = 'BetOnline'
                 self.siteId = 19
+            elif mg['SITE'] == 'RedDragon':
+                # Standalone Chinese-market room (own player pool); Stars-format HHs
+                self.sitename = 'RedDragon'
+                self.siteId = 32
             elif mg['SITE'] == 'Betfair':
                 # Betfair moved to the PokerStars platform; new HHs are Stars-format
                 self.sitename = 'Betfair'
@@ -358,8 +362,8 @@ class PokerStars(HandHistoryConverter):
                 # Seals With Clubs' current client writes Stars-format HHs
                 self.sitename = 'SealsWithClubs'
                 self.siteId = 23
-            # Sisal (PokerStars.it network) and RedDragon write exact PokerStars-format
-            # HHs and have no Sites row; like MPLPoker they import as PokerStars.
+            # Sisal moved its players onto the PokerStars.it network (Dec 2024) and writes
+            # exact PokerStars-format HHs, so it imports as PokerStars.
 
         if 'TOURNO' in mg and mg['TOURNO'] is None:
             info['type'] = 'ring'
