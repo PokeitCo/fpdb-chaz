@@ -869,6 +869,9 @@ class DerivedStats():
         # and right now i don't care - CG
 
         p_in = set([x[0] for x in hand.actions[hand.actionStreets[1]]])
+        if getattr(hand, 'pointsGame', False):
+            # Points games (Taiwanese, Open Face) have no actions: everyone plays to the end
+            p_in = set([x[1] for x in hand.players])
         #Add in players who were allin blind
         if hand.pot.pots:
             if len(hand.pot.pots[0][1])>1: 

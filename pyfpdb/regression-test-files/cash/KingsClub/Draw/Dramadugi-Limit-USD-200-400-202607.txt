@@ -1,0 +1,55 @@
+#71532590: Limit Dramadugi - 200/400
+2026-07-21 06:44:25
+Table 'Table' Seat 2 is the button
+Seat 1: Player2 (16,977)
+Seat 2: Player5 (2,990)
+Seat 3: Player1 (5,594)
+Seat 4: Player0 (9,726)
+Seat 5: Player4 (20,122.20)
+Seat 6: Player3 (13,581)
+Player2: posts ante 12
+Player5: posts ante 12
+Player1: posts ante 12
+Player0: posts ante 12
+Player4: posts ante 12
+Player3: posts ante 12
+Player1: posts the small blind 100
+Player0: posts the big blind 200
+Dealt to Player2: [X X X X X]
+Dealt to Player5: [X X X X X]
+Dealt to Player1: [X X X X X]
+Dealt to Player0: [7s Qd Js 2h 4h]
+Dealt to Player4: [X X X X X]
+Dealt to Player3: [X X X X X]
+Player4 folds
+Player3 folds
+Player2 raises to 400
+Player5 folds
+Player1 raises to 600
+Player0 folds
+Player2 calls 600
+*** FLOP *** [4s 2d 2c]
+Player1 bets 200
+Player2 calls 200
+Player1 draws 1
+Player2 draws 2
+*** TURN *** [4s 2d 2c] [Tc]
+Player1 bets 400
+Player2 calls 400
+*** RIVER *** [4s 2d 2c Tc] [6s]
+Player1 bets 400
+Player2 calls 400
+Player1 shows [2s Kc 3h 9d Qc]
+Player2 shows [5s 9s 8d 6h Ac]
+*** SUMMARY * **
+Seat 1: Player2 (17,093) +116
+Seat 2: Player5 (2,978) -12
+Seat 3: Player1 (5,710) +116
+Seat 4: Player0 (9,514) -212
+Seat 5: Player4 (20,110.20) -12
+Seat 6: Player3 (13,569) -12
+Rake 16
+Player2 wins (1,728) from pot
+Player1 wins (1,728) from pot
+
+

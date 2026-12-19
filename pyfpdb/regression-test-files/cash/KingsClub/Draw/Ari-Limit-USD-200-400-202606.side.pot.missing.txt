@@ -1,0 +1,64 @@
+#9838752: Limit Ari - 200/400
+2026-06-03 11:28:06
+Table 'Table' Seat 1 is the button
+Seat 1: Player1 (9,122.36)
+Seat 2: Player3 (17,949.81)
+Seat 3: Player4 (24,745.75)
+Seat 4: Player2 (1,081.37)
+Seat 5: Player0 (26,990.95)
+Player1: posts ante 33
+Player3: posts ante 33
+Player4: posts ante 33
+Player2: posts ante 33
+Player0: posts ante 33
+Player3: posts the small blind 100
+Player4: posts the big blind 200
+Dealt to Player1: [4s Jd 9d Ad 5d]
+Dealt to Player3: [X X X X X]
+Dealt to Player4: [X X X X X]
+Dealt to Player2: [X X X X X]
+Dealt to Player0: [X X X X X]
+*** 1ST FLOP CARD *** [5h]
+Player2 raises to 400
+Player0 raises to 600
+Player1 folds
+Player3 raises to 800
+Player4 calls 800
+Player2 calls 800
+Player0 calls 800
+Player3 draws 1
+Player4 draws 2
+Player2 draws 2
+Player0 draws 1
+Player3 bets 200
+Player4 calls 200
+Player2 raises to 248.37, and is all in
+Player0 calls 248.37
+Player3 calls 248.37
+Player4 calls 248.37
+Player3 stands pat
+Player4 draws 1
+Player2 draws 2
+Player0 draws 1
+Player3 bets 400
+Player4 calls 400
+Player0 calls 400
+Player3 stands pat
+Player4 draws 1
+Player2 draws 2
+Player0 draws 1
+Player3 bets 400
+Player4 folds
+Player0 folds
+Player3 shows [3s 6s 2c 4h 7s]
+Player2 shows [Tc Qs Qd 3d 5c]
+*** SUMMARY * **
+Seat 1: Player1 (9,089.36) -33
+Seat 2: Player3 (22,005.67) +4,055.86
+Seat 3: Player4 (23,264.38) -1,481.37
+Seat 4: Player2 (0) -1,081.37
+Seat 5: Player0 (25,509.58) -1,481.37
+Rake 21.25
+Player3 wins pot (4,337.23)
+
+

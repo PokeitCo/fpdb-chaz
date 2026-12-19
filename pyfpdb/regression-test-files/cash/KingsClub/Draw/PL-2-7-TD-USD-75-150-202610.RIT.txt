@@ -1,0 +1,63 @@
+#10311551: Pot Limit 2-7 Triple Draw - 75/150
+2026-10-08 03:59:14
+Table 'Table' Seat 4 is the button
+Seat 1: Player1 (15,000)
+Seat 2: Player4 (12,661)
+Seat 3: Player0 (6,231.50)
+Seat 4: Player2 (12,372)
+Seat 5: Player3 (12,608)
+Seat 6: Player5 (15,000)
+*** 1ST BETTING ROUND ***
+Player1: posts ante 50
+Player4: posts ante 50
+Player0: posts ante 50
+Player2: posts ante 50
+Player3: posts ante 50
+Player5: posts ante 50
+Player3: posts the small blind 75
+Player5: posts the big blind 150
+Dealt to Player1: [X X X X X]
+Dealt to Player4: [3s 4c Ts 5s 4d]
+Dealt to Player0: [X X X X X]
+Dealt to Player2: [X X X X X]
+Dealt to Player3: [X X X X X]
+Dealt to Player5: [X X X X X]
+Player1 folds
+Player4 folds
+Player0 raises to 375
+Player2 calls 375
+Player3 calls 375
+Player5 folds
+*** 1ST DRAW ***
+Player3 draws 2
+Player0 draws 2
+Player2 draws 2
+*** 2ND BETTING ROUND ***
+Player3 checks
+Player0 bets 1,114.50
+Player2 raises to 2,229
+Player3 folds
+Player0 raises to 5,806.50, and is all in
+Player2 calls 5,806.50
+*** 2ND DRAW ***
+Player0 draws 1
+Player2 draws 1
+*** 3RD BETTING ROUND ***
+*** 3RD DRAW ***
+Player0 stands pat
+Player2 draws 2
+Player0 shows [2c 9s 7s 4h 5h]
+Run 1: Player2 shows [3h 2d 6h Td 8s]
+Run 2: Player2 shows [3h 2d 6h Tc 8s]
+*** 4TH BETTING ROUND ***
+*** SUMMARY * **
+Seat 1: Player1 (14,950) -50
+Seat 2: Player4 (12,611) -50
+Seat 3: Player0 (13,160) +6,928.50
+Seat 4: Player2 (6,140.50) -6,231.50
+Seat 5: Player3 (12,183) -425
+Seat 6: Player5 (14,800) -200
+Rake 28
+Player0 wins pot (13,160)
+
+

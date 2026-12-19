@@ -1,0 +1,93 @@
+<root>
+<general>
+ <client_version>26.7.1.27</client_version>
+ <mode>real</mode>
+ <gametype>Holdem NL</gametype>
+ <tablename>Table, 1182178533</tablename>
+ <tournamentcurrency>EUR</tournamentcurrency>
+ <duration>00:01:00</duration>
+ <gamecount>1</gamecount>
+ <startdate>2026-10-22 15:02:01</startdate>
+ <currency>EUR</currency>
+ <nickname>Player4</nickname>
+ <bets>0</bets>
+ <wins>0</wins>
+ <chipsin>0</chipsin>
+ <chipsout>0</chipsout>
+ <statuspoints>0.00</statuspoints>
+ <awardpoints>0.00</awardpoints>
+ <ipoints>0.00</ipoints>
+ <tablesize>8</tablesize>
+ <tournamentcode>1181373499</tournamentcode>
+ <tournamentname>€50 PKO MAIN</tournamentname>
+ <place>N/A</place>
+ <buyin>€22.75 + €22.75 + €4.50</buyin>
+ <totalbuyin>€50</totalbuyin>
+ <win>N/A</win>
+</general>
+<game gamecode="12594121254">
+ <general>
+ <startdate>2026-10-22 15:52:37</startdate>
+ <smallblind>1,500</smallblind>
+ <bigblind>3,000</bigblind>
+ <ante>400</ante>
+ <players>
+ <player addon="0" bet="1,900" chips="153,053" dealer="0" name="Player3" rebuy="0" reg_code="" seat="1" win="0" />
+ <player addon="0" bet="134,095" chips="178,147" dealer="0" name="Player6" rebuy="0" reg_code="" seat="2" win="277,690">
+ <knockout kicked="Player4" tobalance="€11.38" tobounty="€11.37" />
+ </player>
+ <player addon="0" bet="134,095" chips="134,095" dealer="0" name="Player4" rebuy="0" reg_code="" seat="4" win="0" />
+ <player addon="0" bet="400" chips="79,217" dealer="0" name="Player5" rebuy="0" reg_code="" seat="5" win="0" />
+ <player addon="0" bet="400" chips="183,828" dealer="0" name="Player1" rebuy="0" reg_code="" seat="7" win="0" />
+ <player addon="0" bet="400" chips="154,148" dealer="0" name="Player2" rebuy="0" reg_code="" seat="9" win="0" />
+ <player addon="0" bet="6,400" chips="460,253" dealer="1" name="Player0" rebuy="0" reg_code="" seat="10" win="0" />
+ </players>
+ </general>
+ <round no="0">
+ <action no="1" player="Player3" sum="400" type="15" />
+ <action no="2" player="Player6" sum="400" type="15" />
+ <action no="3" player="Player4" sum="400" type="15" />
+ <action no="4" player="Player5" sum="400" type="15" />
+ <action no="5" player="Player1" sum="400" type="15" />
+ <action no="6" player="Player2" sum="400" type="15" />
+ <action no="7" player="Player0" sum="400" type="15" />
+ <action no="8" player="Player3" sum="1,500" type="1" />
+ <action no="9" player="Player6" sum="3,000" type="2" />
+ </round>
+ <round no="1">
+ <cards player="Player3" type="Pocket">X X</cards>
+ <cards player="Player6" type="Pocket">H9 CA</cards>
+ <cards player="Player4" type="Pocket">SQ CQ</cards>
+ <cards player="Player5" type="Pocket">X X</cards>
+ <cards player="Player1" type="Pocket">X X</cards>
+ <cards player="Player2" type="Pocket">X X</cards>
+ <cards player="Player0" type="Pocket">X X</cards>
+ <action no="10" player="Player4" sum="6,000" type="23" />
+ <action no="11" player="Player5" sum="0" type="0" />
+ <action no="12" player="Player1" sum="0" type="0" />
+ <action no="13" player="Player2" sum="0" type="0" />
+ <action no="14" player="Player0" sum="6,000" type="3" />
+ <action no="15" player="Player3" sum="0" type="0" />
+ <action no="16" player="Player6" sum="3,000" type="3" />
+ </round>
+ <round no="2">
+ <action no="17" player="Player6" sum="0" type="4" />
+ <action no="18" player="Player4" sum="0" type="4" />
+ <action no="19" player="Player0" sum="0" type="4" />
+ <cards type="Flop">CK C4 S9</cards>
+ </round>
+ <round no="3">
+ <action no="20" player="Player6" sum="16,725" type="5" />
+ <action no="21" player="Player4" sum="16,725" type="3" />
+ <action no="22" player="Player0" sum="0" type="0" />
+ <cards type="Turn">C9</cards>
+ </round>
+ <round no="4">
+ <action no="23" player="Player6" sum="13,937" type="5" />
+ <action no="24" player="Player4" sum="110,970" type="23" />
+ <action no="25" player="Player6" sum="97,033" type="3" />
+ <cards type="River">H2</cards>
+ </round>
+</game>
+</root>
+
