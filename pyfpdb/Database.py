@@ -880,9 +880,28 @@ class Database:
             self.check_version(database=database, create=create)
             self.commit()
 
+    # Sites added after customer databases were created. fillDefaultData() puts
+    # them in a new database; get_sites() adds them to an existing one the first
+    # time it connects, so a new site needs no change to each database by hand.
+    newSites = ((31, 'Phenom', 'PH'),)
+
     def get_sites(self):
         self.cursor.execute("SELECT name,id FROM Sites")
         sites = self.cursor.fetchall()
+        have = set(int(row[1]) for row in sites)
+        missing = [site for site in self.newSites if site[0] not in have]
+        if missing:
+            q = "INSERT INTO Sites (id,name,code) VALUES (%s,%s,%s)".replace('%s', self.sql.query['placeholder'])
+            try:
+                for site in missing:
+                    self.cursor.execute(q, site)
+                self.commit()
+            except Exception, e:
+                # Another import added it first, or this login cannot write: carry on with what is there
+                self.connection.rollback()
+                log.info(_("Could not add sites %s: %s") % ([site[1] for site in missing], e))
+            self.cursor.execute("SELECT name,id FROM Sites")
+            sites = self.cursor.fetchall()
         self.config.set_site_ids(sites)
         self.commit()
 
@@ -1890,6 +1909,8 @@ class Database:
         c.execute("INSERT INTO Sites (id,name,code) VALUES ('28', 'KingsClub', 'KC')")
         c.execute("INSERT INTO Sites (id,name,code) VALUES ('29', 'PokerBros', 'PB')")
         c.execute("INSERT INTO Sites (id,name,code) VALUES ('30', 'Unibet', 'UN')")
+        for site in self.newSites:
+            c.execute("INSERT INTO Sites (id,name,code) VALUES ('%d', '%s', '%s')" % site)
         #Fill Actions
         c.execute("INSERT INTO Actions (id,name,code) VALUES ('1', 'ante', 'A')")
         c.execute("INSERT INTO Actions (id,name,code) VALUES ('2', 'small blind', 'SB')")

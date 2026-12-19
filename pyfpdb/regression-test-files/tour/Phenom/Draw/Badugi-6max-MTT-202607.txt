@@ -1,0 +1,48 @@
+Phenom Poker Hand #8ab65556cb5f: Tournament #517920e4-3a7c-4ac4-8622-de64ce03ff47, Badugi Limit - Level 11 (700/1400) - 2026/07/05 18:21:10 ET
+Table 'Tournament Table #1' 6-max Seat #3 is the button
+Seat 4: Player3 (17725 in chips)
+Seat 5: Player4 (20600 in chips)
+Seat 1: Player1 (24573 in chips)
+Seat 2: Player2 (5700 in chips)
+Seat 3: Player0 (11125 in chips)
+Player3: posts small blind 350
+Player4: posts big blind 700
+*** DEALING HANDS ***
+Dealt to Player1 [Jc 7s 5s 9c]
+Player1: folds
+Player2: folds
+Player0: raises 700 to 1400
+Player3: folds
+Player4: calls 700
+*** FIRST DRAW ***
+Player4: discards 1 card
+Player0: discards 1 card
+Player4: draws 1 card
+Player0: draws 1 card
+Player4: checks
+Player0: checks
+*** SECOND DRAW ***
+Player4: discards 1 card
+Player0: discards 1 card
+Player4: draws 1 card
+Player0: draws 1 card
+Player4: checks
+Player0: checks
+*** THIRD DRAW ***
+Player4: discards 1 card
+Player0: discards 1 card
+Player4: draws 1 card
+Player0: draws 1 card
+Player4: checks
+Player0: checks
+*** SHOW DOWN ***
+Player4: shows [5d Ad 4h 3c]
+Player0: shows [9d 6s 9s 3h]
+Player4 collected 3150 from pot
+*** SUMMARY ***
+Total pot 3150
+Seat 4: Player3 (small blind) folded before the Draw
+Seat 5: Player4 (big blind) showed [5d Ad 4h 3c] and won (3150) with a 3-card 4,3,A
+Seat 1: Player1 folded before the Draw (didn't bet)
+Seat 2: Player2 folded before the Draw (didn't bet)
+Seat 3: Player0 (button) showed [9d 6s 9s 3h] and lost with a 3-card 9,6,3

@@ -1,0 +1,30 @@
+Phenom Poker Hand #313c5cee418a: 2-7 Triple Draw Limit ($50.00/$100.00 USD) - 2026/05/05 14:51:27 ET
+Table 'Table 1' 6-max
+Seat 1: Player1 ($4870.75 in chips)
+Seat 4: Player0 ($2624.50 in chips)
+Player0: posts small blind $50.00
+Player1: posts big blind $100.00
+*** DEALING HANDS ***
+Dealt to Player1 [As 4c Tc Jc 4s]
+Player0: raises $100.00 to $200.00
+Player1: calls $100.00
+*** FIRST DRAW ***
+Player1: discards 4 cards [4s Tc Jc As]
+Player0: discards 3 cards
+Player1: draws [Jh 3c 7c 9c]
+Player0: draws 3 cards
+Player1: checks
+Player0: bets $100.00
+Player1: calls $100.00
+*** SECOND DRAW ***
+Player1: discards 1 card [Jh]
+Player0: stands pat
+Player1: draws [Ac]
+Player1: checks
+Player0: bets $200.00
+Player1: folds
+Player0 collected $597.75 from pot
+*** SUMMARY ***
+Total pot $800.00 | Rake $2.25
+Seat 1: Player1 folded on the Second Draw
+Seat 4: Player0 collected ($597.75)

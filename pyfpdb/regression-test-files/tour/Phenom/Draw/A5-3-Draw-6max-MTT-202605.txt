@@ -1,0 +1,37 @@
+Phenom Poker Hand #c99f4710e6f0: Tournament #a149d3ee-9922-4c61-8ebe-c6c6c50915d2, A-5 Triple Draw Limit - Level 27 (15000/30000) - 2026/05/07 18:27:57 ET
+Table 'Tournament Table #1' 6-max Seat #2 is the button
+Seat 4: Player1 (258554 in chips)
+Seat 1: Player2 (201315 in chips)
+Seat 2: Player0 (30131 in chips)
+Player1: posts small blind 7500
+Player2: posts big blind 15000
+*** DEALING HANDS ***
+Dealt to Player0 [Js 3h 2c 3c 7h]
+Player0: raises 15000 to 30000
+Player1: folds
+Player2: calls 15000
+*** FIRST DRAW ***
+Player2: discards 2 cards
+Player0: discards 3 cards [3c 7h Js]
+Player2: draws 2 cards
+Player0: draws [Th 4s 6s]
+Player2: bets 131
+Player0: calls 131 and is all-in
+*** SECOND DRAW ***
+Player2: discards 2 cards
+Player0: discards 1 card [Th]
+Player2: draws 2 cards
+Player0: draws [5h]
+*** THIRD DRAW ***
+Player2: discards 2 cards
+Player0: stands pat
+Player2: draws 2 cards
+*** SHOW DOWN ***
+Player2: shows [2s Ah 8s Jc 6h]
+Player0: shows [3h 2c 4s 6s 5h]
+Player0 collected 67762 from pot
+*** SUMMARY ***
+Total pot 67762
+Seat 4: Player1 (small blind) folded before the Draw
+Seat 1: Player2 (big blind) showed [2s Ah 8s Jc 6h] and lost with J,8,6,2,A low
+Seat 2: Player0 (button) showed [3h 2c 4s 6s 5h] and won (67762) with 6,5,4,3,2 low

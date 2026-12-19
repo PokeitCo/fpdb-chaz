@@ -1,0 +1,29 @@
+Phenom Poker Hand #a000230232a4: Razz Limit ($2000.00/$4000.00 USD) - 2026/04/15 23:11:57 ET
+Table 'Table 1' 6-max Seat #1 is the button
+Seat 1: Player0 ($43278.40 in chips)
+Seat 2: Player1 ($36651.60 in chips)
+Player0: posts the ante $500.00
+Player1: posts the ante $500.00
+*** 3rd STREET ***
+Dealt to Player0 [Qd Td 3c]
+Player1: brings in for $0.00
+Player0: bets $2000.00
+Player1: calls $2000.00
+*** 4th STREET ***
+Dealt to Player0 [Qd Td] [3c 4d]
+Player0: bets $2000.00
+Player1: calls $2000.00
+*** 5th STREET ***
+Dealt to Player0 [Qd Td] [3c 4d 9s]
+Player1: checks
+Player0: checks
+*** 6th STREET ***
+Dealt to Player0 [Qd Td] [3c 4d 9s Kc]
+Player1: bets $4000.00
+Player0: folds
+Uncalled bet ($2000.00) returned to Player1
+Player1 collected $10995.00 from pot
+*** SUMMARY ***
+Total pot $11000.00 | Rake $5.00
+Seat 1: Player0 folded on the 6th Street
+Seat 2: Player1 collected ($10995.00)

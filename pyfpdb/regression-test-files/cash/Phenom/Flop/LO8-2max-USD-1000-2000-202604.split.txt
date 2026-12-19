@@ -1,0 +1,36 @@
+Phenom Poker Hand #83136d467d51: Omaha Hi/Lo Limit ($1000.00/$2000.00 USD) - 2026/04/16 01:00:50 ET
+Table 'Table 1' 6-max Seat #1 is the button
+Seat 1: Player0 ($291794.15 in chips)
+Seat 2: Player1 ($147480.85 in chips)
+Player0: posts small blind $1000.00
+Player1: posts big blind $2000.00
+*** HOLE CARDS ***
+Dealt to Player0 [Jh 7d 5h 2d]
+Player1: checks
+Player0: raises $2000.00 to $4000.00
+Player1: calls $2000.00
+*** FLOP *** [3d Jd Tc]
+Player0: bets $2000.00
+Player1: raises $2000.00 to $4000.00
+Player0: calls $2000.00
+*** TURN *** [3d Jd Tc] [7c]
+Player0: checks
+Player1: bets $4000.00
+Player0: raises $4000.00 to $8000.00
+Player1: raises $4000.00 to $12000.00
+Player0: calls $4000.00
+*** RIVER *** [3d Jd Tc 7c] [4h]
+Player0: checks
+Player1: bets $4000.00
+Player0: raises $4000.00 to $8000.00
+Player1: calls $4000.00
+*** SHOW DOWN ***
+Player0: shows [Jh 7d 5h 2d]
+Player1: shows [Kd 9c Qd 8h]
+Player1 collected $27997.50 from pot
+Player0 collected $27997.50 from pot
+*** SUMMARY ***
+Total pot $56000.00 | Rake $5.00
+Board [3d Jd Tc 7c 4h]
+Seat 1: Player0 showed [Jh 7d 5h 2d] and won with Lo: 7,5,4,3,2
+Seat 2: Player1 showed [Kd 9c Qd 8h] and won with Hi: a straight, Jack high
