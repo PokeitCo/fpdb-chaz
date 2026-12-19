@@ -1,0 +1,17 @@
+Poker Hand #ring_838815570: PLO Pot Limit ($5/$10) - 2025/04/24 00:22:50
+Table 'Table 1' 6-max Seat #4 is the button
+Seat 1: Player1 ($933.89 in chips)
+Seat 4: Player0 ($2,431.62 in chips)
+Player0: posts small blind $5
+Player1: posts big blind $10
+*** HOLE CARDS ***
+Dealt to Player1 [Td Qc 5c Th 8d]
+Dealt to Player0 
+Player0: folds
+*** SHOWDOWN ***
+Player1 collected $15 from pot
+*** SUMMARY ***
+Total pot $15
+Seat 1: Player1(big blind)won ($15) with 
+Seat 4: Player0(small blind) folded before Flop
+

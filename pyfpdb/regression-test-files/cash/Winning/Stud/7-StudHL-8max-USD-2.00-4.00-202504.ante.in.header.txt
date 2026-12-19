@@ -1,0 +1,43 @@
+Hand #2442990065 - 7Stud H/L (Fixed Limit) - $2.00/$4.00, Ante $0.50 - 2025/04/29 04:20:58 UTC
+Table 1 8-max
+Seat 2: Player3 ($77.69)
+Seat 3: Player0 ($1011.91)
+Seat 6: Player2 ($29.22)
+Player2 posts ante $0.50
+Player0 posts ante $0.50
+Player3 posts ante $0.50
+*** 3rd STREET ***
+Main pot $1.50 | Rake $0.00
+Dealt to Player3 [5s]
+Dealt to Player0 [9h 6c Ks]
+Dealt to Player2 [3s]
+Player2 brings in $1.00
+Player3 raises $2.00 to $2.00
+Player0 folds
+Player2 calls $1.00
+*** 4th STREET ***
+Main pot $5.34 | Rake $0.16
+Dealt to Player3 [5s] [Td]
+Dealt to Player2 [3s] [2c]
+Player3 checks
+Player2 bets $2.00
+Player3 calls $2.00
+*** 5th STREET ***
+Main pot $9.22 | Rake $0.28
+Dealt to Player3 [5s Td] [Ac]
+Dealt to Player2 [3s 2c] [3c]
+Player2 checks
+Player3 checks
+*** 6th STREET ***
+Main pot $9.22 | Rake $0.28
+Dealt to Player3 [5s Td Ac] [Qs]
+Dealt to Player2 [3s 2c 3c] [3h]
+Player2 bets $4.00
+Player3 folds
+Uncalled bet ($4.00) returned to Player2
+Player2 does not show
+*** SUMMARY ***
+Total pot $9.22 | Rake $0.20 | JP Fee $0.08
+Seat 2: Player3 folded on the 6th Street
+Seat 3: Player0 folded on the 3rd Street and did not bet
+Seat 6: Player2 did not show and won $9.22
