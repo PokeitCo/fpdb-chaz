@@ -1,0 +1,55 @@
+#61718606: Limit Badugi - 200/400
+2024-02-21 03:56:13
+Table 'Table' Seat 2 is the button
+Seat 2: Player1 (5,213.50)
+Seat 3: Player2 (1,324.50)
+Seat 4: Player0 (6,533.50)
+*** 1ST BETTING ROUND ***
+Player1: posts ante 6.50
+Player2: posts ante 6.50
+Player0: posts ante 6.50
+Player2: posts the small blind 100
+Player0: posts the big blind 200
+Dealt to Player1: [X X X X]
+Dealt to Player2: [X X X X]
+Dealt to Player0: [As 8h 5d 6d]
+Player1 raises to 400
+Player2 raises to 600
+Player0 raises to 800
+Player1 calls 800
+Player2 calls 800
+*** 1ST DRAW ***
+Player2 stands pat
+Player0 discards [6d] draws [4h]
+Player1 draws 3
+*** 2ND BETTING ROUND ***
+Player2 bets 200
+Player0 calls 200
+Player1 calls 200
+*** 2ND DRAW ***
+Player2 stands pat
+Player0 discards [8h] draws [Ac]
+Player1 draws 2
+*** 3RD BETTING ROUND ***
+Player2 bets 318, and is all in
+Player0 raises to 718
+Player1 raises to 1,118
+Player0 calls 1,118
+*** 3RD DRAW ***
+Player2 stands pat
+Player0 discards [Ac] draws [9s]
+Player1 stands pat
+*** 4TH BETTING ROUND ***
+Player0 checks
+Player1 bets 400
+Player0 folds
+Player1 shows [4c Jd 5s Ah]
+Player2 shows [4s 7h 3d 8c]
+*** SUMMARY * **
+Seat 2: Player1 (4,689) -524.50
+Seat 3: Player2 (3,964.50) +2,640
+Seat 4: Player0 (4,409) -2,124.50
+Rake 9
+Player2 wins pot (3,964.50)
+
+

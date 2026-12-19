@@ -1,0 +1,28 @@
+#10201915: Limit Taiwanese - 0/0
+2026-09-16 22:03:57
+Table 'Table' Seat 4 is the button
+Seat 2: Player0 (11,094)
+Seat 3: Player2 (12,566.91)
+Seat 4: Player1 (9,431.14)
+Dealt to Player0: [X X X X X X X]
+Dealt to Player2: [X X X X X X X]
+Dealt to Player1: [X X X X X X X]
+Player0 places [Js] [9d 9s] [Ts 5h Tc 3h]
+Player2 places [Kc] [3c 3d] [7h 9c 4c Th]
+Player1 places [2c] [5s 5c] [4d Kd Qc 6c]
+*** FLOP *** [Jh Kh Ah]
+*** TURN *** [Jh Kh Ah] [3s]
+*** RIVER *** [Jh Kh Ah 3s] [Qh]
+*** BOARD 1 - FLOP *** [Jh Kh Ah]
+*** BOARD 2 - FLOP *** [4s 9h 2d]
+*** BOARD 1 - TURN *** [Jh Kh Ah] [3s]
+*** BOARD 2 - TURN *** [4s 9h 2d] [5d]
+*** BOARD 1 - RIVER *** [Jh Kh Ah 3s] [Qh]
+*** BOARD 2 - RIVER *** [4s 9h 2d 5d] [Ad]
+*** SUMMARY * **
+Seat 2: Player0 (10,794) -300
+Seat 3: Player2 (14,048.91) +1,482
+Seat 4: Player1 (8,231.14) -1,200
+Rake 18
+
+

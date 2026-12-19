@@ -1,0 +1,33 @@
+#61945489: No Limit Holdem - 50/100
+2024-03-06 06:44:48
+Table 'AOF Table' Seat 3 is the button
+Seat 1: Player1 (1,000)
+Seat 3: Player0 (1,000)
+Player1: posts ante 80
+Player0: posts ante 80
+Player0: posts the small blind 50
+Player1: posts the big blind 100
+*** HOLE CARDS ***
+Dealt to Player1: [X X]
+Dealt to Player0: [4d 4s]
+Player0 raises to 920, and is all in
+Player1 calls 920, and is all in
+Player1 shows [Ad Td]
+Player0 shows [4d 4s]
+*** FLOP *** [7c Qh 7d]
+*** TURN *** [7c Qh 7d] [Ts]
+*** RIVER *** [7c Qh 7d Ts] [2s]
+*** BOARD 1 - FLOP *** [7c Qh 7d]
+*** BOARD 2 - FLOP *** [3s 8h 9s]
+*** BOARD 1 - TURN *** [7c Qh 7d] [Ts]
+*** BOARD 2 - TURN *** [3s 8h 9s] [3h]
+*** BOARD 1 - RIVER *** [7c Qh 7d Ts] [2s]
+*** BOARD 2 - RIVER *** [3s 8h 9s 3h] [Ks]
+*** SUMMARY * **
+Seat 1: Player1 (998) -2
+Seat 3: Player0 (998) -2
+Rake 4
+Player1 wins (998) from pot
+Player0 wins (998) from pot
+
+
