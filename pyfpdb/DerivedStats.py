@@ -555,14 +555,24 @@ class DerivedStats():
         return boards
     
     def awardPots(self, hand):
-        holeshow = True        
+        holeshow, seen = True, {}
         base, evalgame, hilo, streets, last, hrange = Card.games[hand.gametype['category']]
+        if evalgame is None and hand.gametype['category'] == 'razz':
+            # pokereval scores razz; Card.games leaves it out, which keeps
+            # HandsStove as it was, so name it here for awarding pots only
+            evalgame = 'razz'
         for pot, players in hand.pot.pots:
             for p in players:
                 hcs = hand.join_holecards(p, asList=True)
                 holes = [str(c) for c in hcs[hrange[-1][0]:hrange[-1][1]] if Card.encodeCardList.get(c)!=None or c=='0x']
                 #log.error((p, holes))
                 if '0x' in holes: holeshow = False
+                seen.setdefault(p, holes)
+        # The same card in two hands, or twice in one, crashes pokereval: don't award
+        dealt = [c for cards in seen.values() for c in cards if c != '0x']
+        if len(dealt) != len(set(dealt)):
+            log.error("awardPots: hand %s shows the same card twice, pots not awarded" % hand.handid)
+            holeshow = False
         factor = 100
         if ((hand.gametype["type"]=="tour" or 
             (hand.gametype["type"]=="ring" and 
@@ -572,7 +582,8 @@ class DerivedStats():
             factor = 1  
         hiLoKey = {'h':['hi'],'l':['low'],'r':['low'],'s':['hi','low']}
         #log.error((len(hand.pot.pots)>1, evalgame, holeshow))
-        if pokereval and len(hand.pot.pots)>1 and evalgame and holeshow: #hrange
+        # Also award a hand the site left without a winner (no collected lines)
+        if pokereval and (len(hand.pot.pots)>1 or not hand.collectees) and evalgame and holeshow: #hrange
             hand.collected = [] #list of ?
             hand.collectees = {} # dict from player names to amounts collected (?)
             rakes, totrake, potId = {}, 0, 0

@@ -43,6 +43,7 @@ import re
 from HandHistoryConverter import *
 from PokerStarsToFpdb import PokerStars
 from decimal_wrapper import Decimal
+import DerivedStats
 
 
 class Phenom(PokerStars):
@@ -75,6 +76,9 @@ class Phenom(PokerStars):
     re_Discard  = re.compile(u'^(?P<PNAME>.+?): discards \d+ cards? \[(?P<CARDS>[^\]]+)\]\s*$')
     re_Draws    = re.compile(u'^(?P<PNAME>.+?): draws \[(?P<CARDS>[^\]]+)\]\s*$')
     re_DealtTo  = re.compile(u'^Dealt to (?P<PNAME>.+?) \[(?P<CARDS>[^\]]+)\]\s*$')
+    re_DealtStud = re.compile(u'^Dealt to (?P<PNAME>.+?) \[(?P<DOWN>[^\]]+)\] \[(?P<UP>[^\]]+)\]\s*$')
+    re_StudGame = re.compile(u'Stud|Razz')
+    re_Shows    = re.compile(u'^(?P<PNAME>.+?): shows \\[')
 
     re_Total    = re.compile(u'^Total pot (\$|)(?P<POT>[,.0-9]+)( \| Rake (\$|)(?P<RAKE>[,.0-9]+))?', re.MULTILINE)
     re_ShowdownWinner = re.compile(u'^\*\*\* SHOW DOWN \*\*\*', re.MULTILINE)
@@ -102,7 +106,59 @@ class Phenom(PokerStars):
         handText = self.re_ZeroCall.sub(u'\\g<PNAME>: checks', handText)
         if u'*** DEALING HANDS ***' in handText:
             handText = self.heroDraws(handText)
+        if self.re_StudGame.search(first):
+            handText = self.heroStud(handText)
+        handText = self.lastShows(handText)
         return handText
+
+    def lastShows(self, handText):
+        """When an all-in stud hand is dealt out, Phenom shows each hand twice:
+        the cards held at the all-in, then all seven. Keep the last one."""
+        lines = handText.split(u'\n')
+        last = {}
+        for i, line in enumerate(lines):
+            m = self.re_Shows.match(line)
+            if m:
+                last[m.group('PNAME')] = i
+        return u'\n'.join(line for i, line in enumerate(lines)
+                          if not (self.re_Shows.match(line)
+                                  and last[self.re_Shows.match(line).group('PNAME')] != i))
+
+    def heroStud(self, handText):
+        """Phenom lists all the hero's stud cards on every street, down cards
+        then up cards: 'Dealt to X [Td Qd] [Th 2d 4s]', and on 7th street
+        'Dealt to X [Td Qd 7h] [Th 2d 4s 7d]'. PokerStars, which fpdb reads,
+        gives the cards held before and then the new card:
+        'Dealt to X [Td Qd Th 2d] [4s]'.
+        When the betting ends in an all-in before 7th street, the hero's later
+        cards are only in the hero's last 'shows' line: deal them on the
+        streets PokerStars would show, so the hero holds all seven."""
+        out, held, hero = [], None, None
+        for line in handText.split(u'\n'):
+            m = self.re_DealtStud.match(line)
+            if m:
+                cards = m.group('DOWN').split(u' ') + m.group('UP').split(u' ')
+                if held is not None:
+                    new = [c for c in cards if c not in held]
+                    line = u'Dealt to %s [%s] [%s]' % (m.group('PNAME'), u' '.join(held), u' '.join(new))
+                    held = held + new
+            else:
+                m = self.re_DealtTo.match(line)
+                if m and held is None:
+                    hero, held = m.group('PNAME'), m.group('CARDS').split(u' ')
+            if line.startswith(u'*** SHOW DOWN ***') and hero is not None:
+                shown = [l for l in handText.split(u'\n') if l.startswith(hero + u': shows [')]
+                if shown:
+                    cards = shown[-1][len(hero + u': shows ['):].split(u']')[0].split(u' ')
+                    if cards[:len(held)] == held:
+                        for card in cards[len(held):7]:
+                            out.append(u'*** %s ***' % self.studStreets[len(held)])
+                            out.append(u'Dealt to %s [%s] [%s]' % (hero, u' '.join(held), card))
+                            held = held + [card]
+            out.append(line)
+        return u'\n'.join(out)
+
+    studStreets = {3: u'4th STREET', 4: u'5th STREET', 5: u'6th STREET', 6: u'RIVER'}
 
     def heroDraws(self, handText):
         """'X: discards 2 cards [a b]' + 'X: draws [c d]' -> PokerStars' 'Dealt to X [kept] [c d]'."""
@@ -146,8 +202,29 @@ class Phenom(PokerStars):
         PokerStars.readCollectPot(self, hand)
         if not hand.collectees and self.re_ShowdownWinner.search(hand.handText):
             # Hands before May 2026 in stud and draw games end at the showdown
-            # without saying who won: there is nothing to store as the result.
-            raise FpdbHandPartial(_("Phenom hand %s: the showdown has no winner") % hand.handid)
+            # without saying who won, though every hand is shown and the total
+            # and rake are there. Award the pots from the shown hands
+            # (DerivedStats.awardPots, run by totalPot), with the site's rake.
+            if DerivedStats.pokereval is None:
+                raise FpdbHandPartial(_("Phenom hand %s: the showdown has no winner") % hand.handid)
+            hand.adjustCollected = True
+            m = self.re_Total.search(hand.handText)
+            if m and m.group('RAKE'):
+                hand.rakes['rake'] = Decimal(self.clearMoneyString(m.group('RAKE')))
+
+    @staticmethod
+    def sidePots(pot):
+        """Work out the side pots again, as Pot.end() does, after money that
+        fpdb returned as uncalled was put back in the pot."""
+        pots, commits = [], sorted([(v, k) for (k, v) in pot.committed.items() if v > 0])
+        while commits:
+            live = [(v, k) for (v, k) in commits if k in pot.contenders]
+            if not live:
+                break
+            v1 = live[0][0]
+            pots.append((sum([min(v, v1) for (v, k) in commits]), set(k for (v, k) in commits if k in pot.contenders)))
+            commits = [(v - v1, k) for (v, k) in commits if v - v1 > 0]
+        pot.pots = pots
 
     def getRake(self, hand):
         """Hands before May 2026 do not always hand back a bet nobody called:
@@ -155,6 +232,9 @@ class Phenom(PokerStars):
         collected amount, and sometimes the site keeps part of it in the pot.
         fpdb returns every uncalled bet. When the site's own numbers add up
         (collected + rake = total pot), put back in the pot what the site kept."""
+        if hand.adjustCollected and not hand.collectees:
+            # awardPots could not score the showdown (a hand not shown in full)
+            raise FpdbHandPartial(_("Phenom hand %s: the showdown has no winner") % hand.handid)
         m = self.re_Total.search(hand.handText)
         if m and hand.totalpot is not None:
             total = Decimal(self.clearMoneyString(m.group('POT')))
@@ -169,6 +249,7 @@ class Phenom(PokerStars):
                         kept -= back
                 if kept == 0:
                     hand.totalpot = total
+                    self.sidePots(hand.pot)
             elif hand.totalcollected + rake > total:
                 # A site bug in some side-pot hands: the collected amounts add up
                 # to more than the site's own total pot. Classify, don't guess.

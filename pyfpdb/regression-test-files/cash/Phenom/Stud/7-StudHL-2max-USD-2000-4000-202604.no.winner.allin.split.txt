@@ -1,0 +1,28 @@
+Phenom Poker Hand #b3c561a366b3: 7 Card Stud Hi/Lo Limit ($2000.00/$4000.00 USD) - 2026/04/16 01:35:52 ET
+Table 'Table 1' 6-max Seat #1 is the button
+Seat 1: Player0 ($262880.85 in chips)
+Seat 2: Player1 ($15989.15 in chips)
+Player0: posts the ante $500.00
+Player1: posts the ante $500.00
+*** 3rd STREET ***
+Dealt to Player0 [Jd 5d Js]
+Player1: brings in for $0.00
+Player0: bets $2000.00
+Player1: raises $2000.00 to $4000.00
+Player0: raises $2000.00 to $6000.00
+Player1: raises $2000.00 to $8000.00
+Player0: raises $2000.00 to $10000.00
+Player1: raises $2000.00 to $12000.00
+Player0: raises $2000.00 to $14000.00
+Player1: raises $1489.15 to $15489.15 and is all-in
+Player0: calls $1489.15
+*** SHOW DOWN ***
+Player1: shows [Qd Qs 8h]
+Player0: shows [Jd 5d Js]
+Player0: shows [Jd 5d Js Kh 2h 8c Ks]
+Player1: shows [Qd Qs 8h 6s Ah 2d 4s]
+*** SUMMARY ***
+Total pot $31978.30 | Rake $5.00
+Seat 1: Player0 showed
+Seat 2: Player1 showed
+
