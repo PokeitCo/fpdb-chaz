@@ -1,0 +1,33 @@
+Phenom Poker Hand #ad206dff8852: Hold'em No Limit ($500.00/$1000.00 USD) - 2026/04/16 02:05:45 ET
+Table 'Table 1' 6-max Seat #1 is the button
+Seat 1: Player0 ($40000.00 in chips)
+Seat 2: Player1 ($33527.90 in chips)
+Player0: posts the ante $500.00
+Player1: posts the ante $1000.00
+Player0: posts small blind $500.00
+Player1: posts big blind $1000.00
+*** HOLE CARDS ***
+Dealt to Player0 [Ah Ac]
+Player1: raises $1500.00 to $2500.00
+Player0: raises $4500.00 to $7000.00
+Player1: calls $4500.00
+*** FLOP *** [6c 2s 6s]
+Player0: bets $3100.00
+Player1: calls $3100.00
+*** TURN *** [6c 2s 6s] [8s]
+Player0: checks
+Player1: bets $7159.35
+Player0: calls $7159.35
+*** RIVER *** [6c 2s 6s 8s] [5h]
+Player0: checks
+Player1: bets $15268.55 and is all-in
+Player0: calls $15268.55
+*** SHOW DOWN ***
+Player1: shows [Qh Kh]
+Player0: shows [Ah Ac]
+Player0 collected $66550.80 from pot
+*** SUMMARY ***
+Total pot $66555.80 | Rake $5.00
+Board [6c 2s 6s 8s 5h]
+Seat 1: Player0 showed [Ah Ac] and won with two pair, Aces and Sixes
+Seat 2: Player1 showed [Qh Kh] and lost with a pair of Sixes

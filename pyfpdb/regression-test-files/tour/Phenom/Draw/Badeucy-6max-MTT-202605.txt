@@ -1,0 +1,53 @@
+Phenom Poker Hand #0fc723b0257b: Tournament #a149d3ee-9922-4c61-8ebe-c6c6c50915d2, Badeucy Limit - Level 19 (3500/7000) - 2026/05/07 17:43:41 ET
+Table 'Tournament Table #1' 6-max Seat #1 is the button
+Seat 2: Player2 (12806 in chips)
+Seat 4: Player0 (19377 in chips)
+Seat 5: Player1 (117850 in chips)
+Seat 6: Player4 (124142 in chips)
+Seat 1: Player3 (27056 in chips)
+Player2: posts small blind 1750
+Player0: posts big blind 3500
+*** DEALING HANDS ***
+Dealt to Player0 [5d Th 4s 9s Qc]
+Player1: calls 3500
+Player4: calls 3500
+Player3: folds
+Player2: folds
+Player0: checks
+*** FIRST DRAW ***
+Player0: discards 3 cards [9s Th Qc]
+Player1: discards 2 cards
+Player4: discards 1 card
+Player0: draws [2h Td 7s]
+Player1: draws 2 cards
+Player4: draws 1 card
+Player0: checks
+Player1: checks
+Player4: bets 3500
+Player0: calls 3500
+Player1: folds
+*** SECOND DRAW ***
+Player0: discards 1 card [Td]
+Player4: discards 1 card
+Player0: draws [Kh]
+Player4: draws 1 card
+Player0: checks
+Player4: checks
+*** THIRD DRAW ***
+Player0: discards 1 card [Kh]
+Player4: discards 1 card
+Player0: draws [3c]
+Player4: draws 1 card
+Player0: bets 7000
+Player4: calls 7000
+*** SHOW DOWN ***
+Player0: shows [4s 3c 5d 7s 2h]
+Player4: shows [5s 8h 2d 7h 3h]
+Player0 collected 33250 from pot
+*** SUMMARY ***
+Total pot 33250
+Seat 2: Player2 (small blind) folded before the Draw
+Seat 4: Player0 (big blind) showed [4s 3c 5d 7s 2h] and won (33250) with Lo: 7,5,4,3,2 low | Badugi: a 4-card 5,4,3,2
+Seat 5: Player1 folded after the 1st Draw
+Seat 6: Player4 showed [5s 8h 2d 7h 3h] and lost with Lo: 8,7,5,3,2 low | Badugi: a 3-card 5,3,2
+Seat 1: Player3 (button) folded before the Draw (didn't bet)

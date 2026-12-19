@@ -1,0 +1,52 @@
+Poker Hand #HD3118808379: Hold'em No Limit ($1/$2) - 2026/11/02 13:45:09
+Table '1' 6-max Seat #4 is the button
+Seat 1: Player1 ($264.9 in chips)
+Seat 2: Player2 ($223.04 in chips)
+Seat 3: Player3 ($203.13 in chips)
+Seat 4: Player0 ($69.36 in chips)
+Seat 5: Player5 ($200 in chips)
+Seat 6: Player4 ($254.48 in chips)
+Player5: posts small blind $1
+Player4: posts big blind $2
+*** HOLE CARDS ***
+Dealt to Player1
+Dealt to Player2
+Dealt to Player3
+Dealt to Player0
+Dealt to Player5 [Ks 9s]
+Dealt to Player4
+Player1: folds
+Player2: folds
+Player3: folds
+Player0: folds
+Player5: raises $4 to $6
+Player4: raises $12 to $18
+Player5: calls $12
+*** FIRST FLOP *** [Td Kd 5c]
+Player5: checks
+Player4: bets $27
+Player5: calls $27
+*** FIRST TURN *** [Td Kd 5c] [2h]
+Player5: checks
+Player4: bets $45
+Player5: raises $110 to $155 and is all-in
+Player4: calls $110
+Player5: shows [Ks 9s] (a pair of Kings)
+Player4: shows [Kc Qh] (a pair of Kings)
+*** FIRST RIVER *** [Td Kd 5c 2h] [Th]
+*** SECOND RIVER *** [Td Kd 5c 2h] [Js]
+*** FIRST SHOWDOWN ***
+Player4 collected $196 from pot
+*** SECOND SHOWDOWN ***
+Player4 collected $196 from pot
+*** SUMMARY ***
+Total pot $400 | Rake $6 | Jackpot $2 | Bingo $0 | Fortune $0 | Tax $0
+Hand was run two times
+FIRST Board [Td Kd 5c 2h Th]
+SECOND Board [Js]
+Seat 1: Player1 folded before Flop (didn't bet)
+Seat 2: Player2 folded before Flop (didn't bet)
+Seat 3: Player3 folded before Flop (didn't bet)
+Seat 4: Player0 (button) folded before Flop (didn't bet)
+Seat 5: Player5 (small blind) showed [Ks 9s] and lost with two pair, Kings and Tens, and lost
+Seat 6: Player4 (big blind) showed [Kc Qh] and won ($196) with two pair, Kings and Tens, and won ($196)

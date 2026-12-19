@@ -1,0 +1,35 @@
+Phenom Poker Hand #4b3b5a6f7d07: Badugi Limit ($2.00/$4.00 USD) - 2026/02/26 22:00:33 ET
+Table 'Table 1' 6-max Seat #1 is the button
+Seat 1: Player0 ($299.58 in chips)
+Seat 2: Player3 ($300.00 in chips)
+Seat 3: Player1 ($175.09 in chips)
+Seat 4: Player5 ($543.56 in chips)
+Seat 5: Player2 ($212.92 in chips)
+Seat 6: Player4 ($205.67 in chips)
+Player0: posts small blind $2.00
+Player3: posts big blind $4.00
+*** DEALING HANDS ***
+Dealt to Player3 [9h Ah 4s 6d]
+Player1: folds
+Player5: folds
+Player2: raises $4.00 to $8.00
+Player4: folds
+Player0: folds
+Player3: raises $4.00 to $12.00
+Player2: calls $4.00
+Player3: calls $0.00
+Player2: checks
+Player3: calls $0.00
+Player2: folds
+*** FIRST DRAW ***
+Dealt to Player3 [5h Ah 4s 6d]
+Dealt to Player3 [Jc Ah 4s 6d]
+Player3 collected $26.00 from pot
+*** SUMMARY ***
+Total pot $26.00 | Rake $0.00
+Seat 1: Player0 folded before Flop
+Seat 2: Player3 collected ($26.00)
+Seat 3: Player1 folded before Flop (didn't bet)
+Seat 4: Player5 folded before Flop (didn't bet)
+Seat 5: Player2 folded before Flop (didn't bet)
+Seat 6: Player4 folded before Flop (didn't bet)

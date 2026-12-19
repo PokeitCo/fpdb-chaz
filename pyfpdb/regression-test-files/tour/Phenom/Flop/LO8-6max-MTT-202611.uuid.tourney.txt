@@ -1,0 +1,39 @@
+Phenom Poker Hand #e2ce06cd89ea: Tournament #66d535ac-b445-4d83-aefc-14cc6d68305e, Omaha Hi/Lo Limit - Level 7 (400/800) - 2026/11/06 19:08:52 ET
+Table 'Tournament Table #1' 6-max Seat #6 is the button
+Seat 1: Player1 (12800 in chips)
+Seat 2: Player3 (12400 in chips)
+Seat 3: Player2 (6700 in chips)
+Seat 4: Player0 (4650 in chips)
+Seat 6: Player4 (11722 in chips)
+Player1: posts small blind 200
+Player3: posts big blind 400
+*** HOLE CARDS ***
+Dealt to Player1 [3s Kc 3h As]
+Player2: folds
+Player0: folds
+Player4: raises 400 to 800
+Player1: calls 600
+Player3: folds
+*** FLOP *** [8h 3d 8s]
+Player1: checks
+Player4: bets 400
+Player1: raises 400 to 800
+Player4: calls 400
+*** TURN *** [8h 3d 8s] [9s]
+Player1: bets 800
+Player4: calls 800
+*** RIVER *** [8h 3d 8s 9s] [5d]
+Player1: bets 800
+Player4: calls 800
+*** SHOW DOWN ***
+Player1: shows [3s Kc 3h As]
+Player4: shows [Js 9c Jc Tc]
+Player1 collected 6800 from pot
+*** SUMMARY ***
+Total pot 6800
+Board [8h 3d 8s 9s 5d]
+Seat 1: Player1 (small blind) showed [3s Kc 3h As] and won (6800) with a full house, Threes full of Eights
+Seat 2: Player3 (big blind) folded before Flop
+Seat 3: Player2 folded before Flop (didn't bet)
+Seat 4: Player0 folded before Flop (didn't bet)
+Seat 6: Player4 (button) showed [Js 9c Jc Tc] and lost with two pair, Jacks and Eights

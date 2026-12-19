@@ -1,0 +1,24 @@
+Phenom Poker Hand #fd789d79225e: 5 Card Omaha Pot Limit ($0.25/$0.50 USD) - 2026/04/16 18:51:32 ET
+Table 'Table 1' 6-max Seat #1 is the button
+Seat 1: Player2 ($41.94 in chips)
+Seat 2: Player1 ($173.88 in chips)
+Seat 3: Player0 ($9.28 in chips)
+Player2: posts small blind $0.25
+Player1: posts big blind $0.50
+*** HOLE CARDS ***
+Dealt to Player2 [As Jd Td 2h 3c]
+Player0: raises $1.25 to $1.75
+Player2: folds
+Player1: calls $1.25
+*** FLOP *** [Kh 5s 8d]
+Player1: checks
+Player0: bets $3.56
+Player1: folds
+Uncalled bet ($3.56) returned to Player0
+Player0 collected $3.56 from pot
+*** SUMMARY ***
+Total pot $3.75 | Rake $0.19
+Board [Kh 5s 8d]
+Seat 1: Player2 folded before Flop
+Seat 2: Player1 folded on the Flop
+Seat 3: Player0 collected ($3.56)
