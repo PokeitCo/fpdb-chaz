@@ -1,0 +1,33 @@
+#73821648: Pineapple Open Face 2-7 - 100/pt
+2026-11-23 03:54:56
+Table 'Table' Seat 1 is the button
+Seat 1: Player1 (10,570.34) (105 pts)
+Seat 2: Player0 (25,510.55) (255 pts)
+Seat 3: Player2 (66,686.25) (666 pts)
+Dealt to Player1: [X X X X X X X X X X X X X X]
+Dealt to Player0: [7s 2h Qs 4h 2s]
+Dealt to Player2: [X X X X X X X X X X X X X X]
+Player0 places [- - -] [2h 7s 4h - -] [Qs 2s - - -]
+Dealt to Player0: [9d Tc Ac]
+Player0 places [Tc - -] [2h 7s 4h - -] [Qs 2s Ac - -]
+Dealt to Player0: [Js 6s 5c]
+Player0 places [Tc Js -] [2h 7s 4h 5c -] [Qs 2s Ac - -]
+Dealt to Player0: [8c 3s Ad]
+Player0 places [Tc Js -] [2h 7s 4h 5c 3s] [Qs 2s Ac Ad -]
+Dealt to Player0: [4c Jd 7c]
+Player0 places [Tc Js Jd] [2h 7s 4h 5c 3s] [Qs 2s Ac Ad 7c]
+Player2 places [Kc Ks Qd] [2c 3c 7d 4s 9h] [8d 8h 8s 6c 6h]
+Player1 places [As Ah Th] [9c 7h 5s 3d 2d] [Qc Qh Jh Jc 9s]
+Player1 shows [Qc Qh Jh Jc 9s] [9c 7h 5s 3d 2d] [As Ah Th] (2 Pair, Qs & Js; High Card, Nine; 1 Pair, Aces)
+Player0 shows [Qs 2s Ac Ad 7c] [2h 7s 4h 5c 3s] [Tc Js Jd] (1 Pair, Aces; High Card, Seven; 1 Pair, Jacks)
+Player2 shows [8d 8h 8s 6c 6h] [2c 3c 7d 4s 9h] [Kc Ks Qd] (Full House, Eights & Sixes; High Card, Nine; 1 Pair, Kings)
+Player0 (25,510.55) vs Player2 (66,686.25) -600
+Player0 (24,910.55) vs Player1 (10,570.34) -100
+Player2 (66,086.25) vs Player1 (10,470.34) +600
+*** SUMMARY * **
+Seat 1: Player1 (10,070.34) -500
+Seat 2: Player0 (24,810.55) -700
+Seat 3: Player2 (67,866.25) +1,180
+Rake 20
+
+

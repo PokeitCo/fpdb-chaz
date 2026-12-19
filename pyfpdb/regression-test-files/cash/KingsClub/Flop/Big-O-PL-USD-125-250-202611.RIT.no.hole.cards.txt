@@ -1,0 +1,52 @@
+#10539934: Pot Limit Big O - 125/250
+2026-11-27 21:37:07
+Table 'Table' Seat 5 is the button
+Seat 1: Player2 (15,000)
+Seat 2: Player3 (15,000)
+Seat 3: Player5 (15,000)
+Seat 4: Player1 (15,000)
+Seat 5: Player4 (15,000)
+Seat 6: Player0 (800)
+Player2: posts ante 50
+Player3: posts ante 50
+Player5: posts ante 50
+Player1: posts ante 50
+Player4: posts ante 50
+Player0: posts ante 50
+Player0: posts the small blind 125
+Player2: posts the big blind 250
+Dealt to Player2: [3d Qh 3h 3c 8c]
+Dealt to Player3: [X X X X X]
+Dealt to Player5: [X X X X X]
+Dealt to Player1: [X X X X X]
+Dealt to Player4: [X X X X X]
+Dealt to Player0: [X X X X X]
+Player3 folds
+Player5 folds
+Player1 folds
+Player4 folds
+Player0 raises to 750, and is all in
+Player2 calls 750
+Player2 shows [3d Qh 3h 3c 8c]
+Player0 shows [Qd Qs Ad 7h 5d]
+*** FLOP *** [As 5s 2d]
+*** TURN *** [As 5s 2d] [8h]
+*** RIVER *** [As 5s 2d 8h] [Th]
+*** BOARD 1 - FLOP *** [As 5s 2d]
+*** BOARD 2 - FLOP *** [Ah 2h 8s]
+*** BOARD 1 - TURN *** [As 5s 2d] [8h]
+*** BOARD 2 - TURN *** [Ah 2h 8s] [7d]
+*** BOARD 1 - RIVER *** [As 5s 2d 8h] [Th]
+*** BOARD 2 - RIVER *** [Ah 2h 8s 7d] [Ac]
+*** SUMMARY * **
+Seat 1: Player2 (15,082) +82
+Seat 2: Player3 (14,950) -50
+Seat 3: Player5 (14,950) -50
+Seat 4: Player1 (14,950) -50
+Seat 5: Player4 (14,950) -50
+Seat 6: Player0 (882) +82
+Rake 36
+Player2 wins (882) from pot
+Player0 wins (882) from pot
+
+

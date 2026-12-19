@@ -1,0 +1,32 @@
+#10355770: Taiwanese - 0/pt
+2026-10-19 07:44:14
+Table 'Table' Seat 4 is the button
+Seat 1: Player0 (17,783.54)
+Seat 2: Player1 (52,822.52)
+Seat 3: Player2 (9,849.05)
+Seat 4: Player3 (29,901.43)
+Dealt to Player0: [X X X X X X X]
+Dealt to Player1: [X X X X X X X]
+Dealt to Player2: [X X X X X X X]
+Dealt to Player3: [3h Jh 6c J2 4d 5c 7d]
+Player0 places [Qd] [As Ac] [9h 8d 8s Th]
+Player1 places [Qc] [2d 2s] [8h 5h Kd 9d]
+Player2 places [2c] [4s 4h] [Tc 9c 6h 7h]
+Player3 places [Jh] [3h J2] [6c 4d 5c 7d]
+*** FLOP *** [Ts 6s Ad]
+*** TURN *** [Ts 6s Ad] [7s]
+*** RIVER *** [Ts 6s Ad 7s] [4c]
+*** BOARD 1 - FLOP *** [Ts 6s Ad]
+*** BOARD 2 - FLOP *** [2h 3d 3c]
+*** BOARD 1 - TURN *** [Ts 6s Ad] [7s]
+*** BOARD 2 - TURN *** [2h 3d 3c] [7c]
+*** BOARD 1 - RIVER *** [Ts 6s Ad 7s] [4c]
+*** BOARD 2 - RIVER *** [2h 3d 3c 7c] [Jc]
+*** SUMMARY * **
+Seat 1: Player0 (18,227) +443.46
+Seat 2: Player1 (51,772.52) -1,050
+Seat 3: Player2 (9,249.05) -600
+Seat 4: Player3 (31,083.97) +1,182.54
+Rake 24
+
+

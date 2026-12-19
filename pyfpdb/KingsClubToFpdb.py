@@ -26,6 +26,7 @@ _ = L10n.get_translation()
 import sys
 from HandHistoryConverter import *
 from decimal_wrapper import Decimal
+import Card
 
 # KingsClub HH Format
 
@@ -105,8 +106,19 @@ class KingsClub(HandHistoryConverter):
                              'Badeucey' : ('draw','badeucey'),
                          '2-7 Drawmaha' : ('draw','drawmaha'),
                              'Drawmaha' : ('draw','drawmaha'),
-                              'Captain' : ('draw','drawmaha')
+                              'Captain' : ('draw','drawmaha'),
+                            'Dramadugi' : ('draw','dramadugi'),
+                                  'Ari' : ('draw','ari'),
+                     'Super Stud Hi-Lo' : ('stud','sstudhilo'),
+                            'Taiwanese' : ('hold','taiwanese'),
+                'Progressive Open Face' : ('hold','ofc_prog'),
+            'Progressive Open Face 2-7' : ('hold','ofc_pr27'),
+                  'Pineapple Open Face' : ('hold','ofc_pine'),
+              'Pineapple Open Face 2-7' : ('hold','ofc_p27')
                }
+    # Scored in points with no betting: each player's result is read from the summary
+    points_games = ('taiwanese', 'ofc_prog', 'ofc_pr27', 'ofc_pine', 'ofc_p27')
+    ofc_games = ('ofc_prog', 'ofc_pr27', 'ofc_pine', 'ofc_p27')
     mixes = {
                                  'HORSE': 'horse',
                                 '8-Game': '8game',
@@ -124,13 +136,11 @@ class KingsClub(HandHistoryConverter):
     # Static regexes
     re_GameInfo     = re.compile(u"""
           \#(?P<HID>[0-9]+):\s+
-          (?P<LIMIT>No\sLimit|Limit|Pot\sLimit)\s
-          (?P<GAME>Holdem|Short\sDeck\sHoldem|Razz|Seven\sCard\sStud|Seven\sCard\sStud\sHi\-Lo|Omaha|Omaha\s(5|6)\sCard|Omaha\sHi\-Lo|Badugi|2\-7\sTriple\sDraw|2\-7\sSingle\sDraw|5\sCard\sDraw|Big\sO|2\-7\sRazz|Badacey|Badeucey|A\-5\sTriple\sDraw|A\-5\sSingle\sDraw|2\-7\sDrawmaha|Drawmaha|Captain)\s
-          \-\s(?P<SB>[,.0-9]+)/(?P<BB>[,.0-9]+)
+          ((?P<LIMIT>No\sLimit|Limit|Pot\sLimit)\s)?
+          (?P<GAME>Holdem|Short\sDeck\sHoldem|Razz|Seven\sCard\sStud|Seven\sCard\sStud\sHi\-Lo|Omaha|Omaha\s(5|6)\sCard|Omaha\sHi\-Lo|Badugi|2\-7\sTriple\sDraw|2\-7\sSingle\sDraw|5\sCard\sDraw|Big\sO|2\-7\sRazz|Badacey|Badeucey|A\-5\sTriple\sDraw|A\-5\sSingle\sDraw|2\-7\sDrawmaha|Drawmaha|Captain|Dramadugi|Ari|Super\sStud\sHi\-Lo|Taiwanese|(Progressive|Pineapple)\sOpen\sFace(\s2\-7)?)\s
+          \-\s(?P<SB>[,.0-9]+)/(?P<BB>[,.0-9]+|pt)
         """ % substitutions, re.MULTILINE|re.VERBOSE)
 
-    # Games fpdb has no model for (scored in points, or not in Card.games): skipped, not errors
-    re_Unsupported  = re.compile(r"^\#[0-9]+:\s+((No\sLimit|Limit|Pot\sLimit)\s)?(Taiwanese|Super\sStud\sHi\-Lo|Ari|Dramadugi|Progressive\sOpen\sFace|Pineapple\sOpen\sFace(\s[0-9\-]+)?)\s\-", re.MULTILINE)
 
     re_PlayerInfo   = re.compile(u"""
           ^\s?Seat\s(?P<SEAT>[0-9]+):\s
@@ -164,6 +174,7 @@ class KingsClub(HandHistoryConverter):
     re_PostBB           = re.compile(r"^%(PLYR)s: posts the big blind %(CUR)s(?P<BB>[,.0-9]+)" %  substitutions, re.MULTILINE)
     re_Antes            = re.compile(r"^%(PLYR)s: posts ante %(CUR)s(?P<ANTE>[,.0-9]+)" % substitutions, re.MULTILINE)
     re_BringIn          = re.compile(r"^%(PLYR)s brings[- ]in( low|) for %(CUR)s(?P<BRINGIN>[,.0-9]+)" % substitutions, re.MULTILINE)
+    re_PostDeadSB       = re.compile(r"^%(PLYR)s: posts dead small blind %(CUR)s(?P<SB>[,.0-9]+)" %  substitutions, re.MULTILINE)
     re_PostBoth         = re.compile(r"^%(PLYR)s: posts blind %(CUR)s(?P<SBBB>[,.0-9]+)" %  substitutions, re.MULTILINE)
     re_PostStraddle     = re.compile(r"^%(PLYR)s: (posts )?straddles? %(CUR)s(?P<STRADDLE>[,.0-9]+)" %  substitutions, re.MULTILINE)
     re_Action           = re.compile(r"""
@@ -176,6 +187,16 @@ class KingsClub(HandHistoryConverter):
                         (\s\[(?P<CARDS>.+?)\]\sdraws\s\[(?P<DRAWS1>.+?)\](\s\[(?P<DRAWS2>.+?)\])?)?\s*$"""
                          %  substitutions, re.MULTILINE|re.VERBOSE)
     re_ShowdownAction   = re.compile(r"^%s shows \[(?P<CARDS>.*)\]" % substitutions['PLYR'], re.MULTILINE)
+    # Points games (Taiwanese, Open Face)
+    re_Places           = re.compile(r"^%(PLYR)s places \[(?P<TOP>[^\]]+)\] \[(?P<MIDDLE>[^\]]+)\] \[(?P<BOTTOM>[^\]]+)\]\s*$" % substitutions, re.MULTILINE)
+    re_OFCShows         = re.compile(r"^%(PLYR)s shows \[(?P<BOTTOM>[^\]]+)\] \[(?P<MIDDLE>[^\]]+)\] \[(?P<TOP>[^\]]+)\]( \(J\d\->\S\S\))*( \((?P<STRING>.+)\))?\s*$" % substitutions, re.MULTILINE)
+    re_PointsResult     = re.compile(r"^Seat\s(?P<SEAT>[0-9]+):\s.+\s\([,.0-9]+\)(\s(?P<NET>[-+]?[,.0-9]+))?\s*$", re.MULTILINE)
+    # Super Stud Hi-Lo: each player keeps three of the five cards dealt on third street
+    re_UpdatedHand      = re.compile(r"^%(PLYR)s discards cards\. Updated hand \[(?P<CARDS>.+?)\]\s*$" % substitutions, re.MULTILINE)
+    re_SingleCard       = re.compile(r"^Dealt to (?P<PNAME>.+?): \[\S+\]\s*$")
+    # Ari: draw rounds have no street markers
+    re_DrawLine         = re.compile(r"^.+ (draws [0-9]|stands pat|discards )")
+    re_FlopCard         = re.compile(r"^\*\*\* 1ST FLOP CARD \*\*\* \[(?P<CARD>\S\S)\]", re.MULTILINE)
     re_sitsOut          = re.compile("^%s sits out" %  substitutions['PLYR'], re.MULTILINE)
     #re_ShownCards       = re.compile("^Seat (?P<SEAT>[0-9]+): %(PLYR)s %(BRKTS)s(?P<SHOWED>showed|mucked) \[(?P<CARDS>.*)\]( and (lost|(won|collected) \(%(CUR)s(?P<POT>[.\d]+)\)) with (?P<STRING>.+?)(,\sand\s(won\s\(%(CUR)s[.\d]+\)|lost)\swith\s(?P<STRING2>.*))?)?$" % substitutions, re.MULTILINE)
     #bd43 wins (279.50) from pot
@@ -226,6 +247,7 @@ class KingsClub(HandHistoryConverter):
                 ["ring", "hold", "pn"],
 
                 ["ring", "stud", "fl"],
+                ["ring", "stud", "pl"],
 
                 ["ring", "draw", "fl"],
                 ["ring", "draw", "pl"],
@@ -237,6 +259,7 @@ class KingsClub(HandHistoryConverter):
                 ["tour", "hold", "pn"],
 
                 ["tour", "stud", "fl"],
+                ["tour", "stud", "pl"],
                 
                 ["tour", "draw", "fl"],
                 ["tour", "draw", "pl"],
@@ -247,21 +270,22 @@ class KingsClub(HandHistoryConverter):
         info = {}
         m = self.re_GameInfo.search(handText)
         if not m:
-            if self.re_Unsupported.search(handText):
-                raise FpdbHandSkipped(_("Unsupported game"))
             tmp = handText[0:200]
             log.error(_("KingsClubToFpdb.determineGameType: '%s'") % tmp)
             raise FpdbParseError
 
         mg = m.groupdict()
-        if 'LIMIT' in mg:
-            info['limitType'] = self.limits[mg['LIMIT']]
+        # Points games have no limit in the header ("Taiwanese - 40/pt"); they are stored as fixed limit
+        info['limitType'] = self.limits[mg['LIMIT']] if mg.get('LIMIT') else 'fl'
         if 'GAME' in mg:
             (info['base'], info['category']) = self.games[mg['GAME']]
         if 'SB' in mg and mg['SB'] is not None:
             info['sb'] = self.clearMoneyString(mg['SB'])
         if 'BB' in mg and mg['BB'] is not None:
             info['bb'] = self.clearMoneyString(mg['BB'])
+        if info['category'] in self.points_games:
+            # The header gives the value of one point; there are no blinds
+            info['sb'] = info['bb'] = self.clearMoneyString(mg['SB'])
         
         m1 = self.re_TourNo.search(handText)      
         if m1:
@@ -282,7 +306,7 @@ class KingsClub(HandHistoryConverter):
         if m3 and 'AOF' in m3.group('TABLE') and info['category'] == 'omahahi':
             info['category'] = 'aof_omaha'
 
-        if info['limitType'] == 'fl' and info['bb'] is not None:
+        if info['limitType'] == 'fl' and info['bb'] is not None and info['category'] not in self.points_games:
             if info['type'] == 'ring':
                 try:
                     info['sb'] = self.Lim_Blinds[self.clearMoneyString(mg['BB'])][0]
@@ -304,6 +328,7 @@ class KingsClub(HandHistoryConverter):
         if hand.handText.count('*** SUMMARY *')!=1:
             raise FpdbHandPartial(_("Hand is not cleanly split into pre and post Summary"))
         
+        hand.pointsGame = hand.gametype['category'] in self.points_games
         info = {}
         m  = self.re_HandInfo.search(hand.handText,re.DOTALL)
         m1  = self.re_DateTime.finditer(hand.handText,re.DOTALL)
@@ -383,17 +408,28 @@ class KingsClub(HandHistoryConverter):
                 for i in discard_split:
                     hand.handText += i
 
+        if hand.gametype['category'] == 'ari':
+            # Up to three draws, each a block of draws / stands pat lines: mark where each one starts
+            hand.handText = self.insertMarkers(hand.handText, self.re_DrawLine, ('1ST DRAW', '2ND DRAW', '3RD DRAW'))
+        elif hand.gametype['category'] == 'sstudhilo':
+            # Fourth to seventh street are blocks of one-card "Dealt to" lines
+            hand.handText = self.insertMarkers(hand.handText, self.re_SingleCard, ('4TH STREET', '5TH STREET', '6TH STREET', '7TH STREET'), byPlayer=True)
+
         # PREFLOP = ** Dealing down cards **
         # This re fails if,  say, river is missing; then we don't get the ** that starts the river.
-        if hand.gametype['split']:
-            m =  re.search(r"\*\*\* HOLE CARDS \*\*\*(?P<PREFLOP>.+(?=\*\*\* BOARD 1 - FLOP \*\*\*)|.+)"
+        if hand.gametype['category'] in self.ofc_games:
+            m = re.search(r"(?P<PREFLOP>.+)", hand.handText, re.DOTALL)
+        elif hand.gametype['split']:
+            # Two boards (split pot games, run it twice, Taiwanese). Some hands (Big O, Taiwanese) have
+            # no HOLE CARDS line: PREFLOP then starts at the top of the hand
+            m =  re.search(r"(?:.*?\*\*\* HOLE CARDS \*\*\*)?(?P<PREFLOP>.+(?=\*\*\* BOARD 1 - FLOP \*\*\*)|.+)"
                        r"(\*\*\* BOARD 1 - FLOP \*\*\* (?P<FLOP1>\[(\S\S ?)?\S\S \S\S\].+(?=\*\*\* BOARD 2 - FLOP \*\*\*)|.+))?"
                        r"(\*\*\* BOARD 2 - FLOP \*\*\* (?P<FLOP2>\[(\S\S ?)?\S\S \S\S\].+(?=\*\*\* BOARD 1 - TURN \*\*\*)|.+))?"
                        r"(\*\*\* BOARD 1 - TURN \*\*\* \[\S\S \S\S \S\S] (?P<TURN1>\[\S\S\].+(?=\*\*\* BOARD 2 - TURN \*\*\*)|.+))?"
                        r"(\*\*\* BOARD 2 - TURN \*\*\* \[\S\S \S\S \S\S] (?P<TURN2>\[\S\S\].+(?=\*\*\* BOARD 1 - RIVER \*\*\*)|.+))?" 
                        r"(\*\*\* BOARD 1 - RIVER \*\*\* \[\S\S \S\S \S\S \S\S] (?P<RIVER1>\[\S\S\].+?(?=\*\*\* BOARD 2 - RIVER \*\*\*)|.+))?"
                        r"(\*\*\* BOARD 2 - RIVER \*\*\* \[\S\S \S\S \S\S \S\S] (?P<RIVER2>\[\S\S\].+))?", hand.handText,re.DOTALL)
-        elif hand.gametype['category'] == 'drawmaha':
+        elif hand.gametype['category'] in ('drawmaha', 'dramadugi'):
             m =  re.search(r"(?P<DEAL>.+(?=\*\*\* FLOP \*\*\*)|.+)"
                        r"(\*\*\* FLOP \*\*\*(?P<DRAWONE> (\[\S\S\] )?\[(\S\S ?)?\S\S \S\S\].+(?=\*\*\* TURN \*\*\*)|.+))?"
                        r"(\*\*\* TURN \*\*\* \[\S\S \S\S \S\S] (?P<DRAWTWO>\[\S\S\].+(?=\*\*\* RIVER \*\*\*)|.+))?"
@@ -409,6 +445,12 @@ class KingsClub(HandHistoryConverter):
                        r"(\*\*\* TURN \*\*\* \[\S\S \S\S \S\S] (?P<TURN>\[\S\S\].+(?=\*\*\* RIVER \*\*\*)|.+))?"
                        r"(\*\*\* RIVER \*\*\* \[\S\S \S\S \S\S \S\S] (?P<RIVER>\[\S\S\].+))?", post,re.DOTALL)
             
+        elif hand.gametype['category'] == 'sstudhilo':
+            m =  re.search(r"(?P<THIRD>.+(?=\*\*\* 4TH STREET \*\*\*)|.+)"
+                           r"(\*\*\* 4TH STREET \*\*\*(?P<FOURTH>.+(?=\*\*\* 5TH STREET \*\*\*)|.+))?"
+                           r"(\*\*\* 5TH STREET \*\*\*(?P<FIFTH>.+(?=\*\*\* 6TH STREET \*\*\*)|.+))?"
+                           r"(\*\*\* 6TH STREET \*\*\*(?P<SIXTH>.+(?=\*\*\* 7TH STREET \*\*\*)|.+))?"
+                           r"(\*\*\* 7TH STREET \*\*\*(?P<SEVENTH>.+))?", hand.handText,re.DOTALL)
         elif hand.gametype['base'] in ("stud"):
             arr = hand.handText.split('*** 3RD STREET ***')
             if self.re_BringIn.search(arr[0]):
@@ -432,6 +474,11 @@ class KingsClub(HandHistoryConverter):
             elif hand.gametype['category'] == 'a5_1draw':
                 m =  re.search(r"(?P<DEAL>.+(?=\*\*\* 1ST DRAW \*\*\*)|.+)"
                            r"(\*\*\* 1ST DRAW \*\*\*(?P<DRAWONE>.+))?", hand.handText,re.DOTALL)
+            elif hand.gametype['category'] == 'ari':
+                m =  re.search(r"(?P<DEAL>.+(?=\*\*\* 1ST DRAW \*\*\*)|.+)"
+                           r"(\*\*\* 1ST DRAW \*\*\*(?P<DRAWONE>.+(?=\*\*\* 2ND DRAW \*\*\*)|.+))?"
+                           r"(\*\*\* 2ND DRAW \*\*\*(?P<DRAWTWO>.+(?=\*\*\* 3RD DRAW \*\*\*)|.+))?"
+                           r"(\*\*\* 3RD DRAW \*\*\*(?P<DRAWTHREE>.+))?", hand.handText,re.DOTALL)
             else:
                 m =  re.search(r"(?P<PREDEAL>.+(?=\*\*\* 1ST BETTING ROUND \*\*\*)|.+)"
                            r"(\*\*\* 1ST BETTING ROUND \*\*\*(?P<DEAL>.+(?=\*\*\* 1ST DRAW \*\*\*)|.+))?"
@@ -439,7 +486,12 @@ class KingsClub(HandHistoryConverter):
                            r"(\*\*\* 2ND DRAW \*\*\*(?P<DRAWTWO>.+(?=\*\*\* 3RD DRAW \*\*\*)|.+))?"
                            r"(\*\*\* 3RD DRAW \*\*\*(?P<DRAWTHREE>.+))?", hand.handText,re.DOTALL)
         hand.addStreets(m)
-        if hand.gametype['base'] in ("hold") and not hand.gametype['split']:
+        if hand.gametype['category'] == 'ari':
+            # Ari's one community card, shown before the first betting round
+            m1 = self.re_FlopCard.search(hand.handText)
+            if m1:
+                hand.setCommunityCards('FLOPET', [m1.group('CARD')])
+        if hand.gametype['base'] in ("hold") and not hand.gametype['split'] and not hand.pointsGame:
             m1 =  re.search(
                 r"(\*\*\* BOARD 1 - RIVER \*\*\* \[(?P<FLOP1>\S\S \S\S \S\S) (?P<TURN1>\S\S)] (?P<RIVER1>\[\S\S\].+(?=\*\*\* BOARD 2 - RIVER \*\*\*)|.+))"
                 r"(\*\*\* BOARD 2 - RIVER \*\*\* \[(?P<FLOP2>(\S\S|\-) (\S\S|\-) (\S\S|\-)) (?P<TURN2>(\S\S|\-))] (?P<RIVER2>\[\S\S\].+))", post,re.DOTALL)
@@ -462,6 +514,24 @@ class KingsClub(HandHistoryConverter):
                         hand.streets.update({'TURN': m2.group('TURN')})
                     hand.streets.update({'RIVER': m2.group('RIVER')})
             
+
+    def insertMarkers(self, text, regex, markers, byPlayer=False):
+        """Insert '*** MARKER ***' lines before each block of lines matching regex, up to len(markers) blocks.
+           With byPlayer, a block also ends when a player already in it appears again."""
+        pre, sep, post = text.partition('*** SUMMARY *')
+        out, n, inblock, players = [], 0, False, set()
+        for line in pre.splitlines(True):
+            found = regex.match(line)
+            if found:
+                name = found.group('PNAME') if byPlayer else None
+                if (not inblock or (byPlayer and name in players)) and n < len(markers):
+                    out.append("*** %s ***\n" % markers[n])
+                    n += 1
+                    players = set()
+                players.add(name)
+            inblock = bool(found)
+            out.append(line)
+        return "".join(out) + sep + post
 
     def readCommunityCards(self, hand, street): # street has been matched by markStreets, so exists in this hand
         if street!='FLOPET' or hand.streets.get('FLOP')==None:   # a list of streets which get dealt community cards (i.e. all but PREFLOP)
@@ -523,7 +593,22 @@ class KingsClub(HandHistoryConverter):
                 'big blind', 
                 str(Decimal(self.clearMoneyString(a.group('BB')))*100) if hand.tourNo is not None else self.clearMoneyString(a.group('BB'))
             )
+        for a in self.re_PostDeadSB.finditer(hand.handText):
+            # Dead small blind: goes in the pot but counts toward no bet. Not addBlind('secondsb'),
+            # which uses the game's small blind, and Lim_Blinds can make that differ from the amount posted
+            player = a.group('PNAME')
+            hand.checkPlayerExists(player, 'readBlinds')
+            amount = Decimal(self.clearMoneyString(a.group('SB')))
+            if hand.tourNo is not None:
+                amount = amount * 100
+            hand.stacks[player] -= amount
+            hand.actions['BLINDSANTES'].append((player, 'secondsb', amount, hand.stacks[player]==0))
+            hand.bets['BLINDSANTES'][player].append(amount)
+            hand.pot.addCommonMoney(player, amount)
+            hand.posted = hand.posted + [[player, 'secondsb']]
         for a in self.re_PostBoth.finditer(hand.handText):
+            if a.group('PNAME') == '???' and Decimal(self.clearMoneyString(a.group('SBBB'))) == 0:
+                continue  # placeholder line some hands carry: "???: posts blind 0"
             hand.addBlind(
                 a.group('PNAME'), 
                 'big blind', 
@@ -539,6 +624,10 @@ class KingsClub(HandHistoryConverter):
     def readHoleCards(self, hand):
 #    streets PREFLOP, PREDRAW, and THIRD are special cases beacause
 #    we need to grab hero's cards
+        if hand.pointsGame:
+            return self.readPointsHoleCards(hand)
+        if hand.gametype['category'] == 'sstudhilo':
+            self.readSuperStudThird(hand)
         for street in ('PREFLOP', 'DEAL'):
             if street in hand.streets.keys():
                 m = self.re_HeroCards.finditer(hand.streets[street])
@@ -554,6 +643,7 @@ class KingsClub(HandHistoryConverter):
 
         for street, text in hand.streets.iteritems():
             if not text or street in ('PREFLOP', 'DEAL'): continue  # already done these
+            if street == 'THIRD' and hand.gametype['category'] == 'sstudhilo': continue
             m = self.re_HeroCards.finditer(hand.streets[street])
             for found in m:
                 player = found.group('PNAME')
@@ -574,6 +664,52 @@ class KingsClub(HandHistoryConverter):
                     hand.addHoleCards(street, player, open=newcards, closed=oldcards, shown=False, mucked=False, dealt=False)
 
 
+    def readPointsHoleCards(self, hand):
+        """Taiwanese and Open Face: every player's cards are shown face up when placed.
+           Taiwanese keeps the 7 cards in placing order (1, 2, 4); Open Face keeps the 13 cards
+           bottom, middle, top, with jokers replaced as the shows line gives them."""
+        if len(hand.players) < 2:
+            raise FpdbHandPartial(_("Less than 2 players - Assuming hand '%s' was cancelled.") % hand.handid)
+        for found in self.re_HeroCards.finditer(hand.handText):
+            if [x for x in found.group('NEWCARDS').split(' ') if x != 'X']:
+                hand.hero = found.group('PNAME')
+        cards = {}
+        for found in self.re_Places.finditer(hand.handText):
+            rows = [found.group('BOTTOM'), found.group('MIDDLE'), found.group('TOP')]
+            if hand.gametype['category'] == 'taiwanese':
+                rows.reverse()
+            cards[found.group('PNAME')] = [c for c in " ".join(rows).split(' ') if c not in ('-', '')]
+        strings = {}
+        if hand.gametype['category'] in self.ofc_games:
+            for found in self.re_OFCShows.finditer(hand.handText):
+                cards[found.group('PNAME')] = " ".join([found.group('BOTTOM'), found.group('MIDDLE'), found.group('TOP')]).split(' ')
+                strings[found.group('PNAME')] = found.group('STRING')
+        for player, hcs in cards.iteritems():
+            hcs = [c if c in Card.encodeCardList else '0x' for c in hcs]  # jokers are stored as unknown cards
+            hand.addHoleCards('PREFLOP', player, closed=hcs, shown=True, mucked=False, dealt=(player == hand.hero))
+            if strings.get(player):
+                hand.showdownStrings[player] = strings[player]
+
+    def readSuperStudThird(self, hand):
+        """Super Stud Hi-Lo deals five cards on third street; each player then keeps three
+           ("discards cards. Updated hand [..]"). Store the three kept, or all five dealt if the player
+           folded before the discard."""
+        text = hand.streets['THIRD']
+        kept = dict((u.group('PNAME'), u.group('CARDS').split(' ')) for u in self.re_UpdatedHand.finditer(text))
+        for found in self.re_HeroCards.finditer(text):
+            player = found.group('PNAME')
+            dealt = found.group('NEWCARDS').split(' ')
+            known = [x for x in dealt if x != 'X']
+            if len(known) == len(dealt):
+                hand.hero = player
+            if player in kept:
+                closed, opencards = kept[player][0:2], kept[player][2:]
+            elif len(known) == len(dealt):
+                closed, opencards = known[0:2], known[2:]
+            else:
+                closed, opencards = ['0x'] * (len(dealt) - len(known)), known
+            hand.addHoleCards('THIRD', player, closed=closed, open=opencards, shown=False, mucked=False, dealt=(player == hand.hero))
+
     def readAction(self, hand, street):
         if hand.gametype['split'] and street in hand.communityStreets:
             s = street + '2'
@@ -584,7 +720,7 @@ class KingsClub(HandHistoryConverter):
         m = self.re_Action.finditer(hand.streets[s])
         for action in m:
             acts = action.groupdict()
-            if action.group('ATYPE') in (' discards', ' stands pat', ' draws') and hand.gametype['category'] == 'drawmaha':
+            if action.group('ATYPE') in (' discards', ' stands pat', ' draws') and hand.gametype['category'] in ('drawmaha', 'dramadugi'):
                 street = 'DRAWTWO'
             #log.error("DEBUG: %s acts: %s" % (street, acts))
             if action.group('ATYPE') == ' folds':
@@ -644,11 +780,13 @@ class KingsClub(HandHistoryConverter):
         pass
 
     def readCollectPot(self,hand):
-        if ((hand.gametype['category'] == '27_1draw' and hand.gametype['limitType'] == 'nl')):
+        if ((hand.gametype['category'] == '27_1draw' and hand.gametype['limitType'] == 'nl')) or hand.pointsGame:
             hand.adjustCollected = False
         else:
             hand.adjustCollected = True
-        for m in self.re_CollectPot.finditer(hand.handText):
+        if hand.pointsGame:
+            self.readPointsResults(hand)
+        for m in self.re_CollectPot.finditer(hand.handText if not hand.pointsGame else ''):
             pot = str(Decimal(self.clearMoneyString(m.group('POT')))*100) if hand.tourNo is not None else self.clearMoneyString(m.group('POT'))
             hand.addCollectPot(player=m.group('PNAME'),pot=pot)
         for m in self.re_Rake.finditer(hand.handText):
@@ -657,7 +795,90 @@ class KingsClub(HandHistoryConverter):
             else:
                 hand.rakes['rake'] = Decimal(self.clearMoneyString(m.group('RAKE')))
 
+    def readPointsResults(self, hand):
+        """Points games have no betting: the summary gives each player's net result.
+           A loser's loss goes into the pot as common money (like a dead ante, but without the
+           uncalled-ante return in Pot.end), a winner collects their net, and the rake is what is left."""
+        pre, post = hand.handText.split('*** SUMMARY *')
+        seats = dict((p[0], p[1]) for p in hand.players)
+        for m in self.re_PointsResult.finditer(post):
+            player = seats.get(int(m.group('SEAT')))
+            if player is None:
+                continue
+            sign = m.group('NET') or '0'  # a player who broke even has no result
+            net = Decimal(self.clearMoneyString(sign.lstrip('+-')))
+            if hand.tourNo is not None:
+                net = net * 100
+            hand.dealt.add(player)  # no actions: keeps sittingOut() from dropping the player
+            if sign.startswith('-') and net > 0:
+                hand.pot.addCommonMoney(player, net)
+            elif net > 0:
+                hand.addCollectPot(player=player, pot=str(net))
+
+    def readNets(self, hand):
+        """Each player's net result from the summary ("Seat N: name (stack) -1,050"), by player name."""
+        pre, post = hand.handText.split('*** SUMMARY *')
+        seats = dict((p[0], p[1]) for p in hand.players)
+        nets = {}
+        for m in self.re_PointsResult.finditer(post):
+            player = seats.get(int(m.group('SEAT')))
+            if player is None:
+                continue
+            net = Decimal(self.clearMoneyString(m.group('NET') or '0'))
+            nets[player] = net * 100 if hand.tourNo is not None else net
+        return nets
+
+    def reportedRake(self, hand):
+        reported = hand.rakes.get('rake') or Decimal(0)
+        return reported * 100 if hand.tourNo is not None else reported
+
+    def rebuildCollected(self, hand):
+        """Some hands with a side pot leave it out of the "wins" lines, or print the winner's final
+           stack as the pot. Rebuild what each player collected from the summary nets:
+           collected = net + what the player put in. Only used if the result adds up to the reported rake."""
+        nets = self.readNets(hand)
+        if not nets:
+            return False
+        reported = self.reportedRake(hand)
+        collected = []
+        for p in hand.players:
+            player = p[1]
+            won = nets.get(player, Decimal(0)) + hand.pot.committed[player] + hand.pot.common[player]
+            if won < 0:
+                return False
+            if won > 0:
+                collected.append([player, won])
+        total = sum([c[1] for c in collected])
+        if total + reported != hand.totalpot:
+            return False
+        hand.collected = collected
+        hand.collectees = dict((c[0], c[1]) for c in collected)
+        hand.totalcollected = total
+        hand.rake = reported
+        return True
+
+    def getRake(self, hand):
+        if not hand.pointsGame:
+            try:
+                HandHistoryConverter.getRake(self, hand)
+            except FpdbParseError:
+                if self.rebuildCollected(hand):
+                    log.info(_("KingsClubToFpdb.getRake: '%s': collected amounts rebuilt from the summary") % hand.handid)
+                    return
+                raise
+            if hand.rake != self.reportedRake(hand) and self.rebuildCollected(hand):
+                # The wins lines missed a pot (the rake came out wrong); the summary nets add up
+                log.info(_("KingsClubToFpdb.getRake: '%s': collected amounts rebuilt from the summary") % hand.handid)
+            return
+        hand.rake = hand.totalpot - hand.totalcollected
+        reported = self.reportedRake(hand)
+        if hand.rake != reported:
+            log.error(_("KingsClubToFpdb.getRake: '%s': results do not add up: rake %s, reported %s") % (hand.handid, hand.rake, reported))
+            raise FpdbParseError
+
     def readShownCards(self,hand):
+        if hand.pointsGame:
+            return  # read with the hole cards
         runIt = False
         for shows in self.re_ShowdownAction.finditer(hand.handText):
             player = shows.group('PNAME').replace('Run 1: ', '')
@@ -665,6 +886,9 @@ class KingsClub(HandHistoryConverter):
                 runIt = True
             else:
                 cards = [x for x in shows.group('CARDS').split(' ') if x != 'X']
+                if hand.gametype['category'] == 'sstudhilo' and len(cards) < 7:
+                    hand.shown.add(player)  # cards already read street by street
+                    continue
                 hand.addShownCards(cards, player, shown=True, mucked=False)
         if runIt and 'DRAWTWO' in hand.holeStreets:
             # Run it twice in a triple draw: DRAWTWO is already a real street, and fpdb has

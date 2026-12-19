@@ -74,6 +74,7 @@ class Hand(object):
         self.checkForUncalled = False
         self.adjustCollected = False
         self.cashedOut = False
+        self.pointsGame = False  # Taiwanese / Open Face: results read from the summary
 
         # tourney stuff
         self.tourNo = None
@@ -1312,7 +1313,7 @@ class DrawHand(Hand):
         self.allStreets = ['BLINDSANTES', 'DEAL', 'DRAWONE']
         self.holeStreets = ['DEAL', 'DRAWONE']
         self.actionStreets = ['BLINDSANTES', 'DEAL', 'DRAWONE']
-        if gametype['category'] in ["27_3draw","badugi", "a5_3draw", "badacey", "badeucey", "drawmaha"]:
+        if gametype['category'] in ["27_3draw","badugi", "a5_3draw", "badacey", "badeucey", "drawmaha", "dramadugi", "ari"]:
             self.streetList += ['DRAWTWO', 'DRAWTHREE']
             self.allStreets += ['DRAWTWO', 'DRAWTHREE']
             self.holeStreets += ['DRAWTWO', 'DRAWTHREE']
