@@ -1,0 +1,43 @@
+GAME #10804136133 Version:24.3.1.10 Uncalled:Y Texas Hold'em NL  Tournament 2024-06-24 16:29:39/GMT
+Table Size 8
+Table 1,000€ GTD|Classic, 1092822702, 1092193760 (Tournament: 1,000€ GTD|Classic Buy-In: €0)
+Seat 1: Player1 (€17,940.00 in chips)
+Seat 2: Player0 (€8,815.00 in chips)  DEALER
+Seat 4: Player3 (€16,923.00 in chips)
+Seat 5: Player2 (€4,422.00 in chips)
+Seat 6: Player4 (€28,494.00 in chips)
+Seat 7: Player6 (€9,906.00 in chips)
+Seat 10: Player5 (€9,909.00 in chips)
+Player3: Post Ante €24.00
+Player2: Post Ante €24.00
+Player4: Post Ante €24.00
+Player6: Post Ante €24.00
+Player5: Post Ante €24.00
+Player1: Post Ante €24.00
+Player0: Post Ante €24.00
+Player3: Post SB €150.00
+Player2: Post BB €300.00
+*** HOLE CARDS ***
+Dealt to Player3 [HA CJ]
+Player4: Fold
+Player6: Fold
+Player5: Fold
+Player1: Raise (NF) €600.00
+Player0: Call €600.00
+Player3: Raise (NF) €2,100.00
+Player2: Fold
+Player1: Fold
+Player0: Call €1,500.00
+*** FLOP *** [H9 H5 D2]
+Player3: Bet €1,738.00
+Player0: Call €1,738.00
+*** TURN *** [H6]
+Player3: Check
+Player0: Bet €4,953.00
+Player3: Call €4,953.00
+*** RIVER *** [S4]
+*** SUMMARY ***
+Total pot €18,650.00 Rake €0.00
+Player0: Shows [DJ DK] High Card, King
+Player3: Shows [HA CJ] High Card, Ace
+Player3: wins €18,650.00

@@ -148,7 +148,7 @@ class PokerTracker(HandHistoryConverter):
     re_HandInfo_Tour     = re.compile("""
           # name, table number, tournament number (-E2 = second entry); older files have one number only
           ^Table\s(?P<TABLE>.*),\s(?P<TOURNO>\d+)(\-E\d+)?\s
-          (?P<TOUR>\(Tournament:\s(.+)?\sBuy\-In:\s(?P<BUYIN>(?P<BIAMT>(%(LS)s)\s?[%(NUM)s]+)\s?\+?\s?(?P<BIRAKE>(%(LS)s)\s?[%(NUM)s]+)(\s\+\s(?P<BOUNTY>(%(LS)s)\s?[%(NUM)s]+))?|Satellite[^)]*)\))
+          (?P<TOUR>\(Tournament:\s(.+(\\n.+)?)?\sBuy\-In:\s(?P<BUYIN>(?P<BIAMT>(%(LS)s)\s?[%(NUM)s]+)\s?\+?\s?(?P<BIRAKE>(%(LS)s)\s?[%(NUM)s]+)(\s\+\s(?P<BOUNTY>(%(LS)s)\s?[%(NUM)s]+))?|Satellite[^)]*|(%(LS)s)0)\))
           """ % substitutions
           , re.MULTILINE|re.VERBOSE)
     
@@ -167,8 +167,8 @@ class PokerTracker(HandHistoryConverter):
     re_SecondBoard  = re.compile(r"^SECOND (?P<STREET>FLOP|TURN|RIVER) \[(?P<CARDS>[^\]]+)\]", re.MULTILINE)
 
     re_Identify     = re.compile(u'(EverestPoker\sGame\s\#|GAME\s\#|MERGE_GAME\s\#|Merge\sGame\s\#|\*{2}\s(Game\sID|Hand\s\#)\s)\d+')
-    re_SplitHands   = re.compile('\n\n\n+?|\n\n(?=GAME #)')
-    re_TailSplitHands   = re.compile('(\n\n\n+|\n\n(?=GAME #))')
+    re_SplitHands   = re.compile('\n\n\n+?|\n+(?=GAME #)')
+    re_TailSplitHands   = re.compile('(\n\n\n+|\n+(?=GAME #))')
     re_Button       = re.compile('The button is in seat #(?P<BUTTON>\d+)', re.MULTILINE)
     re_Board1       = re.compile(r"\[(?P<CARDS>.+)\]")
     re_Board2       = re.compile(r":\s(?P<CARDS>.+)\n")
@@ -386,7 +386,7 @@ class PokerTracker(HandHistoryConverter):
                             hand.buyinCurrency="NA"
                             hand.maxseats = None
                     if self.sitename != 'Merge' or hand.buyin==0:
-                        if info[key] == 'Freeroll' or 'Free' in tourneyname or info[key].startswith('Satellite'):
+                        if info[key] == 'Freeroll' or 'Free' in tourneyname or info['BIAMT'] is None:
                             hand.buyin = 0
                             hand.fee = 0
                             hand.buyinCurrency = "FREE"
