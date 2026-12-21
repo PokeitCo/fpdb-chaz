@@ -38,6 +38,17 @@ HEADERS = (
      'ring', 'holdem', '50', '100', '2024/12/02 23:23:40'),
     (u"Coinpoker Hand #175211500838: Hold'em No Limit ($0.01/$0.02 USD) - 2026/11/10 23:00:39 EST",
      'ring', 'holdem', '0.01', '0.02', '2026/11/11 04:00:39'),
+    (u"Poker Hand #25216817: 5 Card Omaha Pot Limit (2000/4000) - 2022/02/17 16:38:49 GMT",
+     'ring', '5_omahahi', '2000', '4000', '2022/02/17 16:38:49'),
+    (u"Hand #242633002: Hold'em No Limit (\u20ac0.05/\u20ac0.10 ante \u20ac0.01 eur) 2025/05/20 03:59:17 GMT",
+     'ring', 'holdem', '0.05', '0.10', '2025/05/20 03:59:17'),
+    (u"Hand #129262913: Tournament #1070249, 5 x \u20ae5 Ticket Freeroll Hold'em No Limit (50/100 play) 2024/05/03 15:05:17 GMT",
+     'tour', 'holdem', '50', '100', '2024/05/03 15:05:17'),
+    (u"CoinPoker Hand #21570840: Hold'em No Limit (\u20ac2.50/\u20ac5 EUR) - 2020/05/10 07:01:41 ET",
+     'ring', 'holdem', '2.50', '5', '2020/05/10 11:01:41'),
+    # the symbols were saved as UTF-8 and read as Windows-1251
+    (u"Hand #284743503: Hold'em No Limit (\u0432\u201a\u00ac0.01/\u0432\u201a\u00ac0.02 eur) 2025/08/20 02:29:57 GMT",
+     'ring', 'holdem', '0.01', '0.02', '2025/08/20 02:29:57'),
 )
 
 
@@ -63,6 +74,24 @@ def test_leaves_gg_hands_alone():
     ):
         assert not CoinPoker.re_Identify.search(header), header
         assert GGPokerToFpdb.GGPoker.re_Identify.search(header), header
+
+
+def test_euros_are_a_label_on_usdt_tables():
+    header = u"Hand #1: Hold'em No Limit (\u20ac0.05/\u20ac0.10 eur) 2017/09/26 04:32:05 GMT\nTable '%s' 6-max Seat #1 is the button"
+    for (table, currency) in ((u'NL \u20ae10 I', 'USD'), (u'Amarillo I', 'EUR')):
+        assert converter().determineGameType(converter().toStars(header % table))['currency'] == currency, table
+
+
+def test_blank_lines_after_a_hand_do_not_hang():
+    text = u"Hand #1: Hold'em No Limit (1/2) 2025/05/20 03:59:17 GMT\nTable '1'\n"
+    assert len([h for h in CoinPoker.re_SplitHands.split(text + u'\n' * 500 + u'x\n\n' + text) if h.strip()]) == 2
+
+
+def test_dead_small_blind_is_not_part_of_a_call():
+    lines = converter().actions([
+        u"Seat 1: A (10 in chips)", u"Seat 2: B (10 in chips)",
+        u"B: posts big blind 1", u"A: posts small blind (dead) 0.50", u"A: ALLIN 9.50"], u'$')
+    assert lines[2:] == [u"B: posts big blind 1", u"A: posts small blind 0.50", u"A: raises 8.50 to 9.50 and is all-in"], lines
 
 
 def test_unknown_game_is_a_parse_error():

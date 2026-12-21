@@ -1,0 +1,28 @@
+Hand #284743503: Hold'em No Limit (в‚¬0.01/в‚¬0.02 eur) 2025/08/20 02:29:57 GMT
+Table 'в‚®1' 7-max Seat #3 is the button
+Seat 3: Player2 (в‚¬1.45 in chips)
+Seat 5: Player0 (в‚¬3.34 in chips)
+Seat 6: Player1 (в‚¬2.19 in chips) is sitting out
+Player2: posts small blind в‚¬0.01
+Player0: posts big blind в‚¬0.02
+*** HOLE CARDS ***
+Player2: raises в‚¬0.03 to в‚¬0.05
+Player0: calls в‚¬0.03
+*** FLOP *** [Ks 3c 9d]
+Player0: checks
+Player2: checks
+*** TURN *** [Ks 3c 9d] [Qd]
+Player0: bets в‚¬0.09
+Player2: raises в‚¬0.20 to в‚¬0.29
+Player0: folds
+Uncalled bet (в‚¬0.20) returned to Player2
+Player2 collected в‚¬0.27 from pot
+Player2 has timed out
+Player2: doesn't show hand
+*** SUMMARY ***
+Total pot в‚¬0.28 | Rake в‚¬0.01
+Board [ Ks 3c 9d Qd ]
+Game ended: 2025/08/20 02:30:35 GMT
+Seat 3: Player2 (button) collected (в‚¬0.27)
+Seat 5: Player0 (big blind) folded on the Turn
+Seat 6: Player1 folded before Flop (didn't bet)

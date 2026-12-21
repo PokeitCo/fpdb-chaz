@@ -31,8 +31,12 @@ layout (toStars) and lets PokerStarsToFpdb read it. The headers seen so far:
   CoinPoker Hand #N: Tournament #N, ₮22 Mini Sunday Special Hold'em No Limit (600/1200 ante 150 play) ...
       The older client (2024 to early 2026). It leaves the ₮ off the amounts.
   Poker Hand #N: Hold'em No Limit (50/100) 2024/12/02 23:23:40 GMT
-      The same, from 2024, without the site's name. GGPoker's header starts the
-      same way: re_Identify tells them apart.
+      The same, from 2022 to 2025, without the site's name. GGPoker's header starts
+      the same way: re_Identify tells them apart.
+  Hand #N: Hold'em No Limit (€0.01/€0.02 ante €0.00 eur) 2024/11/18 17:34:19 GMT
+      The same again, without 'Poker'. The € is only a label: the tables are ₮ tables.
+      The same software also ran a euro room. Its cash hands, from 2017 to 2020, have
+      no ₮ in the table's name: they keep their euros.
   CoinPoker Hand #N: Omaha Pot Limit (₮0.50/₮1.00 - Ante ₮0.20 CPCC) - 2026/02/22 18:28:09 UTC
       Made by a hand history converter (CPCC), from any year.
 
@@ -63,15 +67,18 @@ class CoinPoker(PokerStars):
     codepage = ("utf8", "cp1252")
     siteId   = 33  # Needs to match id entry in Sites database
 
-    # An unbranded header is CoinPoker's when it has a ₮ in it, or no ' - ' before the date
+    # An unbranded header is CoinPoker's when it has a ₮ in it, no ' - ' before the date, or a time in GMT
     re_Identify = re.compile(u'(Coin[Pp]oker\\sHand\\s\\#\\d+:'
-                             u'|(?<!\\S)Poker\\sHand\\s\\#\\d+:(?=[^\\n]*(\u20ae|\\)\\s\\d{4}/\\d\\d/\\d\\d\\s)))')
+                             u'|(?<!\\S)Poker\\sHand\\s\\#\\d+:(?=[^\\n]*(\u20ae|\\)\\s\\d{4}/\\d\\d/\\d\\d\\s|:\\d\\d\\sGMT))'
+                             u'|^[ \\t]*Hand\\s\\#\\d+:(?=[^\\n]*\\)\\s(-\\s)?\\d{4}/\\d\\d/\\d\\d\\s[\\d:]+\\sGMT))', re.MULTILINE)
 
     # Some texts have blank lines inside a hand: a new hand starts at its header
-    re_SplitHands = re.compile(u'(?:\\s?\\n)+(?=\\s*(?:Coin[Pp]oker|Poker)\\sHand\\s\\#\\d+:|\\Z)')
+    re_SplitHands = re.compile(u'\\n\\s*(?=(?:(?:Coin[Pp]oker|Poker)\\s)?Hand\\s\\#\\d+:|\\Z)')
 
     # Also reads the site's own text, for Anonymise.py
-    re_PlayerInfo = re.compile(PokerStars.re_PlayerInfo.pattern.replace(u'\\((', u'\\((\u20ae|', 1), PokerStars.re_PlayerInfo.flags)
+    re_PlayerInfo = re.compile(PokerStars.re_PlayerInfo.pattern
+                               .replace(u'\\((', u'\\((\u20ae|[\u0432\u00e2]\u201a[\u00ae\u00ac]|', 1)
+                               .replace(u'(?P<CASH>[,.0-9]+)', u'(?P<CASH>[,.0-9]+(e\\+\\d\\d)?)', 1), PokerStars.re_PlayerInfo.flags)
 
     # PokerStars' header regex, for the header toStars() writes
     re_GameInfo = re.compile(
@@ -80,14 +87,14 @@ class CoinPoker(PokerStars):
         PokerStars.re_GameInfo.flags)
 
     re_Header = re.compile(u"""
-        ^\\s*(Coin[Pp]oker|Poker)\\sHand\\s\\#(?P<HID>\\d+):\\s+
+        ^\\s*((Coin[Pp]oker|Poker)\\s)?Hand\\s\\#(?P<HID>\\d+):\\s+
         (Tournament\\s\\#(?P<TOURNO>\\d+),\\s+(?P<TNAME>[^\\n]*?)\\s*)?
         (?P<GAME>NLH|PLO(\\s?[456])?|Hold'em\\sNo\\sLimit|([56]\\sCard\\s)?Omaha(\\sHi/Lo)?\\sPot\\sLimit)\\s
         (-\\s)?(Level\\??\\s([^\\s(]+\\s)?)?
-        \\([\u20ae$]?(?P<SB>[,.\\d]+)/[\u20ae$]?(?P<BB>[,.\\d]+)
-        (/[\u20ae$]?[,.\\d]+|\\s(-\\s)?[Aa]nte\\s[\u20ae$]?[,.\\d]+)?
-        (\\s(CPCC|USD|play))?\\s*\\)
-        \\s*(-\\s*)?
+        \\([\u20ae$\u20ac]?(?P<SB>[,.\\d]+)/[\u20ae$\u20ac]?(?P<BB>[,.\\d]+)
+        (/[\u20ae$]?[,.\\d]+|\\s(-\\s)?[Aa]nte(\\s[\u20ae$\u20ac]?[,.\\d]+)?)?
+        (\\s(CPCC|USD|EUR|eur|play))?\\s*\\)
+        \\s*(-\\s*)*
         (?P<TIME>\\d{4}/\\d\\d/\\d\\d\\s\\d+:\\d+:\\d+)([ ](?P<TZ>[A-Z]{2,5}\\b|[+-]\\d{2}(:?\\d{2})?))?
         [^\\n]*\\n""", re.VERBOSE)
     re_TourneyLine = re.compile(u"^Tournament '(?P<TNAME>.*)' '(?P<TOURNO>\\d+)' ")
@@ -118,8 +125,12 @@ class CoinPoker(PokerStars):
                                u'(?P<REST>( \\[.*)?)$')
     re_Street   = re.compile(u'^\\*\\*\\* ((?P<RUN>FIRST|SECOND) )?(?P<STREET>FLOP|TURN|RIVER|SHOW ?DOWN) \\*\\*\\*')
     re_Seat     = re.compile(u'^Seat (?P<SEAT>\\d+): (?P<PNAME>.+) \\([,.\\d]+ in chips(, [,.\\d]+ bounty)?\\)')
+    re_Label    = re.compile(u'\u20ac(?=[\\d,.])')
+    # A ₮ or € that was saved as UTF-8 and read as Windows-1251 or Windows-1252
+    re_Garbled  = re.compile(u'[\u0432\u00e2]\u201a([\u00ae\u00ac])')
     re_Chips    = re.compile(u'\u20ae(?=[\\d,.])')
-    re_Blinds   = re.compile(u'^posts (auto )?(?P<TYPE>small blind|big blind|straddle) (?P<AMT>[,.\\d]+)')
+    re_BigNumber = re.compile(u'(?<![\\w.])\\d\\.\\d+e\\+\\d\\d(?!\\w)')
+    re_Blinds   = re.compile(u'^posts (auto )?(?P<TYPE>small blind|big blind|straddle)(?P<DEAD> \\(dead\\))? (?P<AMT>[,.\\d]+)')
     re_Straddle = re.compile(u'^STRADDLE (?P<AMT>[,.\\d]+)')
     re_Bets     = re.compile(u'^(?P<ACT>bets|calls) (?P<AMT>[,.\\d]+)')
     re_RaiseTo  = re.compile(u'^raises [,.\\d]+ to (?P<AMT>[,.\\d]+)')
@@ -128,8 +139,8 @@ class CoinPoker(PokerStars):
     re_Return   = re.compile(u'^RETURN (?P<AMT>[,.\\d]+)')
     re_Splash   = re.compile(u'^(MEGA )?SPLASH dropped (?P<AMT>[,.\\d]+)')
     re_Showed   = re.compile(u'^(?P<HEAD>Seat \\d+: (?P<PNAME>.+?)( \\([a-z /]+\\))*) showed (?P<CARDS>\\[[^\\]]*\\])(?P<REST>.*)$')
-    re_Totals   = re.compile(u'^Total pot \\$?(?P<POT>[,.\\d]+)( \\| (Rake|CC) \\$?(?P<RAKE>[,.\\d]+))?'
-                             u'( \\| Splash Fee \\$?(?P<FEE>[,.\\d]+))?', re.MULTILINE)
+    re_Totals   = re.compile(u'^Total pot [$\u20ac]?(?P<POT>[,.\\d]+)( \\| (Rake|CC) [$\u20ac]?(?P<RAKE>[,.\\d]+))?'
+                             u'( \\| Splash Fee [$\u20ac]?(?P<FEE>[,.\\d]+))?', re.MULTILINE)
     re_Uncalled = re.compile(u'^Uncalled bet \\(', re.MULTILINE)
     re_AllInLine = re.compile(u'^.+: (bets|calls|raises) .* and is all-in$', re.MULTILINE)
 
@@ -140,11 +151,13 @@ class CoinPoker(PokerStars):
 
     def toStars(self, handText):
         """Rewrite one CoinPoker hand into the PokerStars layout."""
+        handText = self.re_Garbled.sub(lambda m: u'\u20ae' if m.group(1) == u'\u00ae' else u'\u20ac', handText)
         m = self.re_Header.match(handText)
         if not m:
             log.error(_("CoinPokerToFpdb.toStars: '%s'") % handText[0:200])
             raise FpdbParseError
-        lines = [line.strip() for line in handText[m.end():].split(u'\n') if line.strip()]
+        text = self.re_BigNumber.sub(self.plainNumber, self.re_Label.sub(u'\u20ae', handText[m.end():]))
+        lines = [line.strip() for line in text.split(u'\n') if line.strip()]
         tourNo, name = m.group('TOURNO'), m.group('TNAME')
         for i, line in enumerate(lines):
             t = self.re_TourneyLine.match(line)
@@ -162,13 +175,23 @@ class CoinPoker(PokerStars):
         if tourNo:
             head += u'Tournament #%s, %s' % (tourNo, self.buyIn(name))
         else:
-            money = u'$'
+            money = u'\u20ac' if self.isEuros(m.group(0), lines) else u'$'
         head += u'%s (%s%s/%s%s) - %s' % (self.gameNames.get(game.replace(u' ', u''), game),
                                           money, m.group('SB').replace(u',', u''),
                                           money, m.group('BB').replace(u',', u''),
                                           self.utcTime(m.group('TIME'), m.group('TZ')))
         body = self.streets(lines)
         return u'\n'.join([head] + self.summary(self.actions(body, money)))
+
+    def isEuros(self, header, lines):
+        """The euro room's cash hands have no site name in the header and no ₮ in the table's name."""
+        table = u''.join([line for line in lines if self.re_TableLine.match(line)][:1])
+        return u'\u20ac' in header and u'Coin' not in header and u'\u20ae' not in table
+
+    @staticmethod
+    def plainNumber(m):
+        """The older client writes stacks and pots of a million and more as '1.11328e+06'."""
+        return u'{0:f}'.format(Decimal(m.group(0)))
 
     def buyIn(self, name):
         """PokerStars' '$8.80+$0 USD ' from a tournament's name, 'Freeroll ', or nothing when it is not given."""
@@ -230,7 +253,7 @@ class CoinPoker(PokerStars):
                 summary = line.startswith(u'*** SUMMARY ***')
                 out.append(line)
                 continue
-            line = re.sub(u'[\u20ae$](?=[\\d,.])', u'', line)
+            line = re.sub(u'[\u20ae$\u20ac](?=[\\d,.])', u'', line)
             m = self.re_Seat.match(line)
             if m:
                 players.append(m.group('PNAME'))
@@ -249,7 +272,8 @@ class CoinPoker(PokerStars):
             m = self.re_Blinds.match(act)
             if m:
                 act = u'posts %s %s' % (m.group('TYPE'), m.group('AMT'))
-                put += self.amount(m)
+                if not m.group('DEAD'):   # a dead blind goes to the pot, not towards a call
+                    put += self.amount(m)
             elif act.startswith(u'posts ante '):
                 act = u'posts the ante ' + act[len(u'posts ante '):]
             elif self.re_Straddle.match(act):

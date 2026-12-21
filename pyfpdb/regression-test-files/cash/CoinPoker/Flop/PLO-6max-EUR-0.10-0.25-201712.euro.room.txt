@@ -1,0 +1,43 @@
+Poker Hand #56972186: Omaha Pot Limit (€0.10/€0.25 eur) 2017/12/12 12:20:22 GMT
+Table '1' 6-max Seat #6 is the button
+Seat 1: Player2 (€9.75 in chips)
+Seat 2: Player4 (€54.02 in chips)
+Seat 3: Player1 (€26.16 in chips)
+Seat 4: Player5 (€97.16 in chips)
+Seat 5: Player0 (€24.65 in chips)
+Seat 6: Player3 (€25.00 in chips)
+Player2: posts small blind €0.10
+Player4: posts big blind €0.25
+*** HOLE CARDS ***
+Player1: folds
+Player5: folds
+Player0: raises €0.60 to €0.85
+Player3: raises €2.05 to €2.90
+Player2: raises €9.65 and is all-in
+Player4: calls €9.50
+Player0: folds
+Player3: calls €6.85
+*** FLOP *** [Qc Th 3d]
+Player4: checks
+Player3: checks
+*** TURN *** [Qc Th 3d] [Ah]
+Player4: checks
+Player3: checks
+*** RIVER *** [Qc Th 3d Ah] [Qd]
+Player4: checks
+Player3: checks
+*** SHOW DOWN ***
+Player4: shows [Kh 4s Ts Kd] (two pairs, Kings and Queens)
+Player3: shows [Js As 7c 5c] (two pairs, Aces and Queens)
+Player2: shows [Ad 6c Ac 7d] (a full house, Aces over Queens)
+Player2 collected €28.59 from pot
+*** SUMMARY ***
+Total pot €30.10 | Rake €1.51
+Board [ Qc Th 3d Ah Qd ]
+Game ended: 2017/12/12 12:21:22 GMT
+Seat 1: Player2 (small blind) showed [Ad 6c Ac 7d] and won (€28.59) with a full house, Aces over Queens
+Seat 2: Player4 (big blind) showed [Kh 4s Ts Kd]
+Seat 3: Player1 folded before Flop (didn't bet)
+Seat 4: Player5 folded before Flop (didn't bet)
+Seat 5: Player0 folded before Flop
+Seat 6: Player3 (button) showed [Js As 7c 5c]
