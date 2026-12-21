@@ -1,0 +1,43 @@
+Poker Hand #23810593: Hold'em No Limit (0.25/0.5) 2018/05/23 00:53:15 GMT
+Table '1' 6-max Seat #4 is the button
+Seat 1: Player1 (51.2 in chips)
+Seat 2: Player2 (34.26 in chips)
+Seat 3: Player0 (50 in chips)
+Seat 4: Player3 (51.99 in chips)
+Seat 5: Player4 (50.25 in chips)
+Seat 6: Player5 (69.75 in chips)
+Player4: posts small blind 0.25
+Player5: didn't post big blind
+Player1: posts big blind 0.5
+*** HOLE CARDS ***
+Player2: folds
+Player0: folds
+Player3: raises 1 to 1.5
+Player4: calls 1.25
+Player1: folds
+*** FLOP *** [4h 9s 5c]
+Player4: checks
+Player3: bets 1.5
+Player4: calls 1.5
+*** TURN *** [4h 9s 5c] [3d]
+Player4: checks
+Player3: bets 6.5
+Player4: calls 6.5
+*** RIVER *** [4h 9s 5c 3d] [3c]
+Player4: checks
+Player3: bets 9.75
+Player4: calls 9.75
+*** SHOW DOWN ***
+Player3: shows [Qd Ah] (a pair of Threes)
+Player4: shows [Th 9h] (two pairs, Nines and Threes)
+Player4 collected 39 from pot
+*** SUMMARY ***
+Total pot 39 | Rake 0
+Board [ 4h 9s 5c 3d 3c ]
+Game ended: 2018/05/23 00:54:11 GMT
+Seat 1: Player1 (big blind) folded before Flop
+Seat 2: Player2 folded before Flop (didn't bet)
+Seat 3: Player0 folded before Flop (didn't bet)
+Seat 4: Player3 (button) showed [Qd Ah]
+Seat 5: Player4 (small blind) showed [Th 9h] and won (39) with two pairs, Nines and Threes
+Seat 6: Player5 folded before Flop (didn't bet)

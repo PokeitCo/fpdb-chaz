@@ -1,0 +1,32 @@
+Poker Hand #25216817: 5 Card Omaha Pot Limit (2000/4000) - 2022/02/17 16:38:49 GMT
+Table '₮1' 6-max Seat #4 is the button
+Seat 4: Player0 (411175 in chips)
+Seat 5: Player1 (188225 in chips)
+Player0: posts the ante 1000
+Player1: posts the ante 1000
+Player0: posts small blind 2000
+Player1: posts big blind 4000
+*** HOLE CARDS ***
+Player0: calls 2000
+Player1: raises 10000 to 14000
+Player0: calls 10000
+*** FLOP *** [8d 2s Th]
+Player1: checks
+Player0: checks
+*** TURN *** [8d 2s Th] [7c]
+Player1: checks
+Player0: bets 14925
+Player1: calls 14925
+*** RIVER *** [8d 2s Th 7c] [5c]
+Player1: checks
+Player0: bets 59700
+Player1: calls 59700
+*** SHOW DOWN ***
+Player0: shows [Js Kd Jc Tc 6h] (a pair of Jacks)
+Player1: shows [2c 7d 8s 4c 6c] (a straight, Eight high)
+Player1 collected 179100 from pot
+*** SUMMARY ***
+Total pot 179250 | CC 150
+Board [ 8d 2s Th 7c 5c ]
+Seat 4: Player0 (button) showed [Js Kd Jc Tc 6h]
+Seat 5: Player1 (big blind) showed [2c 7d 8s 4c 6c] and won (179100) with a straight, Eight high

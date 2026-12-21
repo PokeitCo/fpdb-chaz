@@ -1,0 +1,54 @@
+CoinPoker Hand #4758010328: NLH (₮0.50/₮1/₮0.16) 2026/05/15 03:40:48 KST
+Table '1' 6-max Seat #3 is the button
+Seat 1: Player5 (₮100.92 in chips)
+Seat 2: Player2 (₮100 in chips)
+Seat 3: Player3 (₮123.56 in chips)
+Seat 4: Player4 (₮155.95 in chips)
+Seat 5: Player0 (₮112.49 in chips)
+Seat 6: Player1 (₮104.82 in chips)
+Player5: posts ante ₮0.16
+Player2: posts ante ₮0.16
+Player3: posts ante ₮0.16
+Player4: posts ante ₮0.16
+Player0: posts ante ₮0.16
+Player1: posts ante ₮0.16
+Player4: posts small blind ₮0.50
+Player0: posts big blind ₮1
+*** HOLE CARDS ***
+Dealt to Player5 [3h 3c]
+Dealt to Player2
+Dealt to Player3
+Dealt to Player4
+Dealt to Player0
+Dealt to Player1
+Player1: folds
+Player5: raises ₮1.50 to ₮2.50
+Player2: raises ₮5 to ₮7.50
+Player3: folds
+Player4: folds
+Player0: folds
+Player5: raises ₮11 to ₮18.50
+Player2: calls ₮11
+*** FLOP *** [9s 3s 4c]
+Player5: bets ₮13.02
+Player2: calls ₮13.02
+*** TURN *** [9s 3s 4c] [Kd]
+Player5: ALLIN ₮69.24
+Player2: ALLIN ₮68.32
+Player5: RETURN ₮0.92
+*** RIVER *** [9s 3s 4c Kd] [Js]
+*** SHOWDOWN ***
+Player5: shows [3h 3c] (Three Of A Kind)
+Player5 collected ₮197.04 from pot
+Player2: shows [Ah Ac] (One Pair)
+*** SUMMARY ***
+Total pot ₮202.14 | Rake ₮5 | Splash Fee ₮0.10
+Hand was run once
+Board [ 9s 3s 4c Kd Js ]
+Game ended: 2026/05/15 03:42:19 KST
+Seat 1: Player5 showed [3h 3c] and won (₮197.04) with Three Of A Kind
+Seat 2: Player2 showed [Ah Ac] and lost with One Pair
+Seat 3: Player3 folded before Flop (didn't bet)
+Seat 4: Player4 folded before Flop (didn't bet)
+Seat 5: Player0 folded before Flop (didn't bet)
+Seat 6: Player1 folded before Flop (didn't bet)

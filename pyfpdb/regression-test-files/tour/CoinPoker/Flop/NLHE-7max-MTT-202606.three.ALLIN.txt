@@ -1,0 +1,56 @@
+CoinPoker Hand #72041000230: NLH (3,500/7,000/875) 2026/06/07 18:52:13 -03
+Tournament '₮11 Sunday Mini Main Event' '64219' 7-max Seat #5 is the button
+Seat 1: Player3 (34,613.96 in chips)
+Seat 2: Player0 (117,133.16 in chips)
+Seat 3: Player4 (44,852.49 in chips)
+Seat 4: Player5 (207,884.64 in chips)
+Seat 5: Player6 (245,980.10 in chips)
+Seat 6: Player1 (167,192.23 in chips)
+Seat 7: Player2 (102,503.76 in chips)
+Player3: posts ante 875
+Player0: posts ante 875
+Player4: posts ante 875
+Player5: posts ante 875
+Player6: posts ante 875
+Player1: posts ante 875
+Player2: posts ante 875
+Player1: posts small blind 3,500
+Player2: posts big blind 7,000
+*** HOLE CARDS ***
+Dealt to Player3
+Dealt to Player0
+Dealt to Player4
+Dealt to Player5
+Dealt to Player6 [Ah Th]
+Dealt to Player1
+Dealt to Player2
+Player3: folds
+Player0: folds
+Player4: raises 31,500 to 38,500
+Player5: folds
+Player6: ALLIN 245,105.10
+Player1: folds
+Player2: ALLIN 94,628.76
+Player4: ALLIN 5,477.49
+Player6: RETURN 143,476.34
+*** FLOP *** [7c 4c Ad]
+*** TURN *** [7c 4c Ad] [6c]
+*** RIVER *** [7c 4c Ad 6c] [3h]
+*** SHOWDOWN ***
+Player6: shows [Ah Th] (One Pair)
+Player6 collected 141,557.47 from pot
+Player6: shows [Ah Th] (One Pair)
+Player6 collected 115,302.54 from pot
+Player4: shows [Kh Ks] (One Pair)
+Player2: shows [9c 9h] (One Pair)
+*** SUMMARY ***
+Total pot 256,860.01
+Board [ 7c 4c Ad 6c 3h ]
+Game ended: 2026/06/07 18:52:41 -03
+Seat 1: Player3 folded before Flop (didn't bet)
+Seat 2: Player0 folded before Flop (didn't bet)
+Seat 3: Player4 showed [Kh Ks] and lost with One Pair
+Seat 4: Player5 folded before Flop (didn't bet)
+Seat 5: Player6 showed [Ah Th] and won (141,557.47) with One Pair
+Seat 6: Player1 folded before Flop (didn't bet)
+Seat 7: Player2 showed [9c 9h] and lost with One Pair

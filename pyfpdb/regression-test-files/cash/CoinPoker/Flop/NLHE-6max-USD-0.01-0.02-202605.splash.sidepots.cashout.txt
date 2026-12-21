@@ -1,0 +1,49 @@
+CoinPoker Hand #5303141538: NLH (₮0.01/₮0.02) 2026/05/23 15:51:44 EEST
+Table '1' 6-max Seat #6 is the button
+Seat 1: Player4 (₮3.40 in chips)
+Seat 2: Player0 (₮2.66 in chips)
+Seat 3: Player5 (₮4.32 in chips)
+Seat 4: Player2 (₮2.12 in chips)
+Seat 5: Player3 (₮2 in chips)
+Seat 6: Player1 (₮1.56 in chips)
+MEGA SPLASH dropped ₮2
+Player4: posts small blind ₮0.01
+Player0: posts big blind ₮0.02
+*** HOLE CARDS ***
+Dealt to Player4
+Dealt to Player0
+Dealt to Player5 [7h 2d]
+Dealt to Player2
+Dealt to Player3
+Dealt to Player1
+Player5: folds
+Player2: ALLIN ₮2.12
+Player3: ALLIN ₮2
+Player1: ALLIN ₮1.56
+Player4: folds
+Player0: folds
+Player2: RETURN ₮0.12
+*** FLOP *** [6s 5d As]
+*** TURN *** [6s 5d As] [Jh]
+*** RIVER *** [6s 5d As Jh] [Qs]
+*** SHOWDOWN ***
+Player2: shows [Ad Qd] (Two Pair)
+Player2 collected ₮4.54 from pot
+Player3: shows [9h 7c] (High Card)
+Player3 collected ₮1.08 from pot
+Player2: shows [Ad Qd] (Two Pair)
+Player2 collected ₮0.85 from pot
+Player3: shows [9h 7c] (High Card)
+Player3 collected ₮0.28 from pot
+Player1: shows [Ac 7d] (One Pair)
+*** SUMMARY ***
+Total pot ₮7.59 | Rake ₮0.20
+Hand was run once
+Board [ 6s 5d As Jh Qs ]
+Game ended: 2026/05/23 15:53:00 EEST
+Seat 1: Player4 folded before Flop (didn't bet)
+Seat 2: Player0 folded before Flop (didn't bet)
+Seat 3: Player5 folded before Flop (didn't bet)
+Seat 4: Player2 showed [Ad Qd] and won (₮4.54) with Two Pair
+Seat 5: Player3 showed [9h 7c] and won (₮1.08) with High Card
+Seat 6: Player1 showed [Ac 7d] and lost with One Pair

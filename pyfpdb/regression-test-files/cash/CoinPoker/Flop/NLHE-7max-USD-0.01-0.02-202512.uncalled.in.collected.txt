@@ -1,0 +1,32 @@
+CoinPoker Hand #339691119: Hold'em No Limit (0.01/0.02 ) 2025/12/05 22:06:45 GMT
+Table '1' 7-max Seat #6 is the button
+Seat 1: Player1 (3.45 in chips)
+Seat 2: Player0 (2.00 in chips) out of hand
+Seat 3: Player2 (2.59 in chips)
+Seat 5: Player5 (5.99 in chips)
+Seat 6: Player4 (2.86 in chips)
+Seat 7: Player3 (2.00 in chips)
+Player3: posts small blind 0.01
+Player1: posts big blind 0.02
+*** HOLE CARDS ***
+Player2: folds
+Player5: raises 0.04 to 0.06
+Player4: raises 0.12 to 0.18
+Player3: folds
+Player1: folds
+Player5: raises 0.36 to 0.54
+Player4 has timed out
+Player4 activated time-bank (60 seconds)
+Player4: folds
+Player5 collected 0.75 from pot
+Player5: doesn't show hand
+*** SUMMARY ***
+Total pot 0.75 | Rake 0.00
+Board [ ]
+Game ended: 2025/12/05 22:07:55 GMT
+Seat 1: Player1 (big blind) folded before Flop
+Seat 2: Player0 folded before Flop (didn't bet)
+Seat 3: Player2 folded before Flop (didn't bet)
+Seat 5: Player5 collected (0.75)
+Seat 6: Player4 (button) folded before Flop
+Seat 7: Player3 (small blind) folded before Flop

@@ -1,0 +1,45 @@
+Poker Hand #178768717: Hold'em No Limit (50/100) 2024/12/02 23:23:40 GMT
+Table '1' 6-max Seat #3 is the button
+Seat 1: Player0 (10000 in chips)
+Seat 2: Player4 (10655 in chips)
+Seat 3: Player2 (35626.9 in chips)
+Seat 5: Player3 (14511.8 in chips) is sitting out
+Seat 6: Player1 (18001 in chips)
+Player1: posts small blind 50
+Player0: posts big blind 100
+*** HOLE CARDS ***
+Player4: folds
+Player2: folds
+Player1: raises 250 to 350
+Player0: calls 250
+*** FLOP *** [4d As Tc]
+Player1: checks
+Player0: checks
+*** TURN *** [4d As Tc] [5h]
+Player1: bets 1193.99
+Player0: calls 1193.99
+*** RIVER *** [4d As Tc 5h] [Jh]
+Player3 is disconnected
+Player1 has timed out
+Player1 activated time-bank (46 seconds)
+Player3 has reconnected
+Player1: bets 16457 and is all-in
+Player0 has timed out
+Player0 activated time-bank (60 seconds)
+Player0: calls 8456.01 and is all-in
+Uncalled bet (8001.01) returned to Player1
+*** SHOW DOWN ***
+Player1: shows [6h 7s] (Ace high)
+Player0: shows [Ts Kh] (a pair of Tens)
+Player0 collected 20000 from pot
+*** SUMMARY ***
+Total pot 20000 | CC 0
+Board [ 4d As Tc 5h Jh ]
+Game ended: 2024/12/02 23:25:29 GMT
+Seat 1: Player0 (big blind) showed [Ts Kh] and won (20000) with a pair of Tens
+Seat 2: Player4 folded before Flop (didn't bet)
+Seat 3: Player2 (button) folded before Flop (didn't bet)
+Seat 5: Player3 folded before Flop (didn't bet)
+Seat 6: Player1 (small blind) showed [6h 7s]
+*** RNG ***
+cards: XX XX XX XX XX XX XX XX

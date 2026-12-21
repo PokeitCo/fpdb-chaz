@@ -1,0 +1,46 @@
+CoinPoker Hand #5269772305: NLH (₮0.01/₮0.02) 2026/05/23 15:14:05 EEST
+Table '1' 6-max Seat #3 is the button
+Seat 1: Player0 (₮2 in chips)
+Seat 2: Player4 (₮7.92 in chips)
+Seat 3: Player2 (₮2.78 in chips)
+Seat 4: Player5 (₮1.57 in chips)
+Seat 5: Player3 (₮0.81 in chips)
+Seat 6: Player1 (₮1.65 in chips)
+Player5: posts small blind ₮0.01
+Player3: posts big blind ₮0.02
+*** HOLE CARDS ***
+Dealt to Player0
+Dealt to Player4
+Dealt to Player2
+Dealt to Player5 [Jh Th]
+Dealt to Player3
+Dealt to Player1
+Player1: folds
+Player0: folds
+Player4: folds
+Player2: raises ₮0.03 to ₮0.05
+Player5: raises ₮0.11 to ₮0.16
+Player3: calls ₮0.14
+Player2: folds
+*** FLOP *** [6h Ah 6s]
+Player5: checks
+Player3: ALLIN ₮0.65
+Player5: calls ₮0.65
+*** TURN *** [6h Ah 6s] [5c]
+*** RIVER *** [6h Ah 6s 5c] [8h]
+*** SHOWDOWN ***
+Player5: shows [Jh Th] (Flush)
+Player5 collected ₮1.59 from pot
+Player3: shows [As 7d] (Two Pair)
+Player3 collected ₮1.02 from pot
+*** SUMMARY ***
+Total pot ₮1.67 | Rake ₮0.08
+Hand was run once
+Board [ 6h Ah 6s 5c 8h ]
+Game ended: 2026/05/23 15:15:07 EEST
+Seat 1: Player0 folded before Flop (didn't bet)
+Seat 2: Player4 folded before Flop (didn't bet)
+Seat 3: Player2 folded before Flop (didn't bet)
+Seat 4: Player5 showed [Jh Th] and won (₮1.59) with Flush
+Seat 5: Player3 showed [As 7d] and won (₮1.02) with Two Pair
+Seat 6: Player1 folded before Flop (didn't bet)
