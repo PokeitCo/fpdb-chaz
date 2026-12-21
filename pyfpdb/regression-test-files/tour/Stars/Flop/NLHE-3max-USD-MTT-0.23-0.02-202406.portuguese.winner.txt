@@ -1,0 +1,25 @@
+Mão PokerStars #200000010002: Torneio #3900000002, $ 0.23+$ 0.02 USD Hold'em No Limit - Nível VI (50/100) - 2024/06/23 12:31:14 ET
+Mesa '3900000002 1' 3-max Lugar #3 é o botão
+Lugar 2: Hero (330 em fichas)
+Lugar 3: Player2 (1170 em fichas)
+Player2: paga o small blind 50
+Hero: paga o big blind 100
+*** CARTAS DA MÃO ***
+Hero recebe [6s Tc]
+Player2: aumenta 100 para 200
+Hero: aumenta 130 para 330 e está all-in
+Player2: iguala 130
+*** FLOP *** [Qd Js Ac]
+*** TURN *** [Qd Js Ac] [3c]
+*** RIVER *** [Qd Js Ac 3c] [2h]
+*** SHOW DOWN ***
+Hero: mostra [6s Tc] (Carta Alta Ás)
+Player2: mostra [5c Jc] (par de Valete)
+Player2 recebeu 660 do pote
+Hero terminou o torneio em 2º lugar
+Player2 ganhou o torneio e recebeu $ 0.75 - parabéns!
+*** SUMÁRIO ***
+Total pote 660 | comissão 0
+Mesa [Qd Js Ac 3c 2h]
+Lugar 2: Hero (big blind) mostrou [6s Tc] e perdeu com Carta Alta Ás
+Lugar 3: Player2 (Botão) (small blind) mostrou [5c Jc] e ganhou (660) com par de Valete

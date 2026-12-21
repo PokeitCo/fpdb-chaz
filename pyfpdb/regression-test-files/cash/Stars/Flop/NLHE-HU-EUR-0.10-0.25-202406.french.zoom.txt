@@ -1,0 +1,32 @@
+Main PokerStars Zoom n°200000010010 :  Hold'em No Limit (0.10 €/0.25 €) - 06/06/2024 22:30:31 CET [06/06/2024 16:30:31 ET]
+Table 'Clubs' 2-max Siège #1 est au bouton.
+Place 1: Hero (61.48 € en jetons) 
+Place 2: Player2 (26.78 € en jetons) 
+Hero : met la petite blind. 0.10 €
+Player2 : met la grosse blind. 0.25 €
+*** CARTES FERMÉES ***
+Distribuées Hero [Jh Kc]
+Hero : relance. 0.37 € à 0.62 €
+Player2 : relance. 1.24 € à 1.86 €
+Hero : suit. 1.24 €
+*** FLOP *** [7c 5s 3h]
+Player2 : parole 
+Hero : mise. 1.06 €
+Player2 : relance. 1.06 € à 2.12 €
+Hero : suit. 1.06 €
+*** TOURNANT *** [7c 5s 3h] [2c]
+Player2 : parole 
+Hero : mise. 3.75 €
+Player2 : suit. 3.75 €
+*** RIVIÈRE *** [7c 5s 3h 2c] [7h]
+Player2 : mise. 8.60 €
+Hero : relance. 45.15 € à 53.75 € et est all-in.
+Player2 : passe. 
+Personne n'a suivi. (45.15 €) sont retournés à Hero.
+Hero a remporté 31.06 €  lors du pot .
+Hero : ne montre pas sa main. 
+*** SYNTHÈSE ***
+Pot total 32.66 € | Commission 1.60 € 
+Tableau [7c 5s 3h 2c 7h]
+Siège 1 : Hero (bouton) (petite blind) a remporté (31.06 €)
+Siège 2 : Player2 (grosse blind) s'est couché. sur le Rivière

@@ -1,0 +1,44 @@
+Mano Sisal n° 200000010012:  Torneo #3900000012, €9+€1 EUR Hold'em No Limit - Livello VII (300/600) [ID ADM: M000000000000] - 20/06/2026 22:19:41 CET [20/06/2026 16:19:41 ET]
+Tavolo '3900000012 4' 8-max Il bottone è al posto 4
+Posto 1: Player1 (7827 chips)
+Posto 2: Player2 (4980 chips)
+Posto 3: Hero (220 chips)
+Posto 4: Player4 (5610 chips)
+Posto 6: Player5 (4252 chips)
+Posto 8: Player6 (2725 chips)
+Player1: mette l'ante 120
+Player2: mette l'ante 120
+Hero: mette l'ante 120
+Player4: mette l'ante 120
+Player5: mette l'ante 120
+Player6: mette l'ante 120
+Player5: versa il piccolo buio 300
+Player6: versa il grande buio 600
+*** CARTE COPERTE ***
+Distribuite a Hero [7c 9s]
+Player1: folda
+Player2: chiama 600
+Hero: chiama 100 ed è all-in
+Player4: folda
+Player5: rilancia 3532 fino a 4132 ed è all-in
+Player6: folda
+Player2: chiama 3532
+*** FLOP *** [Jc Kc 3c]
+*** TURN *** [Jc Kc 3c] [6s]
+*** RIVER *** [Jc Kc 3c 6s] [2s]
+*** SHOW DOWN ***
+Player5: mostra [As Jd] (una coppia di Jack)
+Player2: mostra [Qh Js] (una coppia di Jack - più basso kicker)
+Player5 ha raccolto 8564 dal secondario piatto
+Hero: mostra [7c 9s] (carta alta Re)
+Player5 ha raccolto 1120 dal principale piatto
+Hero ha concluso il torneo al 11° posto
+*** RIASSUNTO ***
+Piatto totale 9684 Principale piatto 1120. Secondario piatto 8564. | Rake 0
+Board [Jc Kc 3c 6s 2s]
+Posto 1: Player1 ha foldato prima del Flop (non ha puntato)
+Posto 2: Player2 ha mostrato [Qh Js] e ha perso con una coppia di Jack
+Posto 3: Hero ha mostrato [7c 9s] e ha perso con carta alta Re
+Posto 4: Player4 (bottone) ha foldato prima del Flop (non ha puntato)
+Posto 6: Player5 (small blind) ha mostrato [As Jd] e ha vinto (9684) con una coppia di Jack
+Posto 8: Player6 (big blind) ha foldato prima del Flop

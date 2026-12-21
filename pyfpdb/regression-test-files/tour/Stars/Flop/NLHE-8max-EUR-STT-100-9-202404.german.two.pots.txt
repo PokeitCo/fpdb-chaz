@@ -1,0 +1,40 @@
+PokerStars Hand Nr. 200000010014: Turnier #3900000014, €100+€9 EUR Hold'em No Limit - Level XVII (700/1400) - 16.04.2024 17:31:57 ET
+Tisch '3900000014 1' 8-max Platz #3 ist der Dealer
+Platz 3: Player1 (50673 Chips ) 
+Platz 6: Hero (718 Chips ) 
+Platz 8: Player3 (63609 Chips ) 
+Player1: setzt Ante: 175
+Hero: setzt Ante: 175
+Player3: setzt Ante: 175
+Hero: setzt Small Blind: 543 und ist All-in
+Player3: setzt Big Blind: 1400
+*** HOLE CARDS ***
+Hero  bekommt: [9h 8c]
+Player1: geht mit 1400
+Player3: checkt 
+*** FLOP *** [Qc 4h 6s]
+Player3: checkt 
+Player1: checkt 
+*** TURN *** [Qc 4h 6s] [4c]
+Player3: checkt 
+Player1: checkt 
+*** RIVER *** [Qc 4h 6s 4c] [3d]
+Player3: checkt 
+Player1: checkt 
+*** SHOWDOWN ***
+Player3: zeigt [8d 7s] (Ein Paar, Vieren)
+Player1: zeigt [5s Jc] (Ein Paar, Vieren - Dame+Bube Kicker)
+Player1 gewinnt 1714 aus dem  Side Pot
+Hero: wirft Karten weg 
+Player1 gewinnt 2154 aus dem  Haupt Pot
+Hero hat das Turnier auf Platz 3. beendet und erhält €100.00.
+Player1 beendet das Turnier auf Platz 1.
+Player1 gewinnt ein Ticket für Turnier #3900000099
+Player3 beendet das Turnier auf Platz 1.
+Player3 gewinnt ein Ticket für Turnier #3900000099
+*** ZUSAMMENFASSUNG ***
+Pot gesamt: 3868 Haupt Pot 2154. Side Pot 1714. | Rake: 0 
+Board: [Qc 4h 6s 4c 3d]
+Platz 3: Player1 (Dealer) zeigt [5s Jc] und gewinnt (3868) mit Ein Paar, Vieren
+Platz 6: Hero (Small Blind) wirft weg [9h 8c]
+Platz 8: Player3 (Big Blind) zeigt [8d 7s] und verliert mit Ein Paar, Vieren

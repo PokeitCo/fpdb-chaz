@@ -1,0 +1,49 @@
+Mano n.º 200000010006 de PokerStars: Torneo n.º 3900000006, 1.50 €+3.00 €+0.50 € EUR Hold'em No Limit - Nivel XXVIII (25000/50000) - 26-02-2026 1:03:10 CET [25-02-2026 19:03:10 ET]
+Mesa "3900000006 31" 6-max El asiento n.º 1 es el botón
+Asiento 1: Player1 (525768 en fichas)
+Asiento 2: Player2 (2321700 en fichas)
+Asiento 3: Player3 (1433798 en fichas) está ausente
+Asiento 4: Player4 (576116 en fichas)
+Asiento 5: Player5 (249564 en fichas)
+Asiento 6: Hero (585103 en fichas)
+Player1: pone el ante 6000
+Player2: pone el ante 6000
+Player3: pone el ante 6000
+Player4: pone el ante 6000
+Player5: pone el ante 6000
+Hero: pone el ante 6000
+Player2: pone la ciega pequeña 25000
+Player3: pone la ciega grande 50000
+*** CARTAS DE MANO ***
+Repartidas a Hero [As 5h]
+Player4: se retira
+Player5: sube 193564 a 243564 y está all-in
+Player3 ha vuelto
+Hero: iguala 243564
+Player1: se retira
+Player2: sube 2072136 a 2315700 y está all-in
+Player3: iguala 1377798 y está all-in
+Hero: iguala 335539 y está all-in
+La apuesta no igualada (887902) ha sido devuelta a Player2
+*** FLOP *** [Kh Js 9s]
+*** TURN *** [Kh Js 9s] [3s]
+*** RIVER *** [Kh Js 9s 3s] [Kd]
+*** SHOW DOWN ***
+Player2: muestra [Qc Ad] (pareja de reyes)
+Player3: muestra [Td Th] (doble pareja, reyes y dieces)
+Player3 se lleva 1697390 del bote  secundario-2
+Hero: muestra [As 5h] (pareja de reyes)
+Player3 se lleva 1006617 del bote  secundario-1
+Player5: muestra [Qh Jh] (doble pareja, reyes y jotas)
+Player5 se lleva 1010256 del bote  principal
+Player3 gana la recompensa 2.90 € por eliminar a Hero
+Hero ha finalizado el torneo en 18.º posición y se lleva 9.45 €.
+*** RESUMEN ***
+Bote total 3714263 Bote principal 1010256. Bote-1 secundario 1006617. Bote-2 secundario 1697390. | Comisión 0
+Comunitarias [Kh Js 9s 3s Kd]
+Asiento 1: Player1 (botón) se retiró antes del Flop (no apostó)
+Asiento 2: Player2 (ciega pequeña) muestra [Qc Ad] y perdió con pareja de reyes
+Asiento 3: Player3 (ciega grande) muestra [Td Th] y ganó (2704007) con doble pareja, reyes y dieces
+Asiento 4: Player4 se retiró antes del Flop (no apostó)
+Asiento 5: Player5 muestra [Qh Jh] y ganó (1010256) con doble pareja, reyes y jotas
+Asiento 6: Hero muestra [As 5h] y perdió con pareja de reyes

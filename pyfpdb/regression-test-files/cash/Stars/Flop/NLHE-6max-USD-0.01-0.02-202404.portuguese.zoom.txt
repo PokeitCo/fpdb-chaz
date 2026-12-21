@@ -1,0 +1,37 @@
+Mão PokerStars Zoom #200000010004:  Hold'em No Limit ($ 0.01/$ 0.02) - 2024/04/25 16:18:15 ET
+Mesa 'Halley' 6-max Lugar #1 é o botão
+Lugar 1: Player1 ($ 2.01 em fichas)
+Lugar 2: Player2 ($ 2 em fichas)
+Lugar 3: Hero ($ 2.56 em fichas)
+Lugar 4: Player4 ($ 3.58 em fichas)
+Lugar 5: Player5 ($ 0.39 em fichas)
+Lugar 6: Player6 ($ 1.30 em fichas)
+Player2: paga o small blind $ 0.01
+Hero: paga o big blind $ 0.02
+*** CARTAS DA MÃO ***
+Hero recebe [6c 5d]
+Player4: desiste
+Player5: aumenta $ 0.05 para $ 0.07
+Player6: desiste
+Player1: desiste
+Player2: desiste
+Hero: iguala $ 0.05
+*** FLOP *** [5h Th 2d]
+Hero: passa
+Player5: aposta $ 0.32 e está all-in
+Hero: iguala $ 0.32
+*** TURN *** [5h Th 2d] [Qd]
+*** RIVER *** [5h Th 2d Qd] [7d]
+*** SHOW DOWN ***
+Hero: mostra [6c 5d] (par de Cinco)
+Player5: mostra [Js 7s] (par de Sete)
+Player5 recebeu $ 0.76 do pote
+*** SUMÁRIO ***
+Total pote $ 0.79 | comissão $ 0.03
+Mesa [5h Th 2d Qd 7d]
+Lugar 1: Player1 (Botão) desistiu antes Flop (não apostou)
+Lugar 2: Player2 (small blind) desistiu antes Flop
+Lugar 3: Hero (big blind) mostrou [6c 5d] e perdeu com par de Cinco
+Lugar 4: Player4 desistiu antes Flop (não apostou)
+Lugar 5: Player5 mostrou [Js 7s] e ganhou ($ 0.76) com par de Sete
+Lugar 6: Player6 desistiu antes Flop (não apostou)

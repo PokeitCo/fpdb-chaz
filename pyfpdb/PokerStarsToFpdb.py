@@ -26,6 +26,7 @@ _ = L10n.get_translation()
 import sys
 from HandHistoryConverter import *
 from decimal_wrapper import Decimal
+import PokerStarsTranslate
 
 # PokerStars HH Format
 
@@ -176,7 +177,7 @@ class PokerStars(HandHistoryConverter):
           (Seat\s\#(?P<BUTTON>\d+)\sis\sthe\sbutton)?""",
           re.MULTILINE|re.VERBOSE)
 
-    re_Identify     = re.compile(u'(PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker)(\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#\d+:')
+    re_Identify     = re.compile(u'((PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker)(\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#\d+:|' + PokerStarsTranslate.IDENTIFY + u')')
     re_SplitHands   = re.compile('(?:\s?\n){2,}')
     re_TailSplitHands   = re.compile('(\n\n\n+)')
     re_Button       = re.compile('Seat #(?P<BUTTON>\d+) is the button', re.MULTILINE)
@@ -278,6 +279,16 @@ class PokerStars(HandHistoryConverter):
                 ["tour", "draw", "pl"],
                 ["tour", "draw", "nl"],
                 ]
+
+    def processHand(self, handText):
+        if self.isPartial(handText):
+            raise FpdbHandPartial(_("Could not identify as a %s hand") % self.sitename)
+        try:
+            handText = PokerStarsTranslate.translate(handText)
+        except PokerStarsTranslate.UnknownPhrase, e:
+            log.error(_("PokerStarsToFpdb.processHand: line not translated: '%s'") % e)
+            raise FpdbParseError
+        return HandHistoryConverter.processHand(self, handText)
 
     def determineGameType(self, handText):
         info = {}
