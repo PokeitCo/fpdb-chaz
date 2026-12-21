@@ -82,6 +82,12 @@ def test_euros_are_a_label_on_usdt_tables():
         assert converter().determineGameType(converter().toStars(header % table))['currency'] == currency, table
 
 
+def test_cash_tables_were_in_chp_before_usdt():
+    text = u"Poker Hand #1: Hold'em No Limit (0.25/0.5) %s 00:53:15 GMT\nTable 'CoinPoker NL50 I' 6-max Seat #1 is the button"
+    for (date, currency) in ((u'2018/05/23', 'CHP'), (u'2020/09/30', 'CHP'), (u'2020/10/01', 'USD')):
+        assert converter().determineGameType(converter().toStars(text % date))['currency'] == currency, date
+
+
 def test_blank_lines_after_a_hand_do_not_hang():
     text = u"Hand #1: Hold'em No Limit (1/2) 2025/05/20 03:59:17 GMT\nTable '1'\n"
     assert len([h for h in CoinPoker.re_SplitHands.split(text + u'\n' * 500 + u'x\n\n' + text) if h.strip()]) == 2

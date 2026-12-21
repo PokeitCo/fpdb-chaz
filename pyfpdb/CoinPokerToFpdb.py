@@ -43,6 +43,8 @@ layout (toStars) and lets PokerStarsToFpdb read it. The headers seen so far:
 Choices that are not in the text:
 
 - ₮ is USDT, a token pegged to the US dollar, and is stored as USD.
+- Before October 2020 the cash tables were played in CHP, CoinPoker's own token. The
+  text gives no currency, so it goes by the date. CHP was worth cents: it is not USD.
 - Tournament buy-ins are only in the tournament's name, as one amount: it is
   stored as the buy-in with no fee. The bounty part of a PKO is not given.
 - The 2026 export has no tournament table number. Its hand ids are a table's
@@ -97,6 +99,9 @@ class CoinPoker(PokerStars):
         \\s*(-\\s*)*
         (?P<TIME>\\d{4}/\\d\\d/\\d\\d\\s\\d+:\\d+:\\d+)([ ](?P<TZ>[A-Z]{2,5}\\b|[+-]\\d{2}(:?\\d{2})?))?
         [^\\n]*\\n""", re.VERBOSE)
+    # The day the cash tables went from CHP to USDT
+    usdtFrom     = u'2020/10/01'
+    re_StarsDate = re.compile(u' - (?P<DATE>\\d{4}/\\d\\d/\\d\\d) [\\d:]+ UTC$', re.MULTILINE)
     re_TourneyLine = re.compile(u"^Tournament '(?P<TNAME>.*)' '(?P<TOURNO>\\d+)' ")
     re_TableLine   = re.compile(u"^Table '")
 
@@ -182,6 +187,14 @@ class CoinPoker(PokerStars):
                                           self.utcTime(m.group('TIME'), m.group('TZ')))
         body = self.streets(lines)
         return u'\n'.join([head] + self.summary(self.actions(body, money)))
+
+    def determineGameType(self, handText):
+        info = PokerStars.determineGameType(self, handText)
+        m = self.re_StarsDate.search(handText)
+        if info['type'] == 'ring' and info['currency'] == 'USD' and m and m.group('DATE') < self.usdtFrom \
+                and u'\u20ae' not in handText:
+            info['currency'] = 'CHP'
+        return info
 
     def isEuros(self, header, lines):
         """The euro room's cash hands have no site name in the header and no ₮ in the table's name."""
