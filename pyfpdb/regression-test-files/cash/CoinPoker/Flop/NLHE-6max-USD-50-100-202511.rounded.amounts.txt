@@ -1,0 +1,50 @@
+CoinPoker Hand #325891706: Hold'em No Limit (50/100) - 2025/11/10 12:38:58 GMT
+Table '1' 6-max Seat #4 is the button
+Seat 1: Player0 (14798.4 in chips)
+Seat 2: Player2 (21316.8 in chips)
+Seat 3: Player1 (26194.6 in chips)
+Seat 4: Player3 (13778.8 in chips)
+Seat 5: Player4 (16745.8 in chips) is sitting out
+Player0: posts small blind 50
+Player2: posts big blind 100
+*** HOLE CARDS ***
+Player1: raises 120 to 220
+Player3: raises 630 to 850
+Player0: folds
+Player2: folds
+Player1: calls 630
+*** FLOP *** [9d Js Ah]
+Player1: checks
+Player3: bets 462.5
+Player1 has timed out
+Player1 activated time-bank (50 seconds)
+Player1: calls 462.5
+*** TURN *** [9d Js Ah] [Ks]
+Player1: checks
+Player3: bets 2081.25
+Player1 has timed out
+Player1 activated time-bank (44 seconds)
+Player1: calls 2081.25
+*** RIVER *** [9d Js Ah Ks] [3c]
+Player1: checks
+Player3 has timed out
+Player3 activated time-bank (17 seconds)
+Player3: bets 10385 and is all-in
+Player1 has timed out
+Player1 activated time-bank (41 seconds)
+Player1: calls 10385
+*** SHOW DOWN ***
+Player3: shows [9s Qs] (a pair of Nines)
+Player1: shows [Qd Kh] (a pair of Kings)
+Player1 collected 27707.6 from pot
+*** SUMMARY ***
+Total pot 27707.6 | CC 0
+Board [ 9d Js Ah Ks 3c ]
+Game ended: 2025/11/10 12:41:31 GMT
+Seat 1: Player0 (small blind) folded before Flop
+Seat 2: Player2 (big blind) folded before Flop
+Seat 3: Player1 showed [Qd Kh] and won (27707.6) with a pair of Kings
+Seat 4: Player3 (button) showed [9s Qs]
+Seat 5: Player4 folded before Flop (didn't bet)
+*** RNG ***
+cards: XX XX XX XX XX XX XX XX

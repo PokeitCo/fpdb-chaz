@@ -2068,6 +2068,7 @@
         <hhc site="KingsClub" converter="KingsClubToFpdb"/>
         <hhc site="Unibet" converter="UnibetToFpdb"/>
         <hhc site="Phenom" converter="PhenomToFpdb"/>
+        <hhc site="CoinPoker" converter="CoinPokerToFpdb"/>
     </hhcs>
 
 

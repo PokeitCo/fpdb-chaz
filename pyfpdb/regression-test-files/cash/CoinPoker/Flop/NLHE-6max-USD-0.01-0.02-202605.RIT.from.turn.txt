@@ -1,0 +1,54 @@
+CoinPoker Hand #5269772329: NLH (₮0.01/₮0.02) 2026/05/23 15:35:05 EEST
+Table '1' 6-max Seat #4 is the button
+Seat 1: Player2 (₮3.17 in chips)
+Seat 2: Player4 (₮9.16 in chips)
+Seat 3: Player3 (₮2.05 in chips)
+Seat 4: Player5 (₮2.17 in chips)
+Seat 5: Player1 (₮0.78 in chips)
+Seat 6: Player0 (₮1.53 in chips)
+Player1: posts small blind ₮0.01
+Player0: posts big blind ₮0.02
+*** HOLE CARDS ***
+Dealt to Player2
+Dealt to Player4
+Dealt to Player3
+Dealt to Player5 [As 4s]
+Dealt to Player1
+Dealt to Player0
+Player2: folds
+Player4: raises ₮0.10 to ₮0.12
+Player3: folds
+Player5: calls ₮0.12
+Player1: folds
+Player0: raises ₮0.28 to ₮0.40
+Player4: calls ₮0.28
+Player5: folds
+*** FIRST FLOP *** [Kd 6d 9h]
+Player0: checks
+Player4: bets ₮0.46
+Player0: ALLIN ₮1.13
+Player4: calls ₮0.67
+*** FIRST TURN *** [Kd 6d 9h] [5c]
+*** FIRST RIVER *** [Kd 6d 9h 5c] [3c]
+*** SECOND TURN *** [Kd 6d 9h] [5h]
+*** SECOND RIVER *** [Kd 6d 9h 5h] [6c]
+*** FIRST SHOWDOWN ***
+Player0: shows [Kh Ad] (One Pair)
+Player0 collected ₮1.51 from pot
+Player4: shows [Qs Jc] (High Card)
+*** SECOND SHOWDOWN ***
+Player0: shows [Kh Ad] (Two Pair)
+Player0 collected ₮1.52 from pot
+Player4: shows [Qs Jc] (One Pair)
+*** SUMMARY ***
+Total pot ₮3.19 | Rake ₮0.16
+Hand was run two times
+FIRST Board [ Kd 6d 9h 5c 3c ]
+SECOND Board [ Kd 6d 9h 5h 6c ]
+Game ended: 2026/05/23 15:37:01 EEST
+Seat 1: Player2 folded before Flop (didn't bet)
+Seat 2: Player4 showed [Qs Jc] and lost with High Card, and lost with One Pair
+Seat 3: Player3 folded before Flop (didn't bet)
+Seat 4: Player5 folded before Flop (didn't bet)
+Seat 5: Player1 folded before Flop (didn't bet)
+Seat 6: Player0 showed [Kh Ad] and won (₮1.51) with One Pair, and won (₮1.52) with Two Pair

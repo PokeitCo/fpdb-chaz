@@ -1,0 +1,33 @@
+CoinPoker Hand #293791212: 5 Card Omaha Pot Limit (500/1000) - 2025/09/08 14:23:50 GMT
+Table '1' 2-max Seat #2 is the button
+Seat 1: Player1 (100000 in chips)
+Seat 2: Player0 (63920 in chips)
+Player0: posts the ante 200
+Player1: posts the ante 200
+Player0: posts small blind 500
+Player1: posts big blind 1000
+*** HOLE CARDS ***
+Player0: calls 500
+Player1: raises 2000 to 3000
+Player0: calls 2000
+*** FLOP *** [4d Ad 5d]
+Player1: bets 1500
+Player0: calls 1500
+*** TURN *** [4d Ad 5d] [4c]
+Player1: bets 9340
+Player0: calls 9340
+*** RIVER *** [4d Ad 5d 4c] [As]
+Player1: bets 28020
+Player0: calls 28020
+*** SHOW DOWN ***
+Player1: shows [5c Th Ks Ts 7h] (two pairs, Aces and Tens)
+Player0: shows [3s 4s Js Ah Qs] (a full house, Aces over Fours)
+Player0 collected 84060 from pot
+*** SUMMARY ***
+Total pot 84120 | CC 60
+Board [ 4d Ad 5d 4c As ]
+Game ended: 2025/09/08 14:24:32 GMT
+Seat 1: Player1 (big blind) showed [5c Th Ks Ts 7h]
+Seat 2: Player0 (button) showed [3s 4s Js Ah Qs] and won (84060) with a full house, Aces over Fours
+*** RNG ***
+cards: XX XX XX XX XX XX XX XX

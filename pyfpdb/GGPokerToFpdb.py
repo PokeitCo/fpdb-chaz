@@ -156,7 +156,9 @@ class GGPoker(HandHistoryConverter):
     re_Ring         = re.compile(u'^\s*Poker\sHand\s\#ring_')
     re_TotalPot     = re.compile(u'^Total\spot\s%(CUR)s(?P<POT>[,.\d]+)' % substitutions, re.MULTILINE)
     re_PLOCards     = re.compile(u'^Dealt\sto\s.+?\s\[(?P<CARDS>[^\]]+)\]', re.MULTILINE)
-    re_Identify     = re.compile(u'(?<!Coin)Poker\sHand\s\#([A-Z]{0,2}?|ring_)\d+:')   # CoinPoker is not GG; ring_: GG private tables
+    # CoinPoker is not GG: its 2024 hands had no site name in the header, but a ₮ in it or no ' - ' before the date.
+    # ring_: GG private tables
+    re_Identify     = re.compile(u'(?<!Coin)Poker\sHand\s\#(?!\d+:[^\n]*(\u20ae|\)\s\d{4}/\d\d/\d\d\s))([A-Z]{0,2}?|ring_)\d+:')
     re_SplitHands   = re.compile('(?:\s?\n){2,}')
     re_TailSplitHands   = re.compile('(\n\n\n+)')
     re_Button       = re.compile('Seat #(?P<BUTTON>\d+) is the button', re.MULTILINE)

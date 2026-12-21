@@ -1,0 +1,54 @@
+CoinPoker Hand #331154395: Tournament #1392620, ₮500 CoinHunter HR PKO Hold'em No Limit (70/140 ante 21 play) 2025/11/20 17:02:06 GMT
+Table '4' 7-max Seat #5 is the button
+Seat 1: Player0 (24928 in chips, 50000 bounty)
+Seat 2: Player2 (10685 in chips, 25000 bounty)
+Seat 3: Player5 (10000 in chips, 25000 bounty)
+Seat 4: Player6 (10380 in chips, 25000 bounty)
+Seat 5: Player4 (12256 in chips, 25000 bounty)
+Seat 6: Player1 (11855 in chips, 25000 bounty)
+Seat 7: Player3 (11239 in chips, 25000 bounty)
+Player0: posts the ante 21
+Player2: posts the ante 21
+Player5: posts the ante 21
+Player6: posts the ante 21
+Player4: posts the ante 21
+Player1: posts the ante 21
+Player3: posts the ante 21
+Player1: posts small blind 70
+Player3: posts big blind 140
+*** HOLE CARDS ***
+Dealt to Player3 [4s Js]
+Player0: raises 210 to 350
+Player2: folds
+Player5: folds
+Player6: folds
+Player4: folds
+Player1: folds
+Player3: calls 210
+*** FLOP *** [8c Ad 8s]
+Player3: checks
+Player0: bets 229
+Player3: calls 229
+*** TURN *** [8c Ad 8s] [Qs]
+Player3: checks
+Player0: bets 550
+Player3: raises 2040 to 2590
+Player0 has timed out
+Player0 activated time-bank (60 seconds)
+Player0: folds
+Uncalled bet (2040) returned to Player3
+Player3 collected 2475 from pot
+Player3: doesn't show hand
+*** SUMMARY ***
+Total pot 2475 | CC 0
+Board [ 8c Ad 8s Qs ]
+Game ended: 2025/11/20 17:04:12 GMT
+Seat 1: Player0 folded on the Turn
+Seat 2: Player2 folded before Flop
+Seat 3: Player5 folded before Flop
+Seat 4: Player6 folded before Flop
+Seat 5: Player4 (button) folded before Flop
+Seat 6: Player1 (small blind) folded before Flop
+Seat 7: Player3 (big blind) collected (2475)
+*** RNG ***
+cards: XX XX XX XX XX XX XX XX

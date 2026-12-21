@@ -1,0 +1,37 @@
+CoinPoker Hand #5372870013: NLH (₮0.01/₮0.02) 2026/05/23 23:14:15 EEST
+Table '1' 2-max Seat #2 is the button
+Seat 1: Player1 (₮2.17 in chips)
+Seat 2: Player0 (₮0.83 in chips)
+Player0: posts small blind ₮0.01
+Player1: posts big blind ₮0.02
+*** HOLE CARDS ***
+Dealt to Player1 [Kh Kc]
+Dealt to Player0
+Player0: calls ₮0.01
+Player1: raises ₮0.04 to ₮0.06
+Player0: raises ₮0.06 to ₮0.12
+Player1: ALLIN ₮2.11
+Player0: ALLIN ₮0.71
+Player1: RETURN ₮1.34
+*** FIRST FLOP *** [6c 8s As]
+*** FIRST TURN *** [6c 8s As] [Th]
+*** FIRST RIVER *** [6c 8s As Th] [2c]
+*** SECOND FLOP *** [Jc 7d 5s]
+*** SECOND TURN *** [Jc 7d 5s] [Ad]
+*** SECOND RIVER *** [Jc 7d 5s Ad] [9c]
+*** FIRST SHOWDOWN ***
+Player1: shows [Kh Kc] (One Pair)
+Player1 collected ₮0.80 from pot
+Player0: shows [Tc 9d] (One Pair)
+*** SECOND SHOWDOWN ***
+Player1: shows [Kh Kc] (One Pair)
+Player1 collected ₮0.80 from pot
+Player0: shows [Tc 9d] (One Pair)
+*** SUMMARY ***
+Total pot ₮1.66 | Rake ₮0.06
+Hand was run two times
+FIRST Board [ 6c 8s As Th 2c ]
+SECOND Board [ Jc 7d 5s Ad 9c ]
+Game ended: 2026/05/23 23:15:15 EEST
+Seat 1: Player1 showed [Kh Kc] and won (₮0.80) with One Pair, and won (₮0.80) with One Pair
+Seat 2: Player0 showed [Tc 9d] and lost with One Pair, and lost with One Pair

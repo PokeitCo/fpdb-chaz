@@ -1,0 +1,41 @@
+CoinPoker Hand #5303141475: NLH (₮0.01/₮0.02) 2026/05/23 15:09:25 EEST
+Table '1' 6-max Seat #1 is the button
+Seat 1: Player3 (₮2.39 in chips)
+Seat 3: Player4 (₮2.01 in chips)
+Seat 4: Player2 (₮2.53 in chips)
+Seat 5: Player0 (₮0.54 in chips)
+Seat 6: Player1 (₮2 in chips)
+Player4: posts small blind ₮0.01
+Player2: posts big blind ₮0.02
+Player1: posts auto big blind ₮0.02
+*** HOLE CARDS ***
+Dealt to Player3
+Dealt to Player4 [Ad 8c]
+Dealt to Player2
+Dealt to Player0
+Dealt to Player1
+Player0: folds
+Player1: checks
+Player3: folds
+Player4: folds
+Player2: checks
+*** FLOP *** [Ah 8d 2c]
+Player2: checks
+Player1: checks
+*** TURN *** [Ah 8d 2c] [7h]
+Player2: checks
+Player1: bets ₮0.02
+Player2: folds
+Player1: RETURN ₮0.02
+*** SHOWDOWN ***
+Player1 collected ₮0.05 from pot
+*** SUMMARY ***
+Total pot ₮0.05 | Rake ₮0
+Hand was run once
+Board [ Ah 8d 2c 7h ]
+Game ended: 2026/05/23 15:10:36 EEST
+Seat 1: Player3 folded before Flop (didn't bet)
+Seat 3: Player4 folded before Flop (didn't bet)
+Seat 4: Player2 folded on the Turn
+Seat 5: Player0 folded before Flop (didn't bet)
+Seat 6: Player1 won (₮0.05)

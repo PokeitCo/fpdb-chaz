@@ -1,0 +1,39 @@
+CoinPoker Hand #4663150006: Omaha Pot Limit (₮2.00/₮5.00 CPCC) - 2026/05/13 03:40:15 GMT
+Table '1' 6-max Seat #4 is the button
+Seat 1: Player0 (₮500.00 in chips)
+Seat 4: Player2 (₮500.00 in chips)
+Seat 5: Player1 (₮1007.40 in chips)
+Seat 6: Player3 (₮300.00 in chips)
+Player1: posts small blind ₮2.00
+Player3: posts big blind ₮5.00
+*** HOLE CARDS ***
+Player0: folds
+Player2: raises ₮12.00 to ₮17.00
+Player1: raises ₮39.00 to ₮56.00
+Player3: folds
+Player2: calls ₮39.00
+*** FLOP *** [7d Jd 6c]
+Player1: bets ₮117.00
+Player2: raises ₮327.00 to ₮444.00 and is all-in
+Player1: calls ₮327.00
+*** FIRST TURN *** [7d Jd 6c] [Qs]
+*** FIRST RIVER *** [7d Jd 6c Qs] [Ad]
+*** SECOND TURN *** [7d Jd 6c] [Kd]
+*** SECOND RIVER *** [7d Jd 6c Kd] [9c]
+*** FIRST SHOW DOWN ***
+Player2: shows [Jc Tc 7h 6s] (Two Pair)
+Player1: shows [Ah Js Jh 6d] (Three Of A Kind)
+Player1 collected ₮499.85 from pot
+*** SECOND SHOW DOWN ***
+Player2: shows [Jc Tc 7h 6s] (Two Pair)
+Player1: shows [Ah Js Jh 6d] (Three Of A Kind)
+Player1 collected ₮499.85 from pot
+*** SUMMARY ***
+Total pot ₮1005.00 | Rake ₮5.30
+Hand was run twice
+FIRST Board [7d Jd 6c Qs Ad]
+SECOND Board [7d Jd 6c Kd 9c]
+Seat 1: Player0 folded before Flop
+Seat 4: Player2 (button) showed [Jc Tc 7h 6s] and lost with Two Pair, and lost with Two Pair
+Seat 5: Player1 (small blind) showed [Ah Js Jh 6d] and won (₮499.85) with Three Of A Kind, and won (₮499.85) with Three Of A Kind
+Seat 6: Player3 (big blind) folded before Flop
