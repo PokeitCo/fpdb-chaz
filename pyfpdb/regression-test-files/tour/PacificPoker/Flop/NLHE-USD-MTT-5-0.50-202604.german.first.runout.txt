@@ -1,0 +1,36 @@
+#Spielnummer : 927356692
+***** 888.de Handverlauf für Spiel 927356692 *****
+400/800 Blinds Kein Limit Holdem - *** 
+Turnier #289956370 5 $ + 0,50 $ - Tisch #18 6 Max (Echtgeld)
+Platz 1 ist der Button
+Gesamtanzahl der Teilnehmer: 6
+Platz 1: Player5 ( 4.454 )
+Platz 2: Player4 ( 113.751 )
+Platz 4: Player1 ( 9.900 )
+Platz 6: Player0 ( 7.300 )
+Platz 7: Player3 ( 48.272 )
+Platz 9: Player2 ( 67.602 )
+Player0 setzt Ante [100]
+Player3 setzt Ante [100]
+Player2 setzt Ante [100]
+Player5 setzt Ante [100]
+Player4 setzt Ante [100]
+Player1 setzt Ante [100]
+Player4 setzt Small Blind [400]
+Player1 setzt Big Blind [800]
+** Down Cards werden ausgeteilt **
+Ausgeteilt an Player1 [ Dd, Zs ]
+Player0 Raise [2.400]
+Player3 Fold 
+Player2 Fold 
+Player5 Fold 
+Player4 Fold 
+Player1 Call [1.600]
+** Erster Run-Out **
+** Flop wird ausgeteilt ** [ Kc, 9h, 3s ]
+Player1 Check
+Player0 setzte ein [4.800]
+Player1 Fold 
+** Zusammenfassung **
+Player0 hat Hand nicht gezeigt
+Erster Run-Out Player0 gesammelt [ 5.800 ]
