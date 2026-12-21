@@ -1,0 +1,36 @@
+#Game No : 605708802
+***** 888poker Hand History for Game 605708802 *****
+$2.50/$5 Blinds No Limit Holdem - *** 15 06 2026 05:45:22
+Table Test 6 Max (Real Money)
+Seat 1 is the button
+Total number of players : 4
+Seat 1: Player3 ( $686.70 )
+Seat 4: Player1 ( $424.65 )
+Seat 6: Player2 ( $676.92 )
+Seat 9: Player0 ( $500 )
+Player1 posts small blind [$2]
+Player2 posts big blind [$5]
+** Dealing down cards **
+Dealt to Player3 [ Ac, Ad ]
+Player0 raises [$11]
+Player3 raises [$37.50]
+Player1 folds
+Player2 folds
+Player0 raises [$101.50]
+Player3 calls [$75]
+** First runout **
+** Dealing flop ** [ 4h, Jc, Th ]
+Player0 checks
+Player3 bets [$116]
+Player0 calls [$116]
+** Dealing turn ** [ 6c ]
+Player0 bets [$271.50]
+Player3 calls [$271.50]
+** Dealing river ** [ Ah ]
+** Second runout **
+** Dealing river ** [ 3h ]
+** Summary **
+Player3 shows [ Ac, Ad ]
+Player0 shows [ Tc, 9c ]
+First runout Player3 collected [ $501.50 ]
+Second runout Player3 collected [ $501.50 ]

@@ -43,7 +43,8 @@ class PacificPoker(HandHistoryConverter):
                            'PLYR': r'(?P<PNAME>.+?)',
                             'LS' : u"\$|\xe2\x82\xac|\u20ac|", # legal currency symbols - Euro(cp1252, utf-8)
                            'NUM' : u"\s.,\d\xa0",
-                           'CUR' : u"(\$|\xe2\x82\xac|\u20ac|)"
+                           'CUR' : u"(\$|\xe2\x82\xac|\u20ac|)",
+                         'BRAND' : u"(Cassava|888poker|888|Mr\.Green)([._][a-z]{2})?(\-[a-z]{2})?"  # skins
                     }
                     
     # translations from captured groups to fpdb info strings
@@ -84,7 +85,7 @@ class PacificPoker(HandHistoryConverter):
     # Static regexes
     re_GameInfo     = re.compile(u"""
           (\#Game\sNo\s:\s[0-9]+\\n)?
-          \*\*\*\*\*?\s(Cassava|888poker|888)(\.[a-z]{2})?(\-[a-z]{2})?\s(?P<FAST>Snap\sPoker\s)?(BLAST\s)?Hand\sHistory\sfor\sGame\s(?P<HID>[0-9]+)\s\*\*\*\*\*\\n
+          \*\*\*\*\*?\s%(BRAND)s\s(?P<FAST>Snap\sPoker\s)?(BLAST\s)?Hand\sHistory\sfor\sGame\s(?P<HID>[0-9]+)\s\*\*\*\*\*\\n
           (?P<CURRENCY1>%(LS)s)?\s?(?P<SB>[%(NUM)s]+)\s?(?P<CURRENCY2>%(LS)s)?/(%(LS)s)?\s?(?P<BB>[%(NUM)s]+)\s?(%(LS)s)?\sBlinds\s
           (?P<LIMIT>No\sLimit|Fix\sLimit|Pot\sLimit)\s
           (?P<GAME>Holdem|Omaha|OmahaHL|Hold\'em|Omaha\sHi/Lo|OmahaHL)
@@ -124,8 +125,8 @@ class PacificPoker(HandHistoryConverter):
           Seat\s(?P<BUTTON>[0-9]+)\sis\sthe\sbutton
           """ % substitutions, re.MULTILINE|re.VERBOSE)
 
-    re_Identify     = re.compile(u'\*{4,5}\s(Cassava|888poker|888)(\.[a-z]{2})?(\-[a-z]{2})?\s(Snap\sPoker\s|BLAST\s)?Hand\sHistory\sfor\sGame\s\d+\s')
-    re_SplitHands   = re.compile('\n\n+')
+    re_Identify     = re.compile(u'(\*{2,5}\s|^[ ]?)%(BRAND)s\s(Snap\sPoker\s|BLAST\s)?(Hand\sHistory\sfor\sGame|Handverlauf\sf\xfcr\sSpiel)\s\d+\s' % substitutions, re.MULTILINE)
+    re_SplitHands   = re.compile('\n\n+|\n+(?=#(?:Game No|Spielnummer) :)')
     re_TailSplitHands   = re.compile('(\n\n\n+)')
     re_Button       = re.compile('Seat (?P<BUTTON>\d+) is the button', re.MULTILINE)
     re_Board        = re.compile(u"\[\s(?P<CARDS>.+)\s\]")
@@ -153,8 +154,120 @@ class PacificPoker(HandHistoryConverter):
     re_ShownCards       = re.compile("^%s ?(?P<SHOWED>shows|mucks) \[ (?P<CARDS>.*) \]$" %  substitutions['PLYR'], re.MULTILINE)
     re_CollectPot       = re.compile(r"^%(PLYR)s collected \[ (%(CUR)s)?\s?(?P<POT>[%(NUM)s]+)\s?(%(CUR)s)? \]$" %  substitutions, re.MULTILINE)
 
+    # Chat apps and forums eat asterisks: '888poker Hand History for Game 1', '* Dealing flop * [ ...', 'Summary **'
+    re_CopiedHeader  = re.compile(u'^[ *]*(%(BRAND)s[ ](Snap[ ]Poker[ ]|BLAST[ ])?Hand[ ]History[ ]for[ ]Game[ ][0-9]+)[ ]*\**[ ]*$' % substitutions, re.MULTILINE)
+    re_CopiedStreet  = re.compile(u'^[ *]*(Dealing[ ](?:down[ ]cards|flop|turn|river)|Summary|\w+[ ]runout)[ ]*\**[ ]*(\[.*\])?[ ]*$', re.MULTILINE | re.UNICODE)
+    # The date may be missing. The space after the asterisks has to stay for re_GameInfo
+    re_BlindsLine    = re.compile(u'^(.+[ ]Blinds[ ].+[ ]-[ ])\*+[ ]*', re.MULTILINE)
+
+    # The client names each board: '** First runout **', '** Primeiro desvio **', '** Primo runout **', '**  **'
+    re_Runout        = re.compile(u'^\*\*[ ](?!Dealing[ ]|Summary[ ]).*?[ ]\*\*[ ]*\n', re.MULTILINE)
+    re_Collected     = re.compile(u'^(?P<NAME>.+)(?=[ ]collected[ ]\[)', re.MULTILINE)
+    re_RunoutStreet  = re.compile(u'^\*\*[ ]Dealing[ ](?P<STREET>flop|turn|river)[ ]\*\*[ ]\[[ ](?P<CARDS>.+)[ ]\]', re.MULTILINE)
+    re_Summary       = re.compile(u'^\*\*[ ]Summary[ ]\*\*', re.MULTILINE)
+
+    # The German client translates the whole hand, not only the cards
+    german = [(re.compile(a, re.MULTILINE), b) for (a, b) in (
+        (u'^#Spielnummer :',                                      u'#Game No :'),
+        (u' Handverlauf f\xfcr Spiel ',                           u' Hand History for Game '),
+        (u' Blinds Kein Limit ',                                  u' Blinds No Limit '),
+        (u'^Turnier #',                                           u'Tournament #'),
+        (u'^(Tournament #\d+) Gratis ',                           u'\\1 Free '),
+        (u'^(Tournament #.+) - Tisch #',                          u'\\1 - Table #'),
+        (u' \(Echtgeld\)[ ]*$',                                   u' (Real Money)'),
+        (u'^Platz (\d+) ist der Button',                          u'Seat \\1 is the button'),
+        (u'^Platz (\d+): ',                                       u'Seat \\1: '),
+        (u'^Gesamtanzahl der Teilnehmer:',                        u'Total number of players :'),
+        (u'^(.+) setzt Ante \[',                                  u'\\1 posts ante ['),
+        (u'^(.+) setzt Small Blind \[',                           u'\\1 posts small blind ['),
+        (u'^(.+) setzt Big Blind \[',                             u'\\1 posts big blind ['),
+        (u'^(\**[ ]*)Down Cards werden ausgeteilt',               u'\\1Dealing down cards'),
+        (u'^(\**[ ]*)Flop wird ausgeteilt',                       u'\\1Dealing flop'),
+        (u'^(\**[ ]*)Turn wird ausgeteilt',                       u'\\1Dealing turn'),
+        (u'^(\**[ ]*)River wird ausgeteilt',                      u'\\1Dealing river'),
+        (u'^(\**[ ]*)Zusammenfassung',                            u'\\1Summary'),
+        (u'^Ausgeteilt an ',                                      u'Dealt to '),
+        (u'^(.+) Fold[ ]*$',                                      u'\\1 folds'),
+        (u'^(.+) Check[ ]*$',                                     u'\\1 checks'),
+        (u'^(.+) Call \[',                                        u'\\1 calls ['),
+        (u'^(.+) Raise \[',                                       u'\\1 raises ['),
+        (u'^(.+) setzte ein \[',                                  u'\\1 bets ['),
+        (u'^(.+) Zeigen \[',                                      u'\\1 shows ['),
+        (u'^(.+) hat Hand nicht gezeigt',                         u'\\1 did not show his hand'),
+        (u'^(.+) gesammelt \[',                                   u'\\1 collected ['),
+        )]
+    re_CardList      = re.compile(u'\[ ([0-9A-Z]{1,2}[a-z](, [0-9A-Z]{1,2}[a-z])*) \][ ]*$', re.MULTILINE)
+
+    # Suits of copas, paus, espadas, ouros and of corazones, treboles, picas, diamantes. D is a ten in both
+    suits = {'pt': {u'c': u'h', u'p': u'c', u'e': u's', u'o': u'd'},
+             'es': {u'c': u'h', u't': u'c', u'p': u's', u'd': u'd'}}
+    language = None
+
     def compilePlayerRegexs(self,  hand):
         pass
+
+    def processHand(self, handText):
+        return HandHistoryConverter.processHand(self, self.cleanText(handText))
+
+    def cleanText(self, handText):
+        """Put a hand into the English layout with one board, which the rest of the class reads."""
+        if u' Handverlauf f\xfcr Spiel ' in u' ' + handText:
+            for (regex, english) in self.german:
+                handText = regex.sub(english, handText)
+            handText = self.re_CardList.sub(
+                lambda m: m.group(0).replace(u'Z', u'T').replace(u'B', u'J').replace(u'D', u'Q'), handText)
+        # A c alone can be clubs or hearts, so look at the other hands in the file too
+        if self.language is None:
+            self.language = self.cardLanguage(self.whole_file)
+        language = self.language or self.cardLanguage(handText)
+        if language:
+            suits = self.suits[language]
+            handText = self.re_CardList.sub(lambda m: re.sub(
+                u'([0-9A-Z]{1,2})([a-z])',
+                lambda c: c.group(1).replace(u'D', u'T') + suits.get(c.group(2), c.group(2)), m.group(0)), handText)
+        handText = self.re_CopiedHeader.sub(u'***** \\1 *****', handText)
+        handText = self.re_CopiedStreet.sub(lambda m: (u'** %s ** %s' % (m.group(1), m.group(2) or u'')).rstrip(), handText)
+        handText = self.re_BlindsLine.sub(u'\\1*** ', handText)
+
+        # When it is run twice, the first board has all the action and the second only cards
+        self.secondBoard, self.namedBoards = {}, False
+        runouts = list(self.re_Runout.finditer(handText))
+        if len(runouts) > 2:
+            log.error(_("PacificPokerToFpdb.cleanText: %d boards") % len(runouts))
+            raise FpdbParseError
+        if len(runouts) == 2:
+            summary = self.re_Summary.search(handText, runouts[1].end())
+            if not summary:
+                raise FpdbHandPartial(_("Could not identify as a %s hand") % self.sitename)
+            for m in self.re_RunoutStreet.finditer(handText, runouts[1].end(), summary.start()):
+                self.secondBoard[m.group('STREET').upper()] = m.group('CARDS')
+            handText = handText[:runouts[1].start()] + handText[summary.start():]
+        if runouts:
+            self.namedBoards = True
+            handText = self.re_Runout.sub(u'', handText)
+
+        # 'First runout Player1 collected [ 10 ]', also in hands that end before the flop
+        players = sorted([m.group('PNAME') for m in self.re_PlayerInfo.finditer(handText)], key=len, reverse=True)
+        def withoutRunout(m):
+            name = m.group('NAME')
+            if name not in players:
+                for player in players:
+                    if player and name.endswith(u' ' + player):
+                        return player
+            return name
+        return self.re_Collected.sub(withoutRunout, handText)
+
+    def cardLanguage(self, text):
+        found = set(re.findall(u'[a-z]', u''.join(m.group(1) for m in self.re_CardList.finditer(text))))
+        if found & set(u'eo'):
+            return 'pt'
+        return 'es' if u't' in found else ''
+
+    @staticmethod
+    def clearMoneyString(money):
+        if money and u'.' not in money:
+            money = re.sub(u',(\d)\s*$', u'.\\1', money)  # '$ 2,5' is two and a half
+        return HandHistoryConverter.clearMoneyString(money)
 
     def readSupportedGames(self):
         return [["ring", "hold", "nl"],
@@ -336,7 +449,13 @@ class PacificPoker(HandHistoryConverter):
             #print "DEBUG readCommunityCards:", street, hand.streets.group(street)
             m = self.re_Board.search(hand.streets[street])
             cards = self.splitCards(m.group('CARDS'))
-            hand.setCommunityCards(street, cards)
+            if street in self.secondBoard:
+                # Run it twice: stored as TURN1/TURN2 etc. like the PokerStars parser does
+                hand.setCommunityCards(street + '1', cards)
+                hand.setCommunityCards(street + '2', self.splitCards(self.secondBoard[street]))
+                hand.runItTimes = 2
+            else:
+                hand.setCommunityCards(street, cards)
 
     def readAntes(self, hand):
         m = self.re_Antes.finditer(hand.handText)
@@ -352,7 +471,8 @@ class PacificPoker(HandHistoryConverter):
             hand.addBringIn(m.group('PNAME'),  m.group('BRINGIN'))
         
     def readBlinds(self, hand):
-        if hand.startTime < hand.newFormat:
+        # Copied hands can miss their date, but boards only have names in recent ones
+        if hand.startTime < hand.newFormat and not self.namedBoards:
             hand.setUncalledBets(True)
         liveBlind, hand.allInBlind = True, False
         for a in self.re_PostSB.finditer(hand.handText):
