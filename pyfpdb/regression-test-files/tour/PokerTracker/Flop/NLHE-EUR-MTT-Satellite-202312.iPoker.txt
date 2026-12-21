@@ -1,0 +1,40 @@
+GAME #3845254290 Version:23.3.1.7 Uncalled:Y Texas Hold'em NL  Tournament 2023-12-30 20:03:23/GMT
+Table Size 8
+Table Welcome to 2024 30.000 € Deep Stack Main, 506427924, 506191735 (Tournament: Welcome to 2024 30.000 € Deep Stack Main Buy-In: Satellite+S0)
+Seat 1: Player6 (€19,890.00 in chips)
+Seat 2: Player2 (€20,150.00 in chips)
+Seat 4: Player0 (€19,825.00 in chips)
+Seat 5: Player4 (€21,497.00 in chips)  DEALER
+Seat 6: Player1 (€18,638.00 in chips)
+Seat 7: Player5 (€20,000.00 in chips)
+Seat 9: Player3 (€20,000.00 in chips)
+Player1: Post SB €25.00
+Player5: Post BB €50.00
+*** HOLE CARDS ***
+Dealt to Player1 [SK HJ]
+Player3: Fold
+Player6: Fold
+Player2: Raise (NF) €125.00
+Player0: Fold
+Player4: Fold
+Player1: Call €100.00
+Player5: Call €75.00
+*** FLOP *** [S9 DJ H6]
+Player1: Check
+Player5: Bet €187.00
+Player2: Fold
+Player1: Call €187.00
+*** TURN *** [SA]
+Player1: Check
+Player5: Bet €374.00
+Player1: Call €374.00
+*** RIVER *** [S8]
+Player1: Check
+Player5: Bet €1,047.00
+Player1: Raise (NF) €6,294.00
+Player5: Call €5,247.00
+*** SUMMARY ***
+Total pot €14,085.00 Rake €0.00
+Player1: Mucks [SK HJ] One Pair, Jacks
+Player5: Shows [HQ S10] Straight, Queen High
+Player5: wins €14,085.00

@@ -28,11 +28,11 @@ from TourneySummary import *
 
 class iPokerSummary(TourneySummary):
     substitutions = {
-                     'LS'  : u"\$|\xe2\x82\xac|\xe2\u201a\xac|\u20ac|\xc2\xa3|\£|RSD|kr|",
+                     'LS'  : u"\$|\xe2\x82\xac|\xe2\u201a\xac|\u20ac|\xc2\xa3|\£|RSD|SEK|kr|",
                      'PLYR': r'(?P<PNAME>[^"]+)',
                      'NUM' : r'.,0-9\s',
                     }
-    currencies = { u'€':'EUR', '$':'USD', '':'T$', u'£':'GBP', 'RSD': 'RSD', 'kr': 'SEK'}
+    currencies = { u'€':'EUR', '$':'USD', '':'T$', u'£':'GBP', 'RSD': 'RSD', 'kr': 'SEK', 'SEK': 'SEK'}
 
     months = { 'Jan':1, 'Feb':2, 'Mar':3, 'Apr':4, 'May':5, 'Jun':6, 'Jul':7, 'Aug':8, 'Sep':9, 'Oct':10, 'Nov':11, 'Dec':12}
     
@@ -75,6 +75,15 @@ class iPokerSummary(TourneySummary):
             <nickname>(?P<HERO>.+)</nickname>
             """ % substitutions, re.MULTILINE|re.VERBOSE)
 
+    # Newer files leave out <duration> and put gamecount and startdate after the nickname
+    re_GameType2 = re.compile(re_GameType.pattern.split('</tablename>')[0] + ur"""</tablename>\s+?
+            (<(?!currency)\w+>.*</\w+>\s+?)*?
+            <currency>(?P<CURRENCY>.+)</currency>\s+?
+            <nickname>(?P<HERO>.+)</nickname>\s+?
+            <gamecount>.+</gamecount>\s+?
+            <startdate>(?P<DATETIME>.+)</startdate>
+            """, re.MULTILINE|re.VERBOSE)
+
     re_GameInfoTrny = re.compile(r"""
                 (<tour(nament)?code>(?P<TOURNO>\d+)</tour(nament)?code>\s+?)?
                 <tournamentname>(?P<NAME>.+?)</tournamentname>\s*<place>(?P<PLACE>.+?)</place>\s*
@@ -83,12 +92,22 @@ class iPokerSummary(TourneySummary):
                 (<ipoints>.+?</ipoints>\s+?)?
                 <win>(?P<CURRENCY>%(LS)s)?(?P<WIN>([%(NUM)s]+)|.+?)</win>
             """ % substitutions, re.MULTILINE|re.VERBOSE)
+    re_GameInfoTrny2 = re.compile(r"""
+                (<tour(nament)?code>(?P<TOURNO>\d+)</tour(nament)?code>\s+?)?
+                <tournamentname>(?P<NAME>.+?)</tournamentname>\s*
+                <buyin>(?P<BUYIN>(?P<BIAMT>.+?)(\+(?P<BIRAKE>.+?))?(\+(?P<BIRAKE1>.+?))?)</buyin>\s+?
+                <totalbuyin>(?P<TOTBUYIN>.*)</totalbuyin>\s+?
+                (<(?!place)\w+>.*</\w+>\s+?)*?
+                <place>(?P<PLACE>.+?)</place>\s*
+                <win>(?P<CURRENCY>%(LS)s)?(?P<WIN>([%(NUM)s]+)|.+?)</win>
+            """ % substitutions, re.MULTILINE|re.VERBOSE)
     re_Buyin = re.compile(r"""(?P<BUYIN>[%(NUM)s]+)""" % substitutions, re.MULTILINE|re.VERBOSE)
     re_TourNo = re.compile(r'\(\#(?P<TOURNO>\d+)\)', re.MULTILINE)
     re_TotalBuyin = re.compile(r"""(?P<BUYIN>(?P<BIAMT>[%(LS)s%(NUM)s]+)\s\+\s?(?P<BIRAKE>[%(LS)s%(NUM)s]+)?)""" % substitutions, re.MULTILINE|re.VERBOSE)
     re_DateTime1 = re.compile("""(?P<D>[0-9]{2})\-(?P<M>[a-zA-Z]{3})\-(?P<Y>[0-9]{4})\s+(?P<H>[0-9]+):(?P<MIN>[0-9]+)(:(?P<S>[0-9]+))?""", re.MULTILINE)
     re_DateTime2 = re.compile("""(?P<D>[0-9]{2})[\/\.](?P<M>[0-9]{2})[\/\.](?P<Y>[0-9]{4})\s+(?P<H>[0-9]+):(?P<MIN>[0-9]+)(:(?P<S>[0-9]+))?""", re.MULTILINE)
     re_DateTime3 = re.compile("""(?P<Y>[0-9]{4})\/(?P<M>[0-9]{2})\/(?P<D>[0-9]{2})\s+(?P<H>[0-9]+):(?P<MIN>[0-9]+)(:(?P<S>[0-9]+))?""", re.MULTILINE)
+    re_DateTime4 = re.compile("""(?P<M>[0-9]{2})\-(?P<D>[0-9]{2})\-(?P<Y>[0-9]{4})\s+(?P<H>[0-9]+):(?P<MIN>[0-9]+):(?P<S>[0-9]+)""", re.MULTILINE)
     re_Place     = re.compile("\d+")
     re_FPP       = re.compile(r'Pts\s')
     
@@ -101,7 +120,7 @@ class iPokerSummary(TourneySummary):
 
 
     def parseSummary(self):
-        m = self.re_GameType.search(self.summaryText)
+        m = self.re_GameType.search(self.summaryText) or self.re_GameType2.search(self.summaryText)
         if not m:
             tmp = self.summaryText[0:200]
             log.error(_("iPokerSummary.determineGameType: '%s'") % tmp)
@@ -145,6 +164,9 @@ class iPokerSummary(TourneySummary):
                 else:
                     date_match1 = self.re_DateTime3.search(mg['DATETIME'])
                     datestr = '%Y/%m/%d %H:%M:%S'
+                    if date_match1 == None and self.re_DateTime4.match(mg['DATETIME']):
+                        date_match1 = self.re_DateTime4.match(mg['DATETIME'])
+                        datestr = '%m-%d-%Y %H:%M:%S'
                     if date_match1 == None:
                         log.error(_("iPokerSummary.parseSummary Could not read datetime"))
                         raise FpdbParseError
@@ -167,7 +189,7 @@ class iPokerSummary(TourneySummary):
                 self.tourNo = tourNo
 
         if tourney:
-            m2 = self.re_GameInfoTrny.search(self.summaryText)
+            m2 = self.re_GameInfoTrny.search(self.summaryText) or self.re_GameInfoTrny2.search(self.summaryText)
             if m2:
                 mg2 =  m2.groupdict()
                 self.buyin = 0
@@ -195,7 +217,10 @@ class iPokerSummary(TourneySummary):
                     self.buyin =  int(100*self.convert_to_decimal(mg2['BIAMT']))
                     self.fee   =  int(100*self.convert_to_decimal(mg2['BIRAKE']))
                     if 'BIRAKE1' in mg2 and mg2['BIRAKE1']:
-                        self.buyin += int(100*self.convert_to_decimal(mg2['BIRAKE1']))
+                        # prize + rake + jackpot (Twister) or prize + bounty + rake, see iPokerToFpdb
+                        parts = [self.buyin, self.fee, int(100*self.convert_to_decimal(mg2['BIRAKE1']))]
+                        self.fee   = min([p for p in parts if p] or [0])
+                        self.buyin = sum(parts) - self.fee
                     if self.re_FPP.match(mg2['BIAMT']):
                         self.buyinCurrency = 'FPP'
                 else:

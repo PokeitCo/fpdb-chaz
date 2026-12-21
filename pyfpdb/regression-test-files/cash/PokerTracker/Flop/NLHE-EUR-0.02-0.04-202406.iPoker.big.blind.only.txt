@@ -1,0 +1,35 @@
+GAME #10809098712 Version:24.5.1.8 Uncalled:Y Texas Hold'em NL 0.04 2024-06-27 12:38:41/GMT
+Table Size 6
+Table Test
+Seat 1: Player1 (€6.40 in chips)
+Seat 3: Player0 (€5.26 in chips)
+Seat 5: Player4 (€5.23 in chips)  DEALER
+Seat 6: Player2 (€4.16 in chips)
+Seat 8: Player3 (€5.00 in chips)
+Player2: Post SB €0.02
+Player3: Post BB €0.04
+*** HOLE CARDS ***
+Dealt to Player2 [C6 SA]
+Player1: Fold
+Player0: Fold
+Player4: Fold
+Player2: Raise (NF) €0.12
+Player3: Call €0.08
+*** FLOP *** [D5 S7 C4]
+Player2: Check
+Player3: Bet €0.04
+Player2: Call €0.04
+*** TURN *** [S3]
+Player2: Check
+Player3: Bet €0.16
+Player2: Call €0.16
+*** RIVER *** [S8]
+Player2: Check
+Player3: Bet €0.44
+Player2: Raise (NF) €1.68
+Player3: Call €1.24
+*** SUMMARY ***
+Total pot €3.74 Rake €0.26
+Player2: Shows [C6 SA] Straight, Eight High
+Player3: Shows [C8 CA] One Pair, Eights
+Player2: wins €3.74

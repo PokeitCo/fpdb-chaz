@@ -1,0 +1,38 @@
+GAME #10939967868 Version:23.9.1.22 Uncalled:Y Texas Hold'em NL  Tournament 2024-09-03 23:39:06/GMT
+Table Size 7
+Table TUESDAY MYSTERY €10 [7-Max], 1099611172, 1099037810-E2 (Tournament: TUESDAY MYSTERY €10 [7-Max] Buy-In: €4.55 + €4.55 + €0.90)
+Seat 1: Player0 (€1,450,665.00 in chips)
+Seat 4: Player5 (€4,488,993.00 in chips)  DEALER
+Seat 6: Player3 (€588,488.00 in chips)
+Seat 8: Player1 (€2,162,758.00 in chips)
+Seat 9: Player2 (€1,211,141.00 in chips)
+Seat 10: Player4 (€2,863,958.00 in chips)
+Player3: Post Ante €7,000.00
+Player1: Post Ante €7,000.00
+Player2: Post Ante €7,000.00
+Player4: Post Ante €7,000.00
+Player0: Post Ante €7,000.00
+Player5: Post Ante €7,000.00
+Player3: Post SB €35,000.00
+Player1: Post BB €70,000.00
+*** HOLE CARDS ***
+Dealt to Player1 [C10 D10]
+Player2: Fold
+Player4: Fold
+Player0: Fold
+Player5: Raise (NF) €140,000.00
+Player3: Fold
+Player1: Raise (NF) €623,000.00
+Player5: Call €483,000.00
+*** FLOP *** [DQ S3 D3]
+Player1: Check
+Player5: Bet €560,000.00
+Player1: Raise (NF) €1,532,758.00
+Player5: Call €972,758.00
+*** TURN *** [S4]
+*** RIVER *** [S8]
+*** SUMMARY ***
+Total pot €4,388,516.00 Rake €0.00
+Player5: Shows [C9 CK] One Pair, Threes
+Player1: Shows [C10 D10] Two Pair, Tens and Threes
+Player1: wins €4,388,516.00

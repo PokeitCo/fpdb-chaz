@@ -58,7 +58,7 @@ class iPoker(HandHistoryConverter):
     summaryInFile = True
 
     substitutions = {
-                     'LS'  : u"\$|\xe2\x82\xac|\xe2\u201a\xac|\u20ac|\xc2\xa3|\£|RSD|kr|",
+                     'LS'  : u"\$|\xe2\x82\xac|\xe2\u201a\xac|\u20ac|\xc2\xa3|\£|RSD|SEK|kr|",
                      'PLYR': r'(?P<PNAME>[^"]+)',
                      'NUM' : r'.,\d\s',
                     }
@@ -85,7 +85,7 @@ class iPoker(HandHistoryConverter):
                 'Omaha HiLow' : ('hold','omahahilo'),
             }
 
-    currencies = { u'€':'EUR', '$':'USD', '':'T$', u'£':'GBP', 'RSD': 'RSD', 'kr': 'SEK'}
+    currencies = { u'€':'EUR', '$':'USD', '':'T$', u'£':'GBP', 'RSD': 'RSD', 'kr': 'SEK', 'SEK': 'SEK'}
     
     # translations from captured groups to fpdb info strings
     Lim_Blinds = {      '0.04': ('0.01', '0.02'),         '0.08': ('0.02', '0.04'),
@@ -157,6 +157,13 @@ class iPoker(HandHistoryConverter):
             <currency>(?P<CURRENCY>.+)?</currency>\s+?
             <nickname>(?P<HERO>.+)?</nickname>
             """ % substitutions, re.MULTILINE|re.VERBOSE)
+    # Newer files leave out <duration> and put gamecount and startdate after the nickname
+    re_GameInfo2 = re.compile(re_GameInfo.pattern.split('</tablename>')[0] + ur"""</tablename>\s+?
+            (<(?!tablecurrency|tournamentcurrency|currency)\w+>.*</\w+>\s+?)*?
+            (<(tablecurrency|tournamentcurrency)>(?P<TABLECURRENCY>.*)</(tablecurrency|tournamentcurrency)>\s+?)?
+            <currency>(?P<CURRENCY>.+)?</currency>\s+?
+            <nickname>(?P<HERO>.+)?</nickname>
+            """, re.MULTILINE|re.VERBOSE)
     re_GameInfoTrny = re.compile(r"""(?P<HEAD>
                 (<tour(nament)?code>(?P<TOURNO>\d+)</tour(nament)?code>\s+?)?
                 <tournamentname>(?P<NAME>.+?)</tournamentname>\s*<place>(?P<PLACE>.+?)</place>\s*
@@ -165,19 +172,27 @@ class iPoker(HandHistoryConverter):
                 (<ipoints>.+?</ipoints>\s+?)?
                 <win>(%(LS)s)?(?P<WIN>([%(NUM)s]+)(%(LS)s)?|.+?)</win>\s+?)
             """ % substitutions, re.MULTILINE|re.VERBOSE)
+    re_GameInfoTrny2 = re.compile(r"""
+                (<tour(nament)?code>(?P<TOURNO>\d+)</tour(nament)?code>\s+?)?
+                <tournamentname>(?P<NAME>.+?)</tournamentname>\s*
+                <buyin>(?P<BUYIN>(?P<BIAMT>.+?)(\+(?P<BIRAKE>.+?))?(\+(?P<BIRAKE1>.+?))?)</buyin>\s+?
+                <totalbuyin>(?P<TOTBUYIN>.*)</totalbuyin>
+            """, re.MULTILINE|re.VERBOSE)
     re_Buyin = re.compile(r"""(?P<BUYIN>[%(NUM)s]+)""" % substitutions, re.MULTILINE|re.VERBOSE)
     re_TotalBuyin  = re.compile(r"""(?P<BUYIN>(?P<BIAMT>[%(LS)s%(NUM)s]+)\s\+\s?(?P<BIRAKE>[%(LS)s%(NUM)s]+)?)""" % substitutions, re.MULTILINE|re.VERBOSE)
     re_HandInfo = re.compile(r'code="(?P<HID>[0-9]+)">\s*?<general>\s*?<startdate>(?P<DATETIME>[\.a-zA-Z-/: 0-9]+)</startdate>', re.MULTILINE)
     re_PlayerInfo = re.compile(r'<player( (seat="(?P<SEAT>[0-9]+)"|name="%(PLYR)s"|chips="(%(LS)s)?(?P<CASH>[%(NUM)s]+)(%(LS)s)?"|dealer="(?P<BUTTONPOS>(0|1))"|win="(%(LS)s)?(?P<WIN>[%(NUM)s]+)(%(LS)s)?"|bet="(%(LS)s)?(?P<BET>[^"]+)(%(LS)s)?"|addon="\d*"|rebuy="\d*"|merge="\d*"|reg_code="[\d-]*"|cashout="(?P<CASHOUT>\d+)"|rakeamount="(%(LS)s)?(?P<RAKE>[%(NUM)s]+)(%(LS)s)?"|(?!(seat|name|chips|dealer|win|bet)=)[a-z_0-9]+="[^"]*"))+\s*/?>' % substitutions, re.MULTILINE)
-    re_Board = re.compile(r'<cards( (type="(?P<STREET>Flop|Turn|River)"|player=""|board="board(?P<BOARD>\d+)"))+>(?P<CARDS>.+?)</cards>', re.MULTILINE)
+    re_Board = re.compile(r'<cards( (type="(?P<STREET>Flop|Turn|River)"|player=""|board="(board)?(?P<BOARD>\d+)"))+>(?P<CARDS>.+?)</cards>', re.MULTILINE)
     re_EndOfHand = re.compile(r'<round id="END_OF_GAME"', re.MULTILINE)
     re_Hero = re.compile(r'<nickname>(?P<HERO>.+)</nickname>', re.MULTILINE)
     re_HeroCards = re.compile(r'<cards( (type="(Pocket|Second\sStreet|Third\sStreet|Fourth\sStreet|Fifth\sStreet|Sixth\sStreet|River)"|player="%(PLYR)s"))+>(?P<CARDS>.+?)</cards>' % substitutions, re.MULTILINE)
-    re_Action = re.compile(r'<action ((no="(?P<ACT>[0-9]+)"|player="%(PLYR)s"|(actiontxt="[^"]+" turntime="[^"]+")|type="(?P<ATYPE>\d+)"|sum="(%(LS)s)?(?P<BET>[%(NUM)s]+)(%(LS)s)?"|cards="[^"]*") ?)*/>' % substitutions, re.MULTILINE)
+    re_Action = re.compile(r'<action ((no="(?P<ACT>[0-9]+)"|player="%(PLYR)s"|(actiontxt="[^"]+" turntime="[^"]+")|type="(?P<ATYPE>\d+)"|sum="(%(LS)s)?(?P<BET>[%(NUM)s]+)(%(LS)s)?"|(?!(no|player|type|sum)=)[a-z_]+="[^"]*") ?)*/>' % substitutions, re.MULTILINE)
+    re_SumCurrency = re.compile(ur'<action [^>]*sum="[%(NUM)s]*(?P<CUR>\$|\u20ac|\xa3|RSD|SEK|kr)' % substitutions)
     re_SitsOut = re.compile(r'<event sequence="[0-9]+" type="SIT_OUT" player="(?P<PSEAT>[0-9])"/>', re.MULTILINE)
     re_DateTime1 = re.compile("""(?P<D>[0-9]{2})\-(?P<M>[a-zA-Z]{3})\-(?P<Y>[0-9]{4})\s+(?P<H>[0-9]+):(?P<MIN>[0-9]+)(:(?P<S>[0-9]+))?""", re.MULTILINE)
     re_DateTime2 = re.compile("""(?P<D>[0-9]{2})[\/\.](?P<M>[0-9]{2})[\/\.](?P<Y>[0-9]{4})\s+(?P<H>[0-9]+):(?P<MIN>[0-9]+)(:(?P<S>[0-9]+))?""", re.MULTILINE)
     re_DateTime3 = re.compile("""(?P<Y>[0-9]{4})\/(?P<M>[0-9]{2})\/(?P<D>[0-9]{2})\s+(?P<H>[0-9]+):(?P<MIN>[0-9]+)(:(?P<S>[0-9]+))?""", re.MULTILINE)
+    re_DateTime4 = re.compile("""(?P<M>[0-9]{2})\-(?P<D>[0-9]{2})\-(?P<Y>[0-9]{4})\s+(?P<H>[0-9]+):(?P<MIN>[0-9]+):(?P<S>[0-9]+)""", re.MULTILINE)
     re_MaxSeats = re.compile(r'(?P<SEATS>[0-9]+) Max', re.MULTILINE)
     re_TourNo = re.compile(r'\(\#(?P<TOURNO>\d+)\)', re.MULTILINE)
     re_non_decimal = re.compile(r'[^\d.,]+')
@@ -212,6 +227,8 @@ class iPoker(HandHistoryConverter):
         gametype = self.determineGameType(handText)
         if gametype is None:
             gametype = self.determineGameType(whole_file)
+            if gametype is None and '<gametype>' not in whole_file:
+                gametype = self.inferGameType(handText)
             if gametype is None:
                 # catch iPoker hands lacking actions / starttime and funnel them to partial
                 if self.re_Partial.search(whole_file):
@@ -223,9 +240,40 @@ class iPoker(HandHistoryConverter):
                     raise FpdbHandPartial("iPoker partial hand history: %s" % message)
         return gametype
 
+    def inferGameType(self, handText):
+        """A single <game> pasted without the session header, which is where the game, stakes, currency
+        and hero are. Cash games are readable from the hand itself. Tournaments are not: their number
+        is only in the header, so they still fail"""
+        blinds, currency = {}, None
+        for a in self.re_Action.finditer(handText):
+            if a.group('ATYPE') in ('1', '2') and a.group('ATYPE') not in blinds:
+                blinds[a.group('ATYPE')] = self.clearMoneyString(a.group('BET'))
+        m = self.re_SumCurrency.search(handText)
+        if m:
+            currency = self.currencies[m.group('CUR')]
+        pockets = [(c.group('PNAME'), c.group('CARDS').split()) for c in self.re_HeroCards.finditer(handText)
+                   if 'type="Pocket"' in c.group(0)]
+        sizes = set(len(cards) for (pname, cards) in pockets)
+        if currency is None or '1' not in blinds or '2' not in blinds or len(sizes) != 1:
+            return None
+        # Fixed limit can't be told apart here; iPoker cash games are nearly all NL Hold'em and PL Omaha
+        games = {2: ('holdem', 'nl'), 4: ('omahahi', 'pl'), 5: ('5_omahahi', 'pl')}
+        size = sizes.pop()
+        if size not in games:
+            return None
+        known = [pname for (pname, cards) in pockets if cards[0].upper() != 'X']
+        self.hero = known[0] if len(known) == 1 else None
+        self.tablename = ''
+        self.uncalledbets = False
+        self.info = {'type': 'ring', 'base': 'hold', 'category': games[size][0], 'limitType': games[size][1],
+                     'sb': blinds['1'], 'bb': blinds['2'], 'currency': currency}
+        return self.info
+
     def determineGameType(self, handText):
 
         m = self.re_GameInfo.search(handText)
+        if not m and self.re_Partial.search(handText):
+            m = self.re_GameInfo2.search(handText)
         if not m: return None
 
         self.info = {}
@@ -260,6 +308,9 @@ class iPoker(HandHistoryConverter):
                 major_version = mv.group('VERSION').split('.')[0]
                 if int(major_version) >= 20:
                     self.uncalledbets = False
+            elif not self.re_GameInfo.search(handText):
+                # the newer header without a client version: all of these are from 2020 or later
+                self.uncalledbets = False
 
         if tourney:
             self.info['type'] = 'tour'
@@ -283,7 +334,7 @@ class iPoker(HandHistoryConverter):
                 self.tinfo['buyinCurrency'] = mg['CURRENCY']
             self.tinfo['buyin'] = 0
             self.tinfo['fee'] = 0
-            m2 = self.re_GameInfoTrny.search(handText)
+            m2 = self.re_GameInfoTrny.search(handText) or self.re_GameInfoTrny2.search(handText)
             if m2:                
                 mg =  m2.groupdict()
                 if mg['TOURNO']:
@@ -305,7 +356,12 @@ class iPoker(HandHistoryConverter):
                         self.tinfo['fee']   = int(100*Decimal(self.clearMoneyString(self.re_non_decimal.sub('',mg['BIRAKE']))))
                         self.tinfo['buyin'] = int(100*Decimal(self.clearMoneyString(self.re_non_decimal.sub('',mg['BIAMT']))))
                         if 'BIRAKE1' in mg and mg['BIRAKE1']:
-                            self.tinfo['buyin'] += int(100*Decimal(self.clearMoneyString(self.re_non_decimal.sub('',mg['BIRAKE1']))))
+                            # Three parts come in either order: prize + rake + jackpot (Twister) or
+                            # prize + bounty + rake. The rake is the smallest part that isn't zero
+                            parts = [self.tinfo['buyin'], self.tinfo['fee'],
+                                     int(100*Decimal(self.clearMoneyString(self.re_non_decimal.sub('',mg['BIRAKE1']))))]
+                            self.tinfo['fee'] = min([p for p in parts if p] or [0])
+                            self.tinfo['buyin'] = sum(parts) - self.tinfo['fee']
                     # FIXME: <place> and <win> not parsed at the moment.
                     #  NOTE: Both place and win can have the value N/A
             if self.tinfo['buyin'] == 0:
@@ -370,6 +426,9 @@ class iPoker(HandHistoryConverter):
                 else:
                     date_match1 = self.re_DateTime3.search(m.group('DATETIME'))
                     datestr = '%Y/%m/%d %H:%M:%S'
+                    if date_match1 == None and self.re_DateTime4.match(m.group('DATETIME')):
+                        date_match1 = self.re_DateTime4.match(m.group('DATETIME'))
+                        datestr = '%m-%d-%Y %H:%M:%S'
                     if date_match1 == None:
                         log.error(_("iPokerToFpdb.readHandInfo Could not read datetime: '%s'") % hand.handid)
                         raise FpdbParseError

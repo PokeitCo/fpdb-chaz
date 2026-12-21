@@ -1,0 +1,33 @@
+GAME #3844932753 Version:23.3.1.7 Uncalled:Y Texas Hold'em NL €0.50/€1 2023-12-29 21:00:04/GMT
+Table Size 6
+Table Test
+Seat 1: Player1 (€379.33 in chips)
+Seat 3: Player2 (€102.85 in chips)
+Seat 6: Player0 (€100.00 in chips)
+Seat 10: Player3 (€230.68 in chips)  DEALER
+Player1: Post SB €0.50
+Player2: Post BB €1.00
+*** HOLE CARDS ***
+Dealt to Player1 [HA SA]
+Player0: Raise (NF) €2.30
+Player3: Call €2.30
+Player1: Raise (NF) €14.00
+Player2: Fold
+Player0: Fold
+Player3: Raise (NF) €25.70
+Player1: Raise (NF) €44.40
+Player3: Raise (NF) €88.00
+Player1: Raise (NF) €379.33
+Player3: Allin €142.68
+*** FLOP *** [SQ H2 H9] board1
+*** FLOP *** [S6 D4 SJ] board2
+*** TURN *** [C7] board1
+*** TURN *** [SK] board2
+*** RIVER *** [H6] board1
+*** RIVER *** [CQ] board2
+*** SUMMARY ***
+Total pot €462.66 Rake €2.00
+Player3: Shows [CJ HJ] One Pair, Jacks
+Player1: Shows [HA SA] One Pair, Aces
+Player1: wins board1 €231.33
+Player3: wins board2 €231.33
