@@ -1,0 +1,37 @@
+GAME #11635747615 Version:25.5.1.12 Uncalled:Y Texas Hold'em NL €0.25/€0.50 2025-08-13 00:01:40/GMT
+Table Info: Size: 6, Blinds: €0.25/€0.50
+Table Test, 893509172
+Seat 1: Player3 (€99.48 in chips)
+Seat 3: Player4 (€55.35 in chips)
+Seat 5: Player5 (€50.00 in chips)
+Seat 6: Player1 (€131.10 in chips)  DEALER
+Seat 8: Player2 (€50.25 in chips)
+Seat 10: Player0 (€54.75 in chips)
+Player2: Post SB €0.25
+Player0: Post BB €0.50
+*** HOLE CARDS ***
+Dealt to Player4 [CK HA]
+Player3: Fold
+Player4: Raise (NF) €1.50
+Player5: Fold
+Player1: Raise (NF) €4.50
+Player2: Raise (NF) €9.50
+Player0: Fold
+Player4: Call €8.00
+Player1: Call €5.00
+*** FLOP *** [S2 H2 HK]
+Player2: Check
+Player4: Check
+Player1: Check
+*** TURN *** [C9]
+Player2: Bet €9.57
+Player4: Call €9.57
+Player1: Fold
+*** RIVER *** [C2]
+Player2: Bet €31.18
+Player4: Call €31.18
+*** SUMMARY ***
+Total pot €107.50 Rake €3.00
+Player4: Shows [CK HA] Full House, Twos full of Kings
+Player2: Shows [D10 DJ] Three of a Kind, Twos
+Player4: wins €107.50

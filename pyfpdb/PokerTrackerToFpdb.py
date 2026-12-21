@@ -36,13 +36,13 @@ class PokerTracker(HandHistoryConverter):
     Structures = None
     filetype = "text"
     codepage = ("utf8", "cp1252")
-    sym = {'USD': "\$", 'CAD': "\$", 'T$': "", "EUR": "\xe2\x82\xac", "GBP": "\£", "play": ""}         # ADD Euro, Sterling, etc HERE
+    sym = {'USD': "\$", 'CAD': "\$", 'T$': "", "EUR": "\xe2\x82\xac", "GBP": "\£", "SEK": "kr", "RSD": "RSD", "play": ""}         # ADD Euro, Sterling, etc HERE
     substitutions = {
                      'LEGAL_ISO' : "USD|EUR|GBP|CAD|FPP",      # legal ISO currency codes
-                            'LS' : u"\$|\xe2\x82\xac|\u20ac|\£|", # legal currency symbols - Euro(cp1252, utf-8)
+                            'LS' : u"\$|\xe2\x82\xac|\u20ac|\£|kr|RSD|", # legal currency symbols - Euro(cp1252, utf-8)
                            'PLYR': r'(?P<PNAME>.+?)',
                            'NUM' : u".,\d",
-                            'CUR': u"(\$|\xe2\x82\xac|\u20ac||\£|)",
+                            'CUR': u"(\$|\xe2\x82\xac|\u20ac|\£|kr|RSD|)",
                           'BRKTS': r'(\(button\) |\(small blind\) |\(big blind\) |\(button\) \(small blind\) |\(button\) \(big blind\) )?',
                     }
                     
@@ -87,20 +87,20 @@ class PokerTracker(HandHistoryConverter):
                            '** Hand # ' : ('Microgaming', 20)
              
              }
-    currencies = { u'€':'EUR', '$':'USD', '':'T$', u'£':'GBP' }
+    currencies = { u'€':'EUR', '$':'USD', '':'T$', u'£':'GBP', 'kr':'SEK', 'RSD':'RSD' }
 
 
     re_Site = re.compile(u'(?P<SITE>EverestPoker\sGame\s\#|GAME\s\#|MERGE_GAME\s\#|Merge\sGame\s\#|\*{2}\s(Game\sID|Hand\s\#)\s)\d+')
     # Static regexes
     re_GameInfo1     = re.compile(u"""
-          (?P<SITE>GAME\s\#|MERGE_GAME\s\#|Merge\sGame\s\#)(?P<HID>[0-9\-]+)(\sVersion:[\d\.]+\s(?P<UNCALLED>Uncalled:Y))?(:?\s+|\s\|\s)
+          (?P<SITE>GAME\s\#|MERGE_GAME\s\#|Merge\sGame\s\#)(?P<HID>[0-9\-]+)(\sVersion:(?P<VERSION>[\d\.]+)(\s(?P<UNCALLED>Uncalled:Y))?)?(:?\s+|\s\|\s)
           (?P<GAME>Holdem|Texas\sHold\'em|Omaha|Omaha\sHi|Omaha\sHi/Lo)\s\s?
           ((?P<LIMIT>PL|NL|FL|No\sLimit|Limit|LIMIT|Pot\sLimit)\s\s?)?
           (?P<TOUR>Tournament)?
           (\(?                            # open paren of the stakes
           (?P<CURRENCY>%(LS)s|)?
-          (?P<SB>[%(NUM)s]+)/(%(LS)s)?
-          (?P<BB>[%(NUM)s]+)
+          (?P<SB>[%(NUM)s]+)(/(%(LS)s)?   # iPoker writes some stakes as the big blind alone
+          (?P<BB>[%(NUM)s]+))?
           (?P<BLAH>\s-\s[%(LS)s\d\.]+\sCap\s-\s)?        # Optional Cap part
           \s?(?P<ISO>%(LEGAL_ISO)s)?
           \)?
@@ -146,18 +146,29 @@ class PokerTracker(HandHistoryConverter):
           re.MULTILINE|re.VERBOSE)
 
     re_HandInfo_Tour     = re.compile("""
-          ^Table\s(?P<TABLE>.*),\s(?P<TOURNO>\d+)(,\s\d+)?\s
-          (?P<TOUR>\(Tournament:\s(.+)?\sBuy\-In:\s(?P<BUYIN>(?P<BIAMT>(%(LS)s)[%(NUM)s]+)\s?\+?\s?(?P<BIRAKE>(%(LS)s)[%(NUM)s]+)(\s\+\s(?P<BOUNTY>(%(LS)s)[%(NUM)s]+))?)\))
+          # name, table number, tournament number (-E2 = second entry); older files have one number only
+          ^Table\s(?P<TABLE>.*),\s(?P<TOURNO>\d+)(\-E\d+)?\s
+          (?P<TOUR>\(Tournament:\s(.+)?\sBuy\-In:\s(?P<BUYIN>(?P<BIAMT>(%(LS)s)\s?[%(NUM)s]+)\s?\+?\s?(?P<BIRAKE>(%(LS)s)\s?[%(NUM)s]+)(\s\+\s(?P<BOUNTY>(%(LS)s)\s?[%(NUM)s]+))?|Satellite[^)]*)\))
           """ % substitutions
           , re.MULTILINE|re.VERBOSE)
     
     re_HandInfo_Cash     = re.compile("""
-          ^Table\s(?P<TABLE>[^,]+?)(,\sSeats\s(?P<MAX>\d+))?$""" % substitutions
+          ^Table\s(?!Size\s\d+$|Info:)(?P<TABLE>[^,]+?)(,\s\d+)?(,\sSeats\s(?P<MAX>\d+))?$""" % substitutions
           , re.MULTILINE|re.VERBOSE)
 
+    # "Table Size 6", or since client version 25 "Table Info: Size: 6, Blinds: ..."
+    re_TableSize    = re.compile(r"^Table\s(Info:\s)?Size:?\s(?P<MAX>\d+)", re.MULTILINE)
+    re_TimeZone     = re.compile(r"\d/(?P<TZ>[A-Z]+)\s*$")
+
+    # Pasted text often loses the stars around street names
+    re_BareStreet   = re.compile(r"^\s?(?P<NAME>(HOLE CARDS|FLOP|TURN|RIVER|SUMMARY)( \((FIRST|SECOND)\))?) *(?=\[|$)", re.MULTILINE)
+    # Run it twice: "*** RIVER (FIRST) *** [C8]" or "*** RIVER *** [C8]( board1)", then the second board
+    re_StreetCards  = re.compile(r"^\*\*\* (?P<STREET>FLOP|TURN|RIVER)( \((FIRST|SECOND)\))? \*\*\* +(?P<CARDS>\[[^\]]+\])( board\d)?", re.MULTILINE)
+    re_SecondBoard  = re.compile(r"^SECOND (?P<STREET>FLOP|TURN|RIVER) \[(?P<CARDS>[^\]]+)\]", re.MULTILINE)
+
     re_Identify     = re.compile(u'(EverestPoker\sGame\s\#|GAME\s\#|MERGE_GAME\s\#|Merge\sGame\s\#|\*{2}\s(Game\sID|Hand\s\#)\s)\d+')
-    re_SplitHands   = re.compile('\n\n\n+?')
-    re_TailSplitHands   = re.compile('(\n\n\n+)')
+    re_SplitHands   = re.compile('\n\n\n+?|\n\n(?=GAME #)')
+    re_TailSplitHands   = re.compile('(\n\n\n+|\n\n(?=GAME #))')
     re_Button       = re.compile('The button is in seat #(?P<BUTTON>\d+)', re.MULTILINE)
     re_Board1       = re.compile(r"\[(?P<CARDS>.+)\]")
     re_Board2       = re.compile(r":\s(?P<CARDS>.+)\n")
@@ -189,9 +200,9 @@ class PokerTracker(HandHistoryConverter):
                         ^%(PLYR)s(?P<ATYPE>\sbet|\schecked|\sraised(\sto)?|\scalled|\sfolded|\swent\sall\-in)
                         (\s(\-\s)?%(CUR)s(?P<BET>[%(NUM)s]+))?\s*$"""
                          %  substitutions, re.MULTILINE|re.VERBOSE)
-    re_ShownCards1     = re.compile("^%(PLYR)s:? (?P<SHOWED>shows|Shows|mucked) \[(?P<CARDS>.*)\]" % substitutions, re.MULTILINE)
+    re_ShownCards1     = re.compile("^%(PLYR)s:? (?P<SHOWED>shows|Shows|mucked|Mucks) \[(?P<CARDS>.*)\]" % substitutions, re.MULTILINE)
     re_ShownCards2     = re.compile("^%(PLYR)s (?P<SHOWED>shows|mucks): (?P<CARDS>.+)\n" % substitutions, re.MULTILINE)
-    re_CollectPot1     = re.compile(r"^%(PLYR)s:? (collects|wins) %(CUR)s(?P<POT>[%(NUM)s]+)" %  substitutions, re.MULTILINE)
+    re_CollectPot1     = re.compile(r"^%(PLYR)s:? (collects|wins)( (first|second) board| board\d)? %(CUR)s(?P<POT>[%(NUM)s]+)" %  substitutions, re.MULTILINE)
     re_CollectPot2     = re.compile(r"^%(PLYR)s wins %(CUR)s(?P<POT>[%(NUM)s]+)" %  substitutions, re.MULTILINE)
     re_Cancelled       = re.compile('Hand\scancelled', re.MULTILINE)
     re_Tournament      = re.compile('\(Tournament:')
@@ -250,6 +261,8 @@ class PokerTracker(HandHistoryConverter):
             info['sb'] = self.clearMoneyString(mg['SB'])
         if 'BB' in mg:
             info['bb'] = self.clearMoneyString(mg['BB'])
+            if mg['SB'] and not mg['BB']:
+                info['sb'], info['bb'] = None, info['sb']
         if 'CURRENCY' in mg and mg['CURRENCY'] is not None:
             if self.sitename == 'Microgaming' and not mg['CURRENCY']:
                 m1 = self.re_Currency.search(mg['TABLE'])
@@ -285,8 +298,23 @@ class PokerTracker(HandHistoryConverter):
 
         return info
 
+    def normaliseStreets(self, handText):
+        """Restore missing stars, and rename the second board of a hand run twice so that
+        markStreets sees each street once"""
+        handText = self.re_BareStreet.sub(lambda m: '*** %s *** ' % m.group('NAME'), handText)
+        seen = set()
+        def rename(m):
+            street = m.group('STREET')
+            if street in seen:
+                return 'SECOND %s %s' % (street, m.group('CARDS'))
+            seen.add(street)
+            return '*** %s *** %s' % (street, m.group('CARDS'))
+        return self.re_StreetCards.sub(rename, handText)
+
     def readHandInfo(self, hand):
         info, m = {}, None
+        if self.sitename == 'iPoker':
+            hand.handText = self.normaliseStreets(hand.handText)
         if self.sitename in ('iPoker', 'Merge'):
             m3 = self.re_Tournament.search(hand.handText,re.DOTALL)
             if m3:
@@ -307,7 +335,7 @@ class PokerTracker(HandHistoryConverter):
             info.update(m.groupdict())
         info.update(m2.groupdict())
         
-        if self.sitename != 'Everest' and info.get('UNCALLED') is None:
+        if self.sitename != 'Everest' and info.get('UNCALLED') is None and not self.uncalledReturned(info):
             hand.setUncalledBets(True)
 
         #print 'readHandInfo', info
@@ -328,7 +356,8 @@ class PokerTracker(HandHistoryConverter):
                     #tz = a.group('TZ')  # just assume ET??
                     #print "   tz = ", tz, " datetime =", datetimestr
                 hand.startTime = datetime.datetime.strptime(datetimestr, "%Y/%m/%d %H:%M:%S") # also timezone at end, e.g. " ET"
-                hand.startTime = HandHistoryConverter.changeTimezone(hand.startTime, "ET", "UTC")
+                mz = self.re_TimeZone.search(info[key]) # iPoker: 2025-08-13 00:01:40/GMT
+                hand.startTime = HandHistoryConverter.changeTimezone(hand.startTime, mz.group('TZ') if mz else "ET", "UTC")
             if key == 'HID':
                 if self.sitename == 'Merge':
                     hand.handid = info[key][:8] + info[key][9:]
@@ -357,7 +386,7 @@ class PokerTracker(HandHistoryConverter):
                             hand.buyinCurrency="NA"
                             hand.maxseats = None
                     if self.sitename != 'Merge' or hand.buyin==0:
-                        if info[key] == 'Freeroll' or 'Free' in tourneyname:
+                        if info[key] == 'Freeroll' or 'Free' in tourneyname or info[key].startswith('Satellite'):
                             hand.buyin = 0
                             hand.fee = 0
                             hand.buyinCurrency = "FREE"
@@ -419,12 +448,27 @@ class PokerTracker(HandHistoryConverter):
 #                hand.currency = 'play' # overrides previously set value
                 hand.gametype['currency'] = 'play'
                 
+        if self.sitename == 'iPoker' and not hand.maxseats:
+            m4 = self.re_TableSize.search(hand.handText)
+            if m4 and 2 <= int(m4.group('MAX')) <= 10:
+                hand.maxseats = int(m4.group('MAX'))
+
         if self.re_FastFold.search(hand.handText):
             hand.fastFold = True
                 
         if self.re_Cancelled.search(hand.handText):
             raise FpdbHandPartial(_("Hand '%s' was cancelled.") % hand.handid)
     
+    def uncalledReturned(self, info):
+        """iPoker leaves uncalled bets out of the pot since client version 20 (2020). The header says
+        so with Uncalled:Y, but people cut that and the version out of what they paste"""
+        if self.sitename != 'iPoker':
+            return False
+        if info.get('VERSION'):
+            return int(info['VERSION'].split('.')[0]) >= 20
+        m = self.re_DateTime1.search(info['DATETIME'])
+        return m is not None and int(m.group('Y')) >= 2020
+
     def readButton(self, hand):
         m = self.re_Button.search(hand.handText)
         if m:
@@ -473,7 +517,16 @@ class PokerTracker(HandHistoryConverter):
                     cards = [c[1:].replace('10', 'T') + c[0].lower().replace('x', '') for c in m.group('CARDS').split(' ')]
                 else:
                     cards = [c.replace('10', 'T').strip() for c in m.group('CARDS').split(' ')]
-            hand.setCommunityCards(street, cards)
+            second = None
+            if self.sitename == 'iPoker':
+                second = dict((m.group('STREET'), m.group('CARDS')) for m in self.re_SecondBoard.finditer(hand.handText)).get(street)
+            if second:
+                # Run it twice: stored as FLOP1/FLOP2 etc. like the PokerStars parser does
+                hand.setCommunityCards(street + '1', cards)
+                hand.setCommunityCards(street + '2', [c[1:].replace('10', 'T') + c[0].lower() for c in second.split(' ')])
+                hand.runItTimes = 2
+            else:
+                hand.setCommunityCards(street, cards)
 
     def readAntes(self, hand):
         log.debug(_("reading antes"))
@@ -510,7 +563,7 @@ class PokerTracker(HandHistoryConverter):
                 hand.addBlind(a.group('PNAME'), 'big blind', bb)
             else:
                 both = Decimal(hand.gametype['bb']) + Decimal(hand.gametype['bb'])/2
-                if both == Decimal(a.group('BB')):
+                if both == Decimal(bb):
                     hand.addBlind(a.group('PNAME'), 'both', bb)
                 else:
                     hand.addBlind(a.group('PNAME'), 'big blind', bb)
@@ -695,7 +748,7 @@ class PokerTracker(HandHistoryConverter):
 
                 (shown, mucked) = (False, False)
                 if m.group('SHOWED') in ('shows', 'Shows'): shown = True
-                elif m.group('SHOWED') in ('mucked', 'mucks'): mucked = True
+                elif m.group('SHOWED') in ('mucked', 'mucks', 'Mucks'): mucked = True
                 found.append(m.group('PNAME'))
 
                 #print "DEBUG: hand.addShownCards(%s, %s, %s, %s)" %(cards, m.group('PNAME'), shown, mucked)

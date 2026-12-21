@@ -1,0 +1,306 @@
+GAME #10654934968 Version:23.9.1.17 Uncalled:Y Texas Hold'em NL €0.05/€0.10 2024-04-04 18:54:24/GMT
+Table Size 5
+Table Test
+Seat 1: Player4 (€4.10 in chips)
+Seat 3: Player2 (€2.15 in chips)
+Seat 5: Player14 (€14.40 in chips)  DEALER
+Seat 7: Player1 (€7.08 in chips)
+Seat 9: Player6 (€10.26 in chips)
+Player1: Post SB €0.05
+Player6: Post BB €0.10
+*** HOLE CARDS ***
+Dealt to Player6 [SK SA]
+Player4: Call €0.10
+Player2: Call €0.10
+Player14: Raise (NF) €0.65
+Player1: Fold
+Player6: Raise (NF) €1.62
+Player4: Fold
+Player2: Allin €2.05
+Player14: Raise (NF) €14.40
+Player6: Allin €8.64
+*** FLOP *** [C2 C7 S8]
+*** TURN *** [D2]
+*** RIVER *** [H4]
+*** SUMMARY ***
+Total pot €20.92 Rake €1.90
+Player2: Shows [DQ S10] One Pair, Twos
+Player14: Shows [HA DA] Two Pair, Aces and Twos
+Player6: Mucks [SK SA] One Pair, Twos
+Player14: wins €20.92
+
+GAME #10654951642 Version:23.9.1.17 Uncalled:Y Texas Hold'em NL €0.05/€0.10 2024-04-04 18:59:55/GMT
+Table Size 5
+Table Test
+Seat 1: Player6 (€10.00 in chips)
+Seat 3: Player16 (€15.66 in chips)
+Seat 7: Player7 (€0.72 in chips)
+Seat 9: Player5 (€2.53 in chips)  DEALER
+Player6: Post SB €0.05
+Player16: Post BB €0.10
+*** HOLE CARDS ***
+Dealt to Player6 [C7 S7]
+Player7: Fold
+Player5: Fold
+Player6: Raise (NF) €0.30
+Player16: Raise (NF) €0.90
+Player6: Call €0.60
+*** FLOP *** [C5 S5 D5]
+Player6: Check
+Player16: Bet €0.48
+Player6: Raise (NF) €1.68
+Player16: Raise (NF) €4.28
+Player6: Raise (NF) €9.10
+Player16: Call €4.82
+*** TURN *** [C10]
+*** RIVER *** [D4]
+*** SUMMARY ***
+Total pot €18.34 Rake €1.66
+Player6: Mucks [C7 S7] Full House, Fives full of Sevens
+Player16: Shows [SA HA] Full House, Fives full of Aces
+Player16: wins €18.34
+
+GAME #10654944740 Version:23.9.1.17 Uncalled:Y Texas Hold'em NL €0.05/€0.10 2024-04-04 18:55:44/GMT
+Table Size 5
+Table Test
+Seat 1: Player4 (€4.00 in chips)
+Seat 5: Player14 (€25.06 in chips)
+Seat 7: Player1 (€7.03 in chips)  DEALER
+Seat 9: Player6 (€10.00 in chips)
+Player6: Post SB €0.05
+Player4: Post BB €0.10
+*** HOLE CARDS ***
+Dealt to Player6 [CA C9]
+Player14: Fold
+Player1: Call €0.10
+Player6: Raise (NF) €0.50
+Player4: Fold
+Player1: Call €0.40
+*** FLOP *** [H2 H4 C4]
+Player6: Bet €0.72
+Player1: Call €0.72
+*** TURN *** [S5]
+Player6: Bet €1.50
+Player1: Call €1.50
+*** RIVER *** [DK]
+Player6: Bet €4.52
+Player1: Allin €4.31
+*** SUMMARY ***
+Total pot €12.98 Rake €1.18
+Player1: Shows [SK D3] Two Pair, Kings and Fours
+Player6: Mucks [CA C9] One Pair, Fours
+Player1: wins €12.98
+
+GAME #10654912368 Version:23.9.1.17 Uncalled:Y Texas Hold'em NL €0.05/€0.10 2024-04-04 18:43:59/GMT
+Table Size 5
+Table Test
+Seat 1: Player8 (€4.79 in chips)
+Seat 3: Player15 (€20.85 in chips)
+Seat 5: Player16 (€10.00 in chips)  DEALER
+Seat 7: Player14 (€10.00 in chips)
+Seat 9: Player6 (€10.00 in chips)
+Player14: Post SB €0.05
+Player6: Post BB €0.10
+*** HOLE CARDS ***
+Dealt to Player6 [CK CJ]
+Player8: Fold
+Player15: Call €0.10
+Player16: Fold
+Player14: Fold
+Player6: Raise (NF) €0.50
+Player15: Call €0.40
+*** FLOP *** [C7 C2 D7]
+Player6: Bet €0.69
+Player15: Call €0.69
+*** TURN *** [H3]
+Player6: Bet €1.21
+Player15: Call €1.21
+*** RIVER *** [D2]
+Player6: Check
+Player15: Bet €4.84
+Player6: Fold
+*** SUMMARY ***
+Total pot €4.45 Rake €0.40
+Player15: wins €4.45
+
+GAME #10654932610 Version:23.9.1.17 Uncalled:Y Texas Hold'em NL €0.05/€0.10 2024-04-04 18:52:59/GMT
+Table Size 5
+Table Test
+Seat 1: Player11 (€14.55 in chips)
+Seat 3: Player12 (€1.37 in chips)
+Seat 5: Player6 (€10.15 in chips)
+Seat 9: Player13 (€2.88 in chips)  DEALER
+Seat 7: Player9 (€8.84 in chips)
+Player11: Post SB €0.05
+Player12: Post BB €0.10
+*** HOLE CARDS ***
+Dealt to Player6 [SJ DK]
+Player6: Raise (NF) €0.22
+Player9: Fold
+Player13: Call €0.22
+Player11: Fold
+Player12: Fold
+*** FLOP *** [S8 D7 D6]
+Player6: Check
+Player13: Bet €0.29
+Player6: Call €0.29
+*** TURN *** [D5]
+Player6: Check
+Player13: Check
+*** RIVER *** [CK]
+Player6: Check
+Player13: Bet €1.17
+Player6: Call €1.17
+*** SUMMARY ***
+Total pot €3.22 Rake €0.29
+Player6: Mucks [SJ DK] One Pair, Kings
+Player13: Shows [D8 DA] Flush, Ace High
+Player13: wins €3.22
+
+GAME #10654967886 Version:23.9.1.17 Uncalled:Y Texas Hold'em NL €0.05/€0.10 2024-04-04 19:05:34/GMT
+Table Size 5
+Table Test
+Seat 1: Player6 (€11.79 in chips)
+Seat 5: Player10 (€3.91 in chips)  DEALER
+Seat 7: Player7 (€1.56 in chips)
+Seat 9: Player5 (€3.21 in chips)
+Player7: Post SB €0.05
+Player5: Post BB €0.10
+*** HOLE CARDS ***
+Dealt to Player6 [D10 HK]
+Player6: Raise (NF) €0.22
+Player10: Fold
+Player7: Call €0.17
+Player5: Call €0.12
+*** FLOP *** [C6 S10 S9]
+Player7: Check
+Player5: Check
+Player6: Bet €0.19
+Player7: Call €0.19
+Player5: Call €0.19
+*** TURN *** [C7]
+Player7: Check
+Player5: Check
+Player6: Bet €1.53
+Player7: Allin €1.15
+Player5: Fold
+*** RIVER *** [SJ]
+*** SUMMARY ***
+Total pot €3.24 Rake €0.29
+Player6: Mucks [D10 HK] One Pair, Tens
+Player7: Shows [SA C8] Straight, Jack High
+Player7: wins €3.24
+
+GAME #10654954879 Version:23.9.1.17 Uncalled:Y Texas Hold'em NL €0.05/€0.10 2024-04-04 19:01:21/GMT
+Table Size 5
+Table Test
+Seat 1: Player11 (€18.44 in chips)  DEALER
+Seat 3: Player12 (€1.92 in chips)
+Seat 5: Player6 (€10.00 in chips)
+Player12: Post SB €0.05
+Player6: Post BB €0.10
+*** HOLE CARDS ***
+Dealt to Player6 [SQ DQ]
+Player11: Call €0.10
+Player12: Call €0.05
+Player6: Raise (NF) €0.60
+Player11: Call €0.50
+Player12: Fold
+*** FLOP *** [S3 HA DK]
+Player6: Check
+Player11: Check
+*** TURN *** [S10]
+Player6: Check
+Player11: Bet €0.40
+Player6: Call €0.40
+*** RIVER *** [C6]
+Player6: Check
+Player11: Bet €0.30
+Player6: Call €0.30
+*** SUMMARY ***
+Total pot €2.48 Rake €0.22
+Player11: Shows [CA CJ] One Pair, Aces
+Player6: Mucks [SQ DQ] One Pair, Queens
+Player11: wins €2.48
+
+GAME #10654932784 Version:23.9.1.17 Uncalled:Y Texas Hold'em NL €0.05/€0.10 2024-04-04 18:53:11/GMT
+Table Size 5
+Table Test
+Seat 1: Player6 (€10.65 in chips)
+Seat 5: Player3 (€4.68 in chips)
+Seat 7: Player7 (€1.08 in chips)  DEALER
+Player6: Post SB €0.05
+Player3: Post BB €0.10
+*** HOLE CARDS ***
+Dealt to Player6 [CK C10]
+Player7: Fold
+Player6: Raise (NF) €0.30
+Player3: Call €0.20
+*** FLOP *** [H10 H8 D5]
+Player6: Bet €0.18
+Player3: Call €0.18
+*** TURN *** [D6]
+Player6: Check
+Player3: Bet €0.80
+Player6: Call €0.80
+*** RIVER *** [H6]
+Player6: Check
+Player3: Check
+*** SUMMARY ***
+Total pot €2.35 Rake €0.21
+Player6: Mucks [CK C10] Two Pair, Tens and Sixes
+Player3: Shows [C7 H9] Straight, Ten High
+Player3: wins €2.35
+
+GAME #10654949361 Version:23.9.1.17 Uncalled:Y Texas Hold'em NL €0.05/€0.10 2024-04-04 18:58:41/GMT
+Table Size 5
+Table Test
+Seat 1: Player6 (€10.00 in chips)
+Seat 3: Player16 (€15.66 in chips)
+Seat 7: Player7 (€0.82 in chips)  DEALER
+Seat 9: Player5 (€1.28 in chips)
+Seat 5: Player3 (€7.35 in chips)
+Player5: Post SB €0.05
+Player6: Post BB €0.10
+*** HOLE CARDS ***
+Dealt to Player6 [D9 S9]
+Player16: Fold
+Player3: Call €0.10
+Player7: Call €0.10
+Player5: Raise (NF) €0.20
+Player6: Raise (NF) €1.20
+Player3: Fold
+Player7: Fold
+Player5: Allin €1.08
+Player6: Call €0.08
+*** FLOP *** [S10 D4 D3]
+*** TURN *** [H10]
+*** RIVER *** [CA]
+*** SUMMARY ***
+Total pot €2.53 Rake €0.23
+Player5: Shows [HA C8] Two Pair, Aces and Tens
+Player6: Mucks [D9 S9] Two Pair, Tens and Nines
+Player5: wins €2.53
+
+GAME #10654900934 Version:23.9.1.17 Uncalled:Y Texas Hold'em NL €0.05/€0.10 2024-04-04 18:39:01/GMT
+Table Size 5
+Table Test
+Seat 1: Player0 (€35.20 in chips)
+Seat 3: Player2 (€3.08 in chips)
+Seat 5: Player14 (€10.32 in chips)
+Seat 7: Player1 (€4.40 in chips)  DEALER
+Seat 9: Player6 (€10.18 in chips)
+Player6: Post SB €0.05
+Player0: Post BB €0.10
+*** HOLE CARDS ***
+Dealt to Player6 [H9 D9]
+Player2: Fold
+Player14: Fold
+Player1: Raise (NF) €0.20
+Player6: Raise (NF) €1.10
+Player0: Fold
+Player1: Raise (NF) €4.40
+Player6: Fold
+*** SUMMARY ***
+Total pot €2.30 Rake €0.00
+Player1: wins €2.30

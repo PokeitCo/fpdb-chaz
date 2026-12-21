@@ -1,0 +1,35 @@
+GAME #10705815373 Version:23.1.1.1 Uncalled:Y Texas Hold'em NL kr1/kr2 2024-05-01 22:34:30/GMT
+Table Test
+Seat 3: Player5 (kr59.28 in chips)
+Seat 5: Player1 (kr388.14 in chips)
+Seat 6: Player4 (kr387.85 in chips)
+Seat 8: Player3 (kr387.70 in chips)  DEALER
+Seat 10: Player0 (kr144.45 in chips)
+Seat 1: Player2 (kr200.00 in chips)
+Player0: Post SB kr1.00
+Player2: Post BB kr2.00
+*** HOLE CARDS ***
+Dealt to Player2 [HQ CA]
+Player5: Fold
+Player1: Fold
+Player4: Raise (NF) kr6.00
+Player3: Call kr6.00
+Player0: Call kr5.00
+Player2: Raise (NF) kr34.00
+Player4: Call kr28.00
+Player3: Fold
+Player0: Fold
+*** FLOP *** [S6 C5 SQ]
+Player2: Bet kr36.00
+Player4: Raise (NF) kr353.85
+Player2: Allin kr130.00
+*** TURN *** [S2]
+*** TURN *** [S3]
+*** RIVER *** [C9]
+*** RIVER *** [D8]
+*** SUMMARY ***
+Total pot kr395.52 Rake kr16.48
+Player4: Shows [S10 SJ] Flush, Queen High
+Player2: Mucks [HQ CA] One Pair, Queens
+Player4: wins board1 kr197.76
+Player4: wins board2 kr197.76

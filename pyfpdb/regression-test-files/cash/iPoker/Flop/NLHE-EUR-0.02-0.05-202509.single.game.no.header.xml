@@ -1,0 +1,46 @@
+<game gamecode="4048977295">
+<general>
+<startdate>2025-09-15 16:14:06</startdate>
+<players>
+<player bet="€0,05" chips="€11,36" name="Player1" seat="1" win="€0" dealer="0"/>
+<player bet="€0,05" chips="€2,44" name="Player2" seat="3" win="€0,12" dealer="0"/>
+<player bet="€0" chips="€2,11" name="Player5" seat="8" win="€0" dealer="1"/>
+<player bet="€0,02" chips="€1,60" name="Player0" seat="10" win="€0" dealer="0"/>
+<player bet="€0" chips="€6,68" name="Player3" seat="5" win="€0" dealer="0"/>
+<player bet="€0" chips="€4,88" name="Player4" seat="6" win="€0" dealer="0"/>
+</players>
+</general>
+<round no="0">
+<action player="Player0" no="1" sum="€0,02" type="1"/>
+<action player="Player1" no="2" sum="€0,05" type="2"/>
+</round>
+<round no="1">
+<cards player="Player2" type="Pocket">H4 HK</cards>
+<action player="Player2" no="3" sum="€0,05" type="3"/>
+<cards player="Player3" type="Pocket">X X</cards>
+<action player="Player3" no="4" sum="€0" type="0"/>
+<cards player="Player4" type="Pocket">X X</cards>
+<action player="Player4" no="5" sum="€0" type="0"/>
+<cards player="Player5" type="Pocket">X X</cards>
+<action player="Player5" no="6" sum="€0" type="0"/>
+<cards player="Player0" type="Pocket">X X</cards>
+<action player="Player0" no="7" sum="€0" type="0"/>
+<cards player="Player1" type="Pocket">H3 S6</cards>
+<action player="Player1" no="8" sum="€0" type="4"/>
+</round>
+<round no="2">
+<cards type="Flop">CJ DQ HQ</cards>
+<action player="Player1" no="9" sum="€0" type="4"/>
+<action player="Player2" no="10" sum="€0" type="4"/>
+</round>
+<round no="3">
+<cards type="Turn">HA</cards>
+<action player="Player1" no="11" sum="€0" type="4"/>
+<action player="Player2" no="12" sum="€0" type="4"/>
+</round>
+<round no="4">
+<cards type="River">S4</cards>
+<action player="Player1" no="13" sum="€0" type="4"/>
+<action player="Player2" no="14" sum="€0" type="4"/>
+</round>
+</game>
