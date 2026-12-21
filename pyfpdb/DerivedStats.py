@@ -32,6 +32,17 @@ try:
 except:
     pokereval = None
     
+def getEvalGame(hand):
+    """The pokereval game that ranks this hand, or None if it can't be ranked"""
+    category = hand.gametype['category']
+    evalgame = Card.games[category][1]
+    if category == '6_holdem':
+        evalgame = Card.shortDeckGames.get(hand.sitename)
+        # A pokereval from before short deck was added doesn't know the game
+        if evalgame not in getattr(pokereval, 'SHORTDECK_GAMES', ()):
+            evalgame = None
+    return evalgame
+
 def _buildStatsInitializer():
     init = {}
     #Init vars that may not be used, but still need to be inserted.
@@ -400,12 +411,18 @@ class DerivedStats():
         category = hand.gametype['category']
         holecards, holeplayers, allInStreets = {}, [], hand.allStreets[1:]
         base, evalgame, hilo, streets, last, hrange = Card.games[category]
+        evalgame = getEvalGame(hand)
+        # Only short deck needs to name the game: two rankings share its cards
+        rankBy = {'game': evalgame} if category == '6_holdem' else {}
         hiLoKey = {'h': [('h', 'hi')], 'l': [('l', 'low')], 's': [('h', 'hi'),('l', 'low')], 'r': [('l', 'hi')]}
         boards = self.getBoardsDict(hand, base, streets) 
         for player in hand.players:
             pname = player[1]
             hp = self.handsplayers.get(pname)
             if evalgame:
+                if category == '6_holdem' and (hp['sawShowdown'] or hp['showed']):
+                    # The site's own words, which is what the hand pages show for this game
+                    hp['handString'] = hand.showdownStrings.get(pname)
                 hcs = hand.join_holecards(pname, asList=True)                          
                 holecards[pname] = {}
                 holecards[pname]['cards'] = []
@@ -435,7 +452,7 @@ class DerivedStats():
                             if notnull and (postflop or maxcards):
                                 for hl, side in hiLoKey[hilo]:
                                     try:
-                                        value, rank = pokereval.best(side, cards, bcards)
+                                        value, rank = pokereval.best(side, cards, bcards, **rankBy)
                                         rankId = Card.hands[rank[0]][0]
                                         if rank!=None and rank[0] != 'Nothing':
                                             _cards = ''.join([pokereval.card2string(i)[0] for i in rank[1:]])
@@ -566,6 +583,7 @@ class DerivedStats():
     def awardPots(self, hand):
         holeshow, seen = True, {}
         base, evalgame, hilo, streets, last, hrange = Card.games[hand.gametype['category']]
+        evalgame = getEvalGame(hand)
         if evalgame is None and hand.gametype['category'] == 'razz':
             # pokereval scores razz; Card.games leaves it out, which keeps
             # HandsStove as it was, so name it here for awarding pots only
@@ -673,6 +691,7 @@ class DerivedStats():
             factor = 1  
         hiLoKey = {'h':['hi'],'l':['low'],'r':['low'],'s':['hi','low']}
         base, evalgame, hilo, streets, last, hrange = Card.games[category]
+        evalgame = getEvalGame(hand)
         if ((hand.sitename != 'KingsClub' or hand.adjustCollected) and # Can't trust KingsClub draw/stud holecards  
             evalgame and 
             (len(hand.pot.pots)>1 or (showdown and (hilo=='s' or hand.runItTimes>=2))) and 
