@@ -141,7 +141,7 @@ class PokerStars(HandHistoryConverter):
           (\{.*\}\s+)?((?P<TOUR>((Zoom|Rush)\s)?(Tournament|TOURNAMENT))(\s\(.+?\))?\s?\#   # open paren of tournament info; SwCPoker: 'Tournament (Name)#N'
           (?P<TOURNO>\d+),\s(Table\s\#(?P<HIVETABLE>\d+),\s)?
           # here's how I plan to use LS
-          (?P<BUYIN>(?P<BIAMT>[%(LS)s\d\.]+)?\+?(?P<BIRAKE>[%(LS)s\d\.]+)?\+?(?P<BOUNTY>[%(LS)s\d\.]+)?\s?(?P<TOUR_ISO>%(LEGAL_ISO)s)?|Freeroll|)(\s+)?(-\s)?
+          (?P<BUYIN>(?P<BIAMT>[%(LS)s\d\.]+)?\+?(?P<BIRAKE>((?!\s6\+\sHold)[%(LS)s\d\.])+)?\+?(?P<BOUNTY>((?!\s6\+\sHold)[%(LS)s\d\.])+)?\s?(?P<TOUR_ISO>%(LEGAL_ISO)s)?|Freeroll|)(\s+)?(-\s)?
           (\s.+?,)?
           )?
           # close paren of tournament info

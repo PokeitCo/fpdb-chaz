@@ -90,6 +90,49 @@ Player5 balance $1.55, bet $11.37, collected $1.55, lost $9.82[ Ts, 7s ] [ a pai
 Player6 balance $8.85, lost $1.80 (folded)
 """
 
+# Mac client: the header has the ante, and there are spaces inside the brackets
+PARTY_MAC = """***** Hand History for Game 18500000073 *****
+$0.25 USD Short Deck NL - Thursday,May 2, 14:37:33 BST 2019
+Table Short Deck NLH 25 10 ( Real Money )
+Seat 4 is the button
+Total number of players : 2/6
+seat 4: Player4 ( $45.92 USD )
+seat 6: Hero ( $25.25 USD )
+Player4 posts ante [$0.25 USD]
+Hero posts ante [$0.25 USD]
+Player4 Posts button blind [ $0.25 USD ]
+** Dealing down cards **
+Dealt to Hero [ Ks, 9s ]
+Hero raises [ $0.50 USD ]
+Player4 is all-In  [ $45.42 USD ]
+Hero is all-In  [ $24.50 USD ]
+** Dealing Flop ** [ Qh, 8c, As ]
+** Dealing Turn ** [ Th ]
+** Dealing River ** [ Jd ]
+Hero shows [ Ks, 9s ]a straight, Ten to Ace.
+Player4 shows [ Tc, Td ]three of a kind, Tens.
+Player4 wins $20.67 USD from the side pot 1 with three of a kind, Tens.
+Hero wins $49 USD from the main pot with a straight, Ten to Ace.
+"""
+
+# A button blind without "USD" used to be missed
+PARTY_NO_USD = """***** Hand History for Game 18500000074 *****
+$0.02/$0.04 USD NL Short Deck - Monday, April 15, 00:13:19 MSK 2019
+Table Short Deck NLH 2 3 (Real Money)
+Seat 1 is the button
+Total number of players : 2/6 
+Seat 3: Hero ( $2.40 USD )
+Seat 1: Player1 ( $3.46 USD )
+Player1 posts ante [$0.02 USD]
+Hero posts ante [$0.02 USD]
+Player1 posts button blind [$0.02] 
+** Dealing down cards **
+Dealt to Hero [ Ah 9c ]
+Hero folds
+Player1 does not show cards.
+Player1 wins $0.06 USD
+"""
+
 WINNING = """Game started at: 2018/9/8 16:47:24
 Game ID: 1200000001 0.05/0.10 6+ (PRR) - 2 (Short Deck Hold'em)
 Seat 4 is the button
@@ -167,6 +210,30 @@ Platz 5: Player5 passt vor dem Flop (hat nicht gesetzt)
 Platz 6: Player6 passt vor dem Flop (hat nicht gesetzt)
 """
 
+HOME_GAME = """PokerStars Home Game Hand #200000030003: {Club #1000001} Tournament #2000000001, 1000+0 6+ Hold'em No Limit - Level III (Button Blind 20 - Ante 20 ) - 2020/11/28 20:52:10 CET [2020/11/28 14:52:10 ET]
+Table '2000000001 1' 6-max Seat #1 is the button
+Seat 1: Player1 (1500 in chips) 
+Seat 2: Hero (1500 in chips) 
+Player1: posts button blind 20
+Player1: posts the ante 20
+Hero: posts the ante 20
+*** HOLE CARDS ***
+Dealt to Hero [9s Jh]
+Hero: calls 20
+Player1: checks 
+*** FLOP *** [Td 7d Ts]
+Hero: bets 40
+Player1: folds 
+Uncalled bet (40) returned to Hero
+Hero collected 80 from pot
+Hero: doesn't show hand 
+*** SUMMARY ***
+Total pot 80 | Rake 0 
+Board [Td 7d Ts]
+Seat 1: Player1 (button blind) folded on the Flop
+Seat 2: Hero collected (80)
+"""
+
 ENGLISH = """PokerStars Hand #200000030002: 6+ Hold'em No Limit (Button Blind%s$0.25 - Ante%s$0.25 USD) - 2022/01/31 21:13:40 CET [2022/01/31 15:13:40 ET]
 Table 'Illyria III' 6-max Seat #5 is the button
 Seat 1: Player1 ($24.38 in chips) 
@@ -195,9 +262,12 @@ Seat 5: Hero (button blind) folded on the Flop
 HANDS = [
     (PartyPokerToFpdb.PartyPoker, PARTY_FOLD,  '0.04',  '0',    {'Hero': '0.04'},    {'Hero': '8d Kc'}, '0.02'),
     (PartyPokerToFpdb.PartyPoker, PARTY_ALLIN, '21.64', '0.72', {'Hero': '20.92'},   {'Hero': '7c Ac', 'Player5': 'Ts 7s'}, '0.05'),
+    (PartyPokerToFpdb.PartyPoker, PARTY_MAC,   '50.50', '1.50', {'Hero': '49'},      {'Hero': 'Ks 9s', 'Player4': 'Tc Td'}, '0.25'),
+    (PartyPokerToFpdb.PartyPoker, PARTY_NO_USD, '0.04', '0',    {'Player1': '0.04'}, {'Hero': 'Ah 9c'}, '0.02'),
     # the jackpot fee counts as rake
     (WinningToFpdb.Winning,       WINNING,     '8.18',  '0.40', {'Player1': '7.78'}, {'Hero': 'Ac Ks', 'Player1': 'Qh As'}, '0.10'),
     (PokerStarsToFpdb.PokerStars, GERMAN,      '21.16', '1.06', {'Hero': '20.10'},   {'Hero': 'As Qd', 'Player2': 'Ad Jd'}, '0.50'),
+    (PokerStarsToFpdb.PokerStars, HOME_GAME,   '80',    '0',    {'Hero': '80'},      {'Hero': '9s Jh'}, '20'),
     (PokerStarsToFpdb.PokerStars, ENGLISH % (' ', ' '),           '1', '0.05', {'Player1': '0.95'}, {'Hero': '9s Jh'}, '0.25'),
     # a no-break space read in the wrong encoding, or replaced
     (PokerStarsToFpdb.PokerStars, ENGLISH % ('\xc2 ', '\xc2 '),   '1', '0.05', {'Player1': '0.95'}, {'Hero': '9s Jh'}, '0.25'),
@@ -216,5 +286,7 @@ def test_layout(converter, text, pot, rake, collected, cards, blind):
     assert Decimal(hand.gametype['bb']) == Decimal(blind)
     assert (hand.totalpot, hand.rake) == (Decimal(pot), Decimal(rake))
     assert hand.collectees == dict((name, Decimal(amount)) for (name, amount) in collected.items())
+    blinds = [action[1] for action in hand.actions['BLINDSANTES'] if action[1] != 'ante']
+    assert blinds == (['small blind', 'big blind'] if converter is WinningToFpdb.Winning else ['button blind'])
     shown = dict((p[1], hand.join_holecards(p[1])) for p in hand.players)
     assert dict((name, c) for (name, c) in shown.items() if '0x' not in c) == cards
