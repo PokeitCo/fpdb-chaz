@@ -148,7 +148,7 @@ class PokerTracker(HandHistoryConverter):
     re_HandInfo_Tour     = re.compile("""
           # name, table number, tournament number (-E2 = second entry); older files have one number only
           ^Table\s(?P<TABLE>.*),\s(?P<TOURNO>\d+)(\-E\d+)?\s
-          (?P<TOUR>\(Tournament:\s(.+(\\n.+)?)?\sBuy\-In:\s(?P<BUYIN>(?P<BIAMT>(%(LS)s)\s?[%(NUM)s]+)\s?\+?\s?(?P<BIRAKE>(%(LS)s)\s?[%(NUM)s]+)(\s\+\s(?P<BOUNTY>(%(LS)s)\s?[%(NUM)s]+))?|Satellite[^)]*|(%(LS)s)0)\))
+          (?P<TOUR>\((Tournament:\s(.+(\\n.+)?)?|[^()\\n]+)\sBuy\-In:\s(?P<BUYIN>(?P<BIAMT>(%(LS)s)\s?[%(NUM)s]+)\s?\+?\s?(?P<BIRAKE>(%(LS)s)\s?[%(NUM)s]+)(\s\+\s(?P<BOUNTY>(%(LS)s)\s?[%(NUM)s]+))?|Satellite[^)]*|(%(LS)s)0)\))
           """ % substitutions
           , re.MULTILINE|re.VERBOSE)
     
@@ -205,7 +205,7 @@ class PokerTracker(HandHistoryConverter):
     re_CollectPot1     = re.compile(r"^%(PLYR)s:? (collects|wins)( (first|second) board| board\d)? %(CUR)s(?P<POT>[%(NUM)s]+)" %  substitutions, re.MULTILINE)
     re_CollectPot2     = re.compile(r"^%(PLYR)s wins %(CUR)s(?P<POT>[%(NUM)s]+)" %  substitutions, re.MULTILINE)
     re_Cancelled       = re.compile('Hand\scancelled', re.MULTILINE)
-    re_Tournament      = re.compile('\(Tournament:')
+    re_Tournament      = re.compile('\(Tournament:|^Table .+, \d+ \([^()\\n]+ Buy-In:', re.MULTILINE)
     re_Hole            = re.compile(r"\*\*\sDealing\scard")
     re_Currency        = re.compile(r"\s\-\s(?P<CURRENCY>%(CUR)s)[%(NUM)s]+\s(Max|Min)" %  substitutions)
     re_Max             = re.compile(r"(\s(?P<MAX>(HU|\d+\sSeat))\s)")

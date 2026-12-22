@@ -1,0 +1,43 @@
+GAME #1000001 Version:23.3.1.7 Uncalled:Y Texas Hold'em NL  Tournament 2024-03-30 00:43:55/GMT
+Table Size 8
+Table 11, 5000001, 5000002 (11 Buy-In: €0 + €0)
+Seat 1: Player1 (€19,636.00 in chips)  DEALER
+Seat 2: Hero (€115,195.00 in chips)
+Seat 5: Player2 (€166,410.00 in chips)
+Seat 6: Player3 (€181,114.00 in chips)
+Seat 7: Player4 (€91,339.00 in chips)
+Seat 10: Player5 (€66,306.00 in chips)
+Hero: Post Ante €350.00
+Player2: Post Ante €350.00
+Player3: Post Ante €350.00
+Player4: Post Ante €350.00
+Player5: Post Ante €350.00
+Player1: Post Ante €350.00
+Hero: Post SB €1,750.00
+Player2: Post BB €3,500.00
+*** HOLE CARDS ***
+Dealt to Hero [C9 SK]
+Player3: Fold
+Player4: Fold
+Player5: Fold
+Player1: Fold
+Hero: Call €1,750.00
+Player2: Raise (NF) €12,250.00
+Hero: Call €8,750.00
+*** FLOP *** [H6 S9 HQ]
+Hero: Check
+Player2: Bet €8,778.00
+Hero: Call €8,778.00
+*** TURN *** [C4]
+Hero: Check
+Player2: Bet €30,909.00
+Hero: Call €30,909.00
+*** RIVER *** [SA]
+Hero: Check
+Player2: Bet €105,974.00
+Hero: Allin €62,908.00
+*** SUMMARY ***
+Total pot €231,790.00 Rake €0.00
+Hero: Shows [C9 SK] One Pair, Nines
+Player2: Shows [D3 C10] High Card, Ace
+Hero: wins €231,790.00
