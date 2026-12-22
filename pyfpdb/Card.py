@@ -114,9 +114,10 @@ names = {
 # Only list a site once a real showdown there has settled it: the hands of a
 # site that is not listed are stored without hand strength or all-in EV.
 shortDeckGames = {
-           'GGPoker'    : 'shortdeck',
-           'PartyPoker' : 'shortdeck',
-           'PokerStars' : 'shortdeck',
+           'GGPoker'      : 'shortdeck',
+           'PartyPoker'   : 'shortdeck',
+           'PokerStars'   : 'shortdeck',
+           'WinningPoker' : 'shortdeck_trips',
           }
 
 iter = {0: 50000,

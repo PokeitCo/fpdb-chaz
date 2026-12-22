@@ -30,9 +30,14 @@ def evalgame(monkeypatch, pokereval, sitename, category='6_holdem'):
     return DerivedStats.getEvalGame(FakeHand(sitename, category))
 
 
-@pytest.mark.parametrize('sitename', ['GGPoker', 'PartyPoker', 'PokerStars'])
-def test_listed_site(monkeypatch, sitename):
-    assert evalgame(monkeypatch, NewPokerEval(), sitename) == 'shortdeck'
+@pytest.mark.parametrize('sitename, game', [
+    ('GGPoker', 'shortdeck'),
+    ('PartyPoker', 'shortdeck'),
+    ('PokerStars', 'shortdeck'),
+    ('WinningPoker', 'shortdeck_trips'),
+])
+def test_listed_site(monkeypatch, sitename, game):
+    assert evalgame(monkeypatch, NewPokerEval(), sitename) == game
 
 
 def test_site_that_is_not_settled(monkeypatch):
