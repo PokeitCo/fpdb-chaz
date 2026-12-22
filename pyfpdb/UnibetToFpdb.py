@@ -37,7 +37,7 @@ class Unibet(HandHistoryConverter):
       Table "80920381" 6-max
 
     The first has no tournament number, so tournament hands with it are refused, except by
-    the public converter (see GeneratedIds).
+    text from the converter page (see GeneratedIds).
     French and Swedish hands are rewritten into English by UnibetTranslate."""
 
     # Class Variables
@@ -146,7 +146,7 @@ class Unibet(HandHistoryConverter):
             seat = self.re_PlayerInfo.search(handText)
             if not seat:
                 raise FpdbHandPartial(_("No players found"))
-            if not seat.group('CUR') and GeneratedIds.allowed(self.config):
+            if not seat.group('CUR') and self.numberless:
                 info['type'] = 'tour'
                 info['currency'] = 'T$'
                 return info

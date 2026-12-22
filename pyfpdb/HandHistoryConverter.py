@@ -41,6 +41,7 @@ import logging
 log = logging.getLogger("parser")
 
 
+import GeneratedIds
 import Hand
 from Exceptions import *
 import Configuration
@@ -62,6 +63,8 @@ class HandHistoryConverter():
     re_tzOffset = re.compile('^\w+[+-]\d{4}$')
     copyGameHeader = False
     summaryInFile  = False
+    # Pasted into the converter page, which takes tournament hands without a tournament number
+    numberless     = False
 
     # maybe archive params should be one archive param, then call method in specific converter.   if archive:  convert_archive()
     def __init__( self, config, in_path = '-', out_path = '-', index=0
@@ -182,6 +185,9 @@ HandHistoryConverter: '%(sitename)s'
         """Return a list of handtexts in the file at self.in_path"""
         #TODO : any need for this to be generator? e.g. stars support can email one huge file of all hands in a year. Better to read bit by bit than all at once.
         self.readFile()
+        if GeneratedIds.allowed(self.obs):
+            self.numberless = True
+            self.obs = self.whole_file = GeneratedIds.unmarked(self.obs)
         lenobs = len(self.obs)
         self.obs = self.obs.rstrip()
         self.index -= (lenobs - len(self.obs))

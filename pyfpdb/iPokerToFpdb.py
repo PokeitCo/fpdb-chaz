@@ -244,7 +244,7 @@ class iPoker(HandHistoryConverter):
     def inferGameType(self, handText, whole_file):
         """A single <game> pasted without the session header, which is where the game, stakes, currency
         and hero are. Cash games are readable from the hand itself. Tournaments are not: their number
-        is only in the header, so only the public converter takes them (see GeneratedIds)"""
+        is only in the header, so only text from the converter page is taken (see GeneratedIds)"""
         blinds, currency = {}, None
         for a in self.re_Action.finditer(handText):
             if a.group('ATYPE') in ('1', '2') and a.group('ATYPE') not in blinds:
@@ -258,7 +258,7 @@ class iPoker(HandHistoryConverter):
         # Tournament chips have no currency sign, and the blinds are listed in the hand's own header
         tourney = currency is None and '<smallblind>' in handText
         if tourney:
-            if not GeneratedIds.allowed(self.config):
+            if not self.numberless:
                 return None
             for (atype, tag) in (('1', 'smallblind'), ('2', 'bigblind')):
                 m = re.search('<%s>(?P<AMT>[^<]+)</' % tag, handText)

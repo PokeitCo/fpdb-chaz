@@ -18,21 +18,28 @@
 
 """Numbers for hands and tournaments whose text has none.
 
-Only for the public converter, which keeps its hands in an account of its own
-(publicDB): there a made-up number can't end up in a player's results. Every
-other import refuses these hands, as it always has.
+Only for text pasted into the hand converter on pokeit.co, which keeps its hands in an
+account of its own: there a made-up number can't end up in a player's results.
+convert/hand.php says so on the first line of the text it sends. The same text imported any
+other way doesn't have that line, and is refused as it always was.
 
-The number comes from the text, so pasting the same hand again gives the same
-number (the hand is then found as a duplicate, and opened), and a different hand
-gets a different one. 16 digits starting with 8: no site we read uses those, and
-JavaScript and BIGINT columns hold them exactly.
+The number comes from the text, so pasting the same hand again gives the same number (the
+hand is then found as a duplicate, and opened), and a different hand gets a different one.
+16 digits starting with 8: no site we read uses those, and JavaScript and BIGINT columns
+hold them exactly.
 """
 
 import hashlib
 
-def allowed(config):
-    imp = getattr(config, 'imp', None)
-    return getattr(imp, 'publicDB', False) == True
+# The first line of the text, as convert/hand.php writes it
+FORUM      = u'*** Pokeit converter: forum text ***'
+TOURNAMENT = u'*** Pokeit converter: tournament without a number ***'
+
+def allowed(text):
+    return text.lstrip(u'\ufeff').startswith(TOURNAMENT)
+
+def unmarked(text):
+    return text.replace(TOURNAMENT, u'', 1).lstrip() if allowed(text) else text
 
 def number(*parts):
     text = u'\n'.join([unicode(p) for p in parts]).encode('utf-8')
