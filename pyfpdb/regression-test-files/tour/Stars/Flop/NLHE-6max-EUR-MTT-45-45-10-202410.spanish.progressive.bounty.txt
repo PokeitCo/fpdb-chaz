@@ -1,0 +1,57 @@
+Mano n.º 200000010005 de PokerStars: Torneo n.º 3900000005, 45 €+45 €+10 € EUR Hold'em No Limit - Nivel VII (400/800) - 11-10-2024 22:15:40 CET [11-10-2024 16:15:40 ET]
+Mesa "3900000005 28" 6-max El asiento n.º 5 es el botón
+Asiento 1: Player1 (66157 en fichas, Recompensa de 45 €)
+Asiento 2: Player2 (58774 en fichas, Recompensa de 45 €)
+Asiento 3: Player3 (74690 en fichas, Recompensa de 45 €)
+Asiento 4: Player4 (22738 en fichas, Recompensa de 45 €)
+Asiento 5: Player5 (26312 en fichas, Recompensa de 45 €)
+Asiento 6: Hero (73935 en fichas, Recompensa de 45 €)
+Player1: pone el ante 100
+Player2: pone el ante 100
+Player3: pone el ante 100
+Player4: pone el ante 100
+Player5: pone el ante 100
+Hero: pone el ante 100
+Hero: pone la ciega pequeña 400
+Player1: pone la ciega grande 800
+*** CARTAS DE MANO ***
+Repartidas a Hero [6c Kc]
+Player2: sube 1200 a 2000
+Player3: se retira
+Player4: iguala 2000
+Player5 ha agotado su tiempo
+Player5: se retira
+Player5 está ausente
+Hero: se retira
+Player5 ha vuelto
+Player1: iguala 1200
+*** FLOP *** [3c 7d Ah]
+Player1: pasa
+Player2: pasa
+Player4: pasa
+*** TURN *** [3c 7d Ah] [Tc]
+Player1: apuesta 4368
+Player2: sube 8432 a 12800
+Player4: iguala 12800
+Player1: iguala 8432
+*** RIVER *** [3c 7d Ah Tc] [2h]
+Player1: pasa
+Player2: apuesta 43874 y está all-in
+Player4: iguala 7838 y está all-in
+Player1: se retira
+La apuesta no igualada (36036) ha sido devuelta a Player2
+*** SHOW DOWN ***
+Player2: muestra [7c 7h] (trío de sietes)
+Player4: muestra [8c Ac] (pareja de ases)
+Player2 se lleva 61076 del bote
+Player2 gana 22.50 € por eliminar a Player4 y su recompensa aumenta de 22.50 € a 67.50 €
+Player4 ha finalizado el torneo
+*** RESUMEN ***
+Bote total 61076 | Comisión 0
+Comunitarias [3c 7d Ah Tc 2h]
+Asiento 1: Player1 (ciega grande) se retiró en el River
+Asiento 2: Player2 muestra [7c 7h] y ganó (61076) con trío de sietes
+Asiento 3: Player3 se retiró antes del Flop (no apostó)
+Asiento 4: Player4 muestra [8c Ac] y perdió con pareja de ases
+Asiento 5: Player5 (botón) se retiró antes del Flop (no apostó)
+Asiento 6: Hero (ciega pequeña) se retiró antes del Flop

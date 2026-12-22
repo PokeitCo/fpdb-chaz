@@ -1,0 +1,38 @@
+Mano #200000010007 de PokerStars: Torneo n.º3900000007, 17000+3000 Hold'em sin límite -Nivel  XV (600/1200) - 2024/04/15 1:29:52 ART [2024/04/15 0:29:52 ET]
+Mesa 3900000007 1 6-max El asiento n.º 4 es el botón
+Asiento n.º 2: Player1 (14461 en fichas) 
+Asiento n.º 3: Hero (34548 en fichas) 
+Asiento n.º 4: Player3 (37560 en fichas) 
+Asiento n.º 5: Player4 (9873 en fichas) 
+Player1: pone el ante 150
+Hero: pone el ante 150
+Player3: pone el ante 150
+Player4: pone el ante 150
+Player4: pone ciega pequeña 600
+Player1: pone ciega grande 1200
+*** CARTAS PROPIAS ***
+Repartido a Hero [Kh Ah]
+Hero: iguala 1200
+Player3: no va 
+Player4: sube 3600 a 4800
+Player1: sube 9511 a 14311 y está all-in
+Hero: iguala 13111
+Player4: iguala 4923 y está all-in
+*** FLOP *** [4d 8s 7h]
+*** TURN *** [4d 8s 7h] [9h]
+*** RIVER *** [4d 8s 7h 9h] [4c]
+*** CONFRONTACIÓN ***
+Player1: muestra [5d Ad] (par de Par de cuatros)
+Hero: muestra [Kh Ah] (par de Par de cuatros - As+Rey kicker)
+Hero se llevó 9176 del secundario pozo
+Player4: muestra [6d Kd] (par de Par de cuatros - menor kicker)
+Hero se llevó 29769 del principal pozo
+Player1 ha finalizado el torneo en el 12º puesto
+Player4 ha finalizado el torneo en el 13º puesto
+*** RESUMEN ***
+Pozo total 38945 principal pozo 29769. secundario pozo 9176. | Comisión 0 
+Mesa [4d 8s 7h 9h 4c]
+Asiento 2: Player1 (ciega grande) mostró [5d Ad] y perdió con par de Par de cuatros
+Asiento 3: Hero mostró [Kh Ah] y ganó (38945) con par de Par de cuatros
+Asiento 4: Player3 (botón) no fue antes del Flop (no apostó)
+Asiento 5: Player4 (ciega pequeña) mostró [6d Kd] y perdió con par de Par de cuatros
