@@ -216,7 +216,7 @@ class GGPoker(HandHistoryConverter):
                         and\stheir\sown\sbounty\sincreases\sby\s%(CUR)s(?P<INCREASE>[\.0-9]+)\sto\s%(CUR)s(?P<ENDAMT>[\.0-9]+)$"""
                          %  substitutions, re.MULTILINE|re.VERBOSE)
     re_Rake             = re.compile(u"""
-                        Total\spot\s%(CUR)s(?P<POT>[,\.0-9]+)(.+?)?\s\|\sRake\s%(CUR)s(?P<RAKE>[,\.0-9]+)(\s\|\sJackpot\s%(CUR)s(?P<JACKPOT>[,\.0-9]+))?(\s\|\ssBingo\s%(CUR)s(?P<BINGO>[,\.0-9]+))?"""
+                        Total\spot\s%(CUR)s(?P<POT>[,\.0-9]+)(.+?)?\s\|\sRake\s%(CUR)s(?P<RAKE>[,\.0-9]+)(\s\|\sJackpot\s%(CUR)s(?P<JACKPOT>[,\.0-9]+))?(\s\|\sBingo\s%(CUR)s(?P<BINGO>[,\.0-9]+))?(\s\|\sFortune\s%(CUR)s(?P<FORTUNE>[,\.0-9]+))?(\s\|\sTax\s%(CUR)s(?P<TAX>[,\.0-9]+))?"""
                          %  substitutions, re.MULTILINE|re.VERBOSE)
     
     re_STP             = re.compile(u"""
@@ -713,11 +713,10 @@ class GGPoker(HandHistoryConverter):
         if hand.cashedOut:
             m = self.re_Rake.search(post)
             if m:
-                hand.rake = Decimal(m.group('RAKE'))
-                if m.group('JACKPOT'):
-                    hand.rake += Decimal(m.group('JACKPOT'))
-                if m.group('BINGO'):
-                    hand.rake += Decimal(m.group('BINGO'))
+                hand.rake = Decimal(self.clearMoneyString(m.group('RAKE')))
+                for fee in ('JACKPOT', 'BINGO', 'FORTUNE', 'TAX'):
+                    if m.group(fee):
+                        hand.rake += Decimal(self.clearMoneyString(m.group(fee)))
 
     def processHand(self, handText):
         if self.re_Ring.match(handText):
