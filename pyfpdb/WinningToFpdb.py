@@ -243,7 +243,7 @@ class Winning(HandHistoryConverter):
     re_buyin        = re.compile("%(CUR)s(?P<BUYIN>[,.0-9]+)" %  substitutions, re.MULTILINE)
     re_Step         = re.compile("\sStep\s(?P<STEPNO>\d+)")
 
-    re_Identify     = re.compile(u'Game\sID:\s\d+|Hand\s\#\d+\s\-\s')
+    re_Identify     = re.compile(u'Game\sID:\s\d+|(?<!Unibet\s)Hand\s\#\d+\s\-\s')
     re_Identify_Old = re.compile(u'Game\sID:\s\d+')
     re_SplitHands   = re.compile('\n\n')
     re_Button1      = re.compile('Seat (?P<BUTTON>\d+) is the button')
