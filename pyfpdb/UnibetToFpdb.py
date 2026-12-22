@@ -23,6 +23,7 @@ _ = L10n.get_translation()
 
 import re
 
+import GeneratedIds
 import UnibetTranslate
 from HandHistoryConverter import *
 from decimal_wrapper import Decimal
@@ -35,7 +36,8 @@ class Unibet(HandHistoryConverter):
       Unibet Hand #1481402913, Tournament #79788853, €225.00 + €25.00 - 25.00/50.00 - No Limit Hold'Em - UTC 18:30:00 2026/04/09
       Table "80920381" 6-max
 
-    The first has no tournament number, so tournament hands with it are refused.
+    The first has no tournament number, so tournament hands with it are refused, except by
+    the public converter (see GeneratedIds).
     French and Swedish hands are rewritten into English by UnibetTranslate."""
 
     # Class Variables
@@ -66,6 +68,7 @@ class Unibet(HandHistoryConverter):
           (\s-\sTotal\sprize\s.+?)?
           \s-\s(UTC\s)?(?P<DATETIME>\d+:\d+:\d+\s\d+/\d+/\d+)\s*$
         """ % substitutions, re.MULTILINE|re.VERBOSE)
+    re_FirstHand    = re.compile(ur'\d{6,}')
     re_BuyIn        = re.compile(ur"^(?P<CUR>%(LS)s)(?P<BIAMT>%(NUM)s) \+ (%(LS)s)(?P<BIRAKE>%(NUM)s)$" % substitutions)
     re_HandInfo     = re.compile(ur'^Table "(?P<TABLE>.+?)" (?P<MAX>\d+)-max', re.MULTILINE)
     re_PlayerInfo   = re.compile(ur"""
@@ -143,6 +146,10 @@ class Unibet(HandHistoryConverter):
             seat = self.re_PlayerInfo.search(handText)
             if not seat:
                 raise FpdbHandPartial(_("No players found"))
+            if not seat.group('CUR') and GeneratedIds.allowed(self.config):
+                info['type'] = 'tour'
+                info['currency'] = 'T$'
+                return info
             if not seat.group('CUR'):
                 log.error(_("UnibetToFpdb.determineGameType: tournament hand without a tournament number"))
                 raise FpdbParseError
@@ -181,6 +188,13 @@ class Unibet(HandHistoryConverter):
             hand.buyinCurrency = self.currencies[buyin.group('CUR')]
             hand.buyin = int(100*Decimal(self.clearMoneyString(buyin.group('BIAMT'))))
             hand.fee = int(100*Decimal(self.clearMoneyString(buyin.group('BIRAKE'))))
+        elif hand.gametype['type'] == 'tour':
+            # One tournament for all the hands pasted together from the same table
+            first = self.re_FirstHand.search(self.whole_file or '')
+            hand.tourNo = GeneratedIds.number(self.sitename, 'tournament', first.group() if first else hand.handid, hand.tablename)
+            hand.buyinCurrency = 'NA'
+            hand.buyin = 0
+            hand.fee = 0
 
     def readButton(self, hand):
         m = self.re_Button.search(hand.handText)
@@ -210,7 +224,7 @@ class Unibet(HandHistoryConverter):
             # it was less, as bounties only grow
             hand.isKO = True
             hand.isProgressive = True
-            hand.koBounty = min(bounties + [hand.buyin/2])
+            hand.koBounty = min(bounties + ([hand.buyin/2] if hand.buyin else []))
 
     def compilePlayerRegexs(self, hand):
         pass
