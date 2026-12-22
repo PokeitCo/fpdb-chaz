@@ -1,0 +1,57 @@
+Pokerrr2 Hand #20000000007:  Hold'em No Limit ($20/$40 USD) - 2025/06/07 17:20:28 UTC
+Table 'PRR2_900000000000000000000007' 9-max Seat #4 is the button
+Seat 1: Player1 ($16907 in chips)
+Seat 2: Player2 ($12794 in chips)
+Seat 3: Player3 ($18364 in chips)
+Seat 4: Player4 ($19545 in chips)
+Seat 5: Player5 ($17994 in chips)
+Seat 7: Player6 ($20000 in chips)
+Seat 8: Player7 ($23239 in chips)
+Seat 9: Player8 ($5416 in chips)
+Player5: posts small blind $20
+Player6: posts big blind $40
+Player7: posts straddle $80
+*** HOLE CARDS ***
+Player8: calls $80
+Player1: folds
+Player2: calls $80
+Player3: folds
+Player4: calls $80
+Player5: calls $60
+Player6: calls $40
+Player7: raises $320 to $400
+Player8: folds
+Player2: folds
+Player4: calls $320
+Player5: calls $320
+Player6: folds
+*** FLOP *** [Ad 7d 9h]
+Player5: checks
+Player7: bets $720
+Player4: folds
+Player5: calls $720
+*** TURN *** [Ad 7d 9h] [Qh]
+Player5: checks
+Player7: bets $2880
+Player5: calls $2880
+*** RIVER *** [Ad 7d 9h Qh] [9c]
+Player5: checks
+Player7: bets $19239 and is all-in
+Player5: calls $13994 and is all-in
+Uncalled bet ($5245) returned to Player7
+*** SHOW DOWN ***
+Player7: mucks hand
+Player5: mucks hand
+Player5 collected $36628 from pot
+*** SUMMARY ***
+Total pot $36628 | Rake $0
+Board [Ad 7d 9h Qh 9c]
+Seat 1: Player1 folded before Flop (didn't bet)
+Seat 2: Player2 folded before Flop
+Seat 3: Player3 folded before Flop (didn't bet)
+Seat 4: Player4 (button) folded on the Flop
+Seat 5: Player5 (small blind) showed [7s 7h]
+Seat 7: Player6 (big blind) folded before Flop
+Seat 8: Player7 (straddle) showed [Tc 8c]
+Seat 9: Player8 folded before Flop
+Hand ended at 2025/06/07 17:22:55

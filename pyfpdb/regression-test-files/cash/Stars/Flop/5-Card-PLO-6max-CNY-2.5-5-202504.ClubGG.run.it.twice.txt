@@ -1,0 +1,48 @@
+ClubGG Hand #200000002:  5 Card Omaha Pot Limit (¥2.50/¥5 - Ante ¥2 CNY) - 2025/04/27 10:00:12 UTC
+Table 'ClubId:900002,Table:CGG_9000002' 6-max Seat #1 is the button
+Seat 1: Player1 (¥902.07 in chips)
+Seat 2: Player2 (¥293 in chips)
+Seat 3: Player3 (¥144.11 in chips)
+Seat 4: Player4 (¥300 in chips)
+Seat 6: Player5 (¥1054.09 in chips)
+Player2: posts small blind ¥2.50
+Player3: posts big blind ¥5
+Player1: posts the ante ¥2
+Player2: posts the ante ¥2
+Player3: posts the ante ¥2
+Player4: posts the ante ¥2
+Player5: posts the ante ¥2
+*** HOLE CARDS ***
+Player4: folds
+Player5: raises ¥10 to ¥15
+Player1: folds
+Player2: raises ¥45 to ¥60
+Player3: folds
+Player5: calls ¥45
+*** FLOP *** [Js 3d Kc]
+Player2: bets ¥135
+Player5: calls ¥135
+*** TURN *** [Js 3d Kc] [7d]
+Player2: bets ¥96 and is all-in
+Player5: calls ¥96
+*** FIRST RIVER *** [Js 3d Kc 7d] [Td]
+*** SECOND RIVER *** [Js 3d Kc 7d] [Ad]
+*** FIRST SHOW DOWN ***
+Player2: mucks hand
+Player5: mucks hand
+Player5 collected ¥298.50 from pot
+*** SECOND SHOW DOWN ***
+Player2: mucks hand
+Player5: mucks hand
+Player5 collected ¥298.50 from pot
+*** SUMMARY ***
+Total pot ¥597 | Rake ¥0
+Hand was run twice
+FIRST Board [Js 3d Kc 7d Td]
+SECOND Board [Js 3d Kc 7d Ad]
+Seat 1: Player1 (button) folded before Flop (didn't bet)
+Seat 2: Player2 (small blind) showed [As Ac Ks 6c 4h]
+Seat 3: Player3 (big blind) folded before Flop
+Seat 4: Player4 folded before Flop (didn't bet)
+Seat 6: Player5 showed [Qd Tc 8s 8c 6d]
+Hand ended at 2025/04/27 10:01:02

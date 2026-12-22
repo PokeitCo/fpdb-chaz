@@ -1,0 +1,19 @@
+BetRivers Poker Hand #2000014: Hold'em No Limit ($5.00/$10.00) - 2025/01/27 14:18 EST
+Table ID '90014' 6-Max Seat #4 is the button
+Seat 1: Player1 ($1000.00 in chips)
+Seat 4: Player2 ($1049.68 in chips)
+Seat 6: Hero ($948.32 in chips) [hero]
+Hero: posts small blind $5.00
+Player1: posts big blind $10.00
+*** HOLE CARDS ***
+Dealt to Hero [6c 9h]
+Player2: folds 
+Hero: folds 
+*** SHOWDOWN ***
+Player1 mucks hand
+Player1 collected $15.00 from pot
+*** SUMMARY ***
+Total pot $15.00 | Rake $0.00
+Seat 1: Player1 (big blind) mucked hand and won $15.00
+Seat 4: Player2 (button) folded before Flop
+Seat 6: Hero (small blind) folded before Flop

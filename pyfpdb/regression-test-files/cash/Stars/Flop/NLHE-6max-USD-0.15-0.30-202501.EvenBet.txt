@@ -1,0 +1,43 @@
+Poker Hand #20000008:  Hold'em No Limit (0.15 $/0.30 $) - 2025/01/13 17:49:52 UTC
+Table 'Montana #2'(900008) 6-max (Real Money) Seat #4 is the button
+Seat 1: Player1 (31.82 $ in chips)
+Seat 2: Player2 (36.63 $ in chips)
+Seat 3: Player3 (23.47 $ in chips)
+Seat 4: Hero (30 $ in chips)
+Seat 5: Player4 (30 $ in chips)
+Seat 6: Player5 (37.78 $ in chips)
+Player4: posts small blind 0.15 $
+Player5: posts big blind 0.30 $
+*** HOLE CARDS ***
+Dealt to Hero [Ac Jc]
+Player1: folds
+Player2: folds
+Player3: folds
+Hero: raises 0.75 $ to 0.75 $
+Player4: raises 3.15 $ to 3.30 $
+Player5: folds
+Hero: calls 2.55 $
+*** FLOP *** [6c 7d 2c]
+Player4: bets 3.27 $
+Hero: calls 3.27 $
+*** TURN *** [6c 7d 2c] [Qs]
+Player4: checks
+Hero: bets 9.57 $
+Player4: calls 9.57 $
+*** RIVER *** [6c 7d 2c Qs] [6d]
+Player4: checks
+Hero: bets 13.86 $ and is all-in
+Player4: calls 13.86 $ and is all-in
+*** SHOW DOWN ***
+Hero: shows [Ac Jc] (a pair of Sixes)
+Player4: shows [Js Jh] (two pair, Jacks and Sixes)
+Player4 collected 57.29 $ from pot
+*** SUMMARY ***
+Total pot 60.30 $ | Rake 3.01 $ 
+Board [6c 7d 2c Qs 6d]
+Seat 1: Player1 folded before Flop (didn't bet)
+Seat 2: Player2 folded before Flop (didn't bet)
+Seat 3: Player3 folded before Flop (didn't bet)
+Seat 4: Hero (button) showed [Ac Jc] and lost with a pair of Sixes
+Seat 5: Player4 (small blind) showed [Js Jh] and won (57.29 $) with two pair, Jacks and Sixes
+Seat 6: Player5 (big blind) folded before Flop

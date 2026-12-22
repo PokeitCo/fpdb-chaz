@@ -1,0 +1,38 @@
+ClubGG Hand #200000004:  Tournament #8000004, Hold'em No Limit - Level (40000/80000 - Ante 10000) - 2025/07/23 3:02:35 UTC
+Table 'CGG_8000004 0' 6-max Seat #5 is the button
+Seat 2: Hero (1837275 in chips)
+Seat 3: Player1 (1230668 in chips)
+Seat 5: Player2 (2077969 in chips)
+Seat 6: Player3 (2474088 in chips)
+Hero: posts the ante 10000
+Player1: posts the ante 10000
+Player2: posts the ante 10000
+Player3: posts the ante 10000
+Player3: posts small blind 40000
+Hero: posts big blind 80000
+*** HOLE CARDS ***
+Dealt to Hero [Kd 9d]
+Player1: folds
+Player2: folds
+Player3: raises 160000 to 240000
+Hero: calls 160000
+*** FLOP *** [7s 4d Tc]
+Player3: bets 216000
+Hero: calls 216000
+*** TURN *** [7s 4d Tc] [8s]
+Player3: bets 476000
+Hero: raises 895275 to 1371275 and is all-in
+Player3: calls 895275
+*** RIVER *** [7s 4d Tc 8s] [8d]
+*** SHOW DOWN ***
+Player3: shows [Th 8c] (a full house, Eights full of Tens)
+Hero: shows [Kd 9d] (a pair of Eights)
+Player3 collected 3694550 from pot
+*** SUMMARY ***
+Total pot 3694550 | Rake 0
+Board [7s 4d Tc 8s 8d]
+Seat 2: Hero (big blind) showed [Kd 9d] and lost with a pair of Eights
+Seat 3: Player1 folded before Flop (didn't bet)
+Seat 5: Player2 (button) folded before Flop (didn't bet)
+Seat 6: Player3 (small blind) showed [Th 8c] and won (3694550) with a full house, Eights full of Tens
+Hand ended at 2025/07/23 3:03:57

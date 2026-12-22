@@ -1,0 +1,51 @@
+TigerGaming Hand #2000000015: Tournament #8000000015, $55+$5 USD Hold'em No Limit - Level VIII (700/1400) - 2024/09/26 15:13:14 ET
+Table '8000000015 8' 8-max Seat #5 is the button
+Seat 1: Player1 (62995 in chips)
+Seat 2: Player2 (31896 in chips)
+Seat 3: Hero (91102 in chips)
+Seat 4: Player3 (18728 in chips)
+Seat 5: Player4 (37655 in chips)
+Seat 6: Player5 (109849 in chips)
+Seat 7: Player6 (186425 in chips)
+Seat 8: Player7 (138910 in chips)
+Player1: posts the ante 170
+Player2: posts the ante 170
+Hero: posts the ante 170
+Player3: posts the ante 170
+Player4: posts the ante 170
+Player5: posts the ante 170
+Player6: posts the ante 170
+Player7: posts the ante 170
+Player5: posts small blind 700
+Player6: posts big blind 1400
+*** HOLE CARDS ***
+Dealt to Hero [Qc Qs]
+Player7: folds
+Player1: folds
+Player2: raises 1400 to 2800
+Hero: raises 4200 to 7000
+Player3: folds
+Player4: folds
+Player5: raises 14000 to 21000
+Player6: folds
+Player2: folds
+Hero: raises 69932 to 90932 and is all-in
+Player5: calls 69932
+*** FLOP *** [As Ah 6c]
+*** TURN *** [As Ah 6c] [5h]
+*** RIVER *** [As Ah 6c 5h] [4h]
+*** SHOW DOWN ***
+Hero: shows [Qc Qs]
+Player5: shows [Kh Kd]
+Player5 collected 187424 from pot
+*** SUMMARY ***
+Total pot 187424 | Rake 0
+Board [As Ah 6c 5h 4h]
+Seat 1: Player1 folded before Flop (didn't bet)
+Seat 2: Player2 folded before Flop
+Seat 3: Hero showed [Qc Qs] and lost
+Seat 4: Player3 folded before Flop (didn't bet)
+Seat 5: Player4 (button) folded before Flop (didn't bet)
+Seat 6: Player5 (small blind) showed [Kh Kd] and won (187424)
+Seat 7: Player6 (big blind) folded before Flop
+Seat 8: Player7 folded before Flop (didn't bet)

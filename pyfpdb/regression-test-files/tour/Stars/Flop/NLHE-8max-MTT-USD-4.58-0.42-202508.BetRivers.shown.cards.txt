@@ -1,0 +1,60 @@
+BetRivers Poker Hand #20000013: Tournament #80013, $5.00 ($4.58 + $0.42), Hold'em No Limit (50/100) - 2025/08/01 18:00 EDT
+Table ID '900013' 8-Max Seat #7 is the button
+Seat 1: Player1 (10000 in chips)
+Seat 3: Player2 (10000 in chips)
+Seat 4: Player3 (10000 in chips)
+Seat 5: Player4 (10000 in chips)
+Seat 6: Hero (10000 in chips) [hero]
+Seat 7: Player5 (10000 in chips)
+Seat 8: Player6 (10000 in chips)
+Player1: posts the ante 12
+Player2: posts the ante 12
+Player3: posts the ante 12
+Player4: posts the ante 12
+Hero: posts the ante 12
+Player5: posts the ante 12
+Player6: posts the ante 12
+Player6: posts small blind 50
+Player1: posts big blind 100
+*** HOLE CARDS ***
+Dealt to Player1 [5h 7h]
+Dealt to Hero [Kd 6s]
+Dealt to Player5 [3c Ac]
+Player2: folds 
+Player3: folds 
+Player4: raises 100 to 200
+Hero: folds 
+Player5: calls 200
+Player6: calls 150
+Player1: calls 100
+*** FLOP *** [Kh 2h 5s]
+Player6: checks 
+Player1: checks 
+Player4: checks 
+Player5: checks 
+*** TURN *** [Kh 2h 5s] [4c]
+Player6: bets 100
+Player1: calls 100
+Player4: folds 
+Player5: raises 789 to 889
+Player6: calls 789
+Player1: calls 789
+*** RIVER *** [Kh 2h 5s 4c] [Th]
+Player6: checks 
+Player1: bets 1182
+Player5: calls 1182
+Player6: folds 
+*** SHOWDOWN ***
+Player1 shows [5h 7h] for a Flush: King high
+Player1 collected 5915 from pot
+Player5 mucks hand
+*** SUMMARY ***
+Total pot 5915 | Rake 0
+Board [Kh 2h 5s 4c Th]
+Seat 1: Player1 (big blind) showed [5h 7h] and won 5915 with a Flush: King high
+Seat 3: Player2 folded before Flop
+Seat 4: Player3 folded before Flop
+Seat 5: Player4 folded on the Turn
+Seat 6: Hero folded before Flop
+Seat 7: Player5 (button) mucked [3c Ac] and lost with a Straight: Five to Ace
+Seat 8: Player6 (small blind) folded on the River
