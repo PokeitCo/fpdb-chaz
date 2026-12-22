@@ -108,6 +108,18 @@ names = {
             '2' : ('Two', 'Twos', 2)
             }
 
+# The pokereval game that ranks a site's short deck (6+) hands. A flush beats a
+# full house everywhere, but sites differ on straights and three of a kind:
+# 'shortdeck' if the straight wins, 'shortdeck_trips' if three of a kind does.
+# Only list a site once a real showdown there has settled it: the hands of a
+# site that is not listed are stored without hand strength or all-in EV.
+shortDeckGames = {
+           'GGPoker'      : 'shortdeck',
+           'PartyPoker'   : 'shortdeck',
+           'PokerStars'   : 'shortdeck',
+           'WinningPoker' : 'shortdeck_trips',
+          }
+
 iter = {0: 50000,
         1: 0,
         2: 0,
