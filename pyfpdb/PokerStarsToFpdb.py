@@ -26,6 +26,7 @@ _ = L10n.get_translation()
 import sys
 from HandHistoryConverter import *
 from decimal_wrapper import Decimal
+import PokerStarsTranslate
 
 # PokerStars HH Format
 
@@ -90,6 +91,8 @@ class PokerStars(HandHistoryConverter):
               }
     games = {                          # base, category
                               "Hold'em" : ('hold','holdem'),
+                         'All-In Poker' : ('hold','holdem'),   # all-in or fold cash tables, with a cap
+                         'All-in Poker' : ('hold','holdem'),   # the same, in Portuguese
                               "HOLD'EM" : ('hold','holdem'),
                            "6+ Hold'em" : ('hold','6_holdem'),
                                 'Omaha' : ('hold','omahahi'),
@@ -141,7 +144,7 @@ class PokerStars(HandHistoryConverter):
           # close paren of tournament info
           (?P<MIXED>HORSE|8\-Game|8\-GAME|HOSE|Mixed\sOmaha\sH/L|Mixed\sHold\'em|Mixed\sPLH/PLO|Mixed\sNLH/PLO|Mixed\sOmaha|Triple\sStud)?\s?\(?
           (?P<SPLIT>Split)?\s?
-          (?P<GAME>Hold\'em|HOLD\'EM|Hold\'em|6\+\sHold\'em|Razz|RAZZ|7\sCard\sStud|7\sCARD\sSTUD|7\sCard\sStud\sHi/Lo|7\sCARD\sSTUD\sHI/LO|Omaha|OMAHA|Omaha\sHi/Lo|OMAHA\sHI/LO|Badugi|Triple\sDraw\s2\-7\sLowball|Single\sDraw\s2\-7\sLowball|5\sCard\sDraw|(5|6)\sCard\sOmaha(\sHi/Lo)?|Omaha\s(5|6)\sCards|Courchevel(\sHi/Lo)?)\s
+          (?P<GAME>All\-[Ii]n\sPoker|Hold\'em|HOLD\'EM|Hold\'em|6\+\sHold\'em|Razz|RAZZ|7\sCard\sStud|7\sCARD\sSTUD|7\sCard\sStud\sHi/Lo|7\sCARD\sSTUD\sHI/LO|Omaha|OMAHA|Omaha\sHi/Lo|OMAHA\sHI/LO|Badugi|Triple\sDraw\s2\-7\sLowball|Single\sDraw\s2\-7\sLowball|5\sCard\sDraw|(5|6)\sCard\sOmaha(\sHi/Lo)?|Omaha\s(5|6)\sCards|Courchevel(\sHi/Lo)?)\s
           (?P<LIMIT>No\sLimit|NO\sLIMIT|Fixed\sLimit|Limit|LIMIT|Pot\sLimit|POT\sLIMIT|Pot\sLimit\sPre\-Flop,\sNo\sLimit\sPost\-Flop)\)?,?\s
           (Anonymous\s)?                # IgnitionCasino anonymous tables
           (-\s)?
@@ -176,7 +179,7 @@ class PokerStars(HandHistoryConverter):
           (Seat\s\#(?P<BUTTON>\d+)\sis\sthe\sbutton)?""",
           re.MULTILINE|re.VERBOSE)
 
-    re_Identify     = re.compile(u'(PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker)(\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#\d+:')
+    re_Identify     = re.compile(u'((PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker)(\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#\d+:|' + PokerStarsTranslate.IDENTIFY + u')')
     re_SplitHands   = re.compile('(?:\s?\n){2,}')
     re_TailSplitHands   = re.compile('(\n\n\n+)')
     re_Button       = re.compile('Seat #(?P<BUTTON>\d+) is the button', re.MULTILINE)
@@ -278,6 +281,16 @@ class PokerStars(HandHistoryConverter):
                 ["tour", "draw", "pl"],
                 ["tour", "draw", "nl"],
                 ]
+
+    def processHand(self, handText):
+        if self.isPartial(handText):
+            raise FpdbHandPartial(_("Could not identify as a %s hand") % self.sitename)
+        try:
+            handText = PokerStarsTranslate.translate(handText)
+        except PokerStarsTranslate.UnknownPhrase, e:
+            log.error(_("PokerStarsToFpdb.processHand: line not translated: '%s'") % e)
+            raise FpdbParseError
+        return HandHistoryConverter.processHand(self, handText)
 
     def determineGameType(self, handText):
         info = {}

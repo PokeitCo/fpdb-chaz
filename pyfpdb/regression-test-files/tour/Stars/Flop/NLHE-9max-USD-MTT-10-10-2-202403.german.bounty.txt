@@ -1,0 +1,28 @@
+PokerStars Hand Nr. 200000010013: Turnier #3900000013, $10+$10+$2 USD Hold'em No Limit - Level LVI (500000/1000000) - 18.03.2024 20:48:56 MEZ [18.03.2024 15:48:56 ET]
+Tisch '3900000013 152' 9-max Platz #4 ist der Dealer
+Platz 4: Hero (51449120 Chips , $1873.36 Bounty)
+Platz 6: Player2 (15670880 Chips , $1032.20 Bounty)
+Hero: setzt Ante: 100000
+Player2: setzt Ante: 100000
+Hero: setzt Small Blind: 500000
+Player2: setzt Big Blind: 1000000
+*** HOLE CARDS ***
+Hero bekommt: [Ks Kh]
+Hero: erhöht 1000000 auf 2000000
+Player2: erhöht 13570880 auf 15570880 und ist All-in
+Hero: geht mit 13570880
+*** FLOP *** [9h 4c 9d]
+*** TURN *** [9h 4c 9d] [9s]
+*** RIVER *** [9h 4c 9d 9s] [5h]
+*** SHOWDOWN ***
+Player2: zeigt [Jd Ac] (Drilling, Neunen)
+Hero: zeigt [Ks Kh] (Full House, Neunen und Könige)
+Hero gewinnt 31341760 aus dem Pot
+Hero gewinnt $516.10 für das Ausschalten von Player2. Das eigene Bounty erhöht sich um $516.10 auf $2389.46
+Player2 hat das Turnier auf Platz 2. beendet und erhält $7731.58.
+Hero gewinnt das Turnier und erhält $7737.24 - Herzlichen Glückwunsch!
+*** ZUSAMMENFASSUNG ***
+Pot gesamt: 31341760 | Rake: 0
+Board: [9h 4c 9d 9s 5h]
+Platz 4: Hero (Dealer) (Small Blind) zeigt [Ks Kh] und gewinnt (31341760) mit Full House, Neunen und Könige
+Platz 6: Player2 (Big Blind) zeigt [Jd Ac] und verliert mit Drilling, Neunen

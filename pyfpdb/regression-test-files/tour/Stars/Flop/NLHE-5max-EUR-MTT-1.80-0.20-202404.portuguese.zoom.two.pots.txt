@@ -1,0 +1,32 @@
+Mão #200000010003 da PokerStars: Torneio #3900000003Zoom, €1.80+€0.20 EUR Hold'em No Limit - Nível XXXII (12500/25000) - 2024/04/27 1:25:34 WET [2024/04/26 20:25:34 ET]
+Mesa '3900000003 24' 5-max Lugar #1 é o botão
+Lugar 1: Hero (482344 em fichas)
+Lugar 3: Player2 (174228 em fichas)
+Lugar 4: Player3 (143428 em fichas)
+Hero: coloca ante 3125
+Player2: coloca ante 3125
+Player3: coloca ante 3125
+Player2: é small blind 12500
+Player3: é big blind 25000
+*** CARTAS HOLE ***
+Hero recebe [Ks 5s]
+Hero: sobe 454219 para 479219 e está all-in
+Player2: iguala 158603 e está all-in
+Player3: iguala 115303 e está all-in
+Aposta não-igualada (308116) voltou para Hero
+*** FLOP *** [9c 6h 7s]
+*** TURN *** [9c 6h 7s] [4s]
+*** RIVER *** [9c 6h 7s 4s] [2d]
+*** SHOW DOWN ***
+Player2: mostra [Qs Ac] (Carta alta Ás)
+Hero: mostra [Ks 5s] (Carta alta Rei)
+Player2 recebeu 61600 do secundário pote
+Player3: mostra [Qh Kd] (Carta alta Rei)
+Player2 recebeu 430284 do principal pote
+Player3 Acabou o torneio em 3º lugar e recebeu €17.59.
+*** SUMÁRIO ***
+Total pote 491884 Principal pote 430284. Secundário pote 61600. | comissão 0
+Mesa [9c 6h 7s 4s 2d]
+Lugar 1: Hero (Botão) mostrou [Ks 5s] e perdeu com Carta alta Rei
+Lugar 3: Player2 (small blind) mostrou [Qs Ac] e ganhou (491884) com Carta alta Ás
+Lugar 4: Player3 (big blind) mostrou [Qh Kd] e perdeu com Carta alta Rei

@@ -1,0 +1,47 @@
+Mão PokerStars #200000010001: Torneio #3900000001, $ 0.48+$ 0.50+$ 0.12 USD Hold'em No Limit - Nível XIV (500/1000) - 2025/01/31 11:12:29 BRT [2025/01/31 9:12:29 ET]
+Mesa '3900000001 6' 8-max Lugar #5 é o botão
+Lugar 1: Player1 (78947 em fichas, Bounty de $ 2.24) 
+Lugar 2: Hero (4656 em fichas, Bounty de $ 1.25) 
+Lugar 4: Player3 (44218 em fichas, Bounty de $ 2.56) 
+Lugar 5: Player4 (21877 em fichas, Bounty de $ 1) 
+Lugar 6: Player5 (54637 em fichas, Bounty de $ 1.12) 
+Lugar 7: Player6 (26692 em fichas, Bounty de $ 0.50) 
+Lugar 8: Player7 (62122 em fichas, Bounty de $ 3.37) 
+Player1: coloca ante 150
+Hero: coloca ante 150
+Player3: coloca ante 150
+Player4: coloca ante 150
+Player5: coloca ante 150
+Player6: coloca ante 150
+Player7: coloca ante 150
+Player5: paga o small blind 500
+Player6: paga o big blind 1000
+*** CARTAS DA MÃO ***
+Hero recebe [Td Th]
+Player7: aumenta 2000 para 3000
+Player1: desiste 
+Hero: aumenta 1506 para 4506 e está all-in
+Player3: desiste 
+Player4: desiste 
+Player5: desiste 
+Player6: desiste 
+Player7: iguala 1506
+*** FLOP *** [5d 9d 6d]
+*** TURN *** [5d 9d 6d] [4d]
+*** RIVER *** [5d 9d 6d 4d] [Jc]
+*** SHOW DOWN ***
+Player7: mostra [Ks Kd] (Flush, Rei carta mais alta)
+Hero: mostra [Td Th] (Flush, Dez carta mais alta)
+Player7 recebeu 11562 do pote
+Player7 ganha $ 0.63 por eliminar Hero e seu próprio 'bounty' aumenta de $ 0.62 para $ 3.99
+Hero terminou o torneio em 40º lugar
+*** SUMÁRIO ***
+Total pote 11562 | comissão 0 
+Mesa [5d 9d 6d 4d Jc]
+Lugar 1: Player1 desistiu antes Flop (não apostou)
+Lugar 2: Hero mostrou [Td Th] e perdeu com Flush, Dez carta mais alta
+Lugar 4: Player3 desistiu antes Flop (não apostou)
+Lugar 5: Player4 (Botão) desistiu antes Flop (não apostou)
+Lugar 6: Player5 (small blind) desistiu antes Flop
+Lugar 7: Player6 (big blind) desistiu antes Flop
+Lugar 8: Player7 mostrou [Ks Kd] e ganhou (11562) com Flush, Rei carta mais alta

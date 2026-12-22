@@ -1,0 +1,30 @@
+PokerStars Hand #200000010016:  All-In Poker No Limit ($0.05/$0.10 - $2.50 Cap -  USD) - 2025/12/08 22:01:58 BRT [2025/12/08 20:01:58 ET]
+Table 'Hildburg V' 6-max Seat #6 is the button
+Seat 5: Player1 ($0 in chips) is sitting out
+Seat 2: Hero ($0.72 in chips) 
+Seat 3: Player3 ($1.86 in chips) 
+Seat 4: Player4 ($0.35 in chips) 
+Seat 6: Player5 ($1.06 in chips) 
+Hero: posts small blind $0.05
+Player3: posts big blind $0.10
+*** HOLE CARDS ***
+Dealt to Hero [Qd 8d]
+Player4: folds 
+Player5: folds 
+Hero: raises $0.62 to $0.72 and is all-in
+Player3: calls $0.62
+*** FLOP *** [8h 5d 6d]
+*** TURN *** [8h 5d 6d] [6c]
+*** RIVER *** [8h 5d 6d 6c] [Ad]
+*** SHOW DOWN ***
+Hero: shows [Qd 8d] (a flush, Ace high)
+Player3: shows [Ac Tc] (two pair, Aces and Sixes)
+Hero collected $1.38 from pot
+*** SUMMARY ***
+Total pot $1.44 | Rake $0.06 
+Board [8h 5d 6d 6c Ad]
+Seat 5: Player1
+Seat 2: Hero (small blind) showed [Qd 8d] and won ($1.38) with a flush, Ace high
+Seat 3: Player3 (big blind) showed [Ac Tc] and lost with two pair, Aces and Sixes
+Seat 4: Player4 folded before Flop (didn't bet)
+Seat 6: Player5 (button) folded before Flop (didn't bet)

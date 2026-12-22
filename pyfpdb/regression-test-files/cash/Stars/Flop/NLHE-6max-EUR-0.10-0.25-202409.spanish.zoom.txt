@@ -1,0 +1,43 @@
+Mano n.º 200000010008 de Zoom de PokerStars:  Hold'em No Limit (0.10 €/0.25 €) - 25-09-2024 19:22:24 CET [25-09-2024 13:22:24 ET]
+Mesa "Atria" 6-max El asiento n.º 1 es el botón
+Asiento 1: Player1 (43.75 € en fichas) 
+Asiento 2: Player2 (29.68 € en fichas) 
+Asiento 3: Player3 (18.11 € en fichas) 
+Asiento 4: Player4 (26.94 € en fichas) 
+Asiento 5: Player5 (25.35 € en fichas) 
+Asiento 6: Hero (28.64 € en fichas) 
+Player2: pone la ciega pequeña 0.10 €
+Player3: pone la ciega grande 0.25 €
+*** CARTAS DE MANO ***
+Repartidas a Hero [Ks Js]
+Player4: se retira 
+Player5: sube 0.50 € a 0.75 €
+Hero: iguala 0.75 €
+Player1: iguala 0.75 €
+Player2: sube 1.75 € a 2.50 €
+Player3: se retira 
+Player5: iguala 1.75 €
+Hero: iguala 1.75 €
+Player1: iguala 1.75 €
+*** FLOP *** [2s 4s Kd]
+Player2: apuesta 4.87 €
+Player5: iguala 4.87 €
+Hero: sube 21.27 € a 26.14 € y está all-in
+Player1: se retira 
+Player2: iguala 21.27 €
+Player5: se retira 
+*** TURN *** [2s 4s Kd] [7s]
+*** RIVER *** [2s 4s Kd 7s] [Ah]
+*** SHOW DOWN ***
+Player2: muestra [Ad Kc] (doble pareja, ases y reyes)
+Hero: muestra [Ks Js] (color, carta alta rey)
+Hero se lleva 64.55 € del bote 
+*** RESUMEN ***
+Bote total 67.40 € | Comisión 2.85 € 
+Comunitarias [2s 4s Kd 7s Ah]
+Asiento 1: Player1 (botón) se retiró en el Flop
+Asiento 2: Player2 (ciega pequeña) muestra [Ad Kc] y perdió con doble pareja, ases y reyes
+Asiento 3: Player3 (ciega grande) se retiró antes del Flop
+Asiento 4: Player4 se retiró antes del Flop (no apostó)
+Asiento 5: Player5 se retiró en el Flop
+Asiento 6: Hero muestra [Ks Js] y ganó (64.55 €) con color, carta alta rey

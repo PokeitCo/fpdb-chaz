@@ -1,0 +1,46 @@
+Main PokerStars n°200000010009 : Tournoi #3900000009, 0.90 €+0.10 € EUR Hold'em No Limit - Niveau VII (400/800) - 28/12/2023 11:28:20 CET [28/12/2023 5:28:20 ET]
+Table '3900000009 30' 6-max Siège #5 est au bouton.
+Place 1: Player1 (119655 en jetons) 
+Place 2: Player2 (26040 en jetons) 
+Place 3: Player3 (35900 en jetons) 
+Place 4: Player4 (54875 en jetons) 
+Place 5: Player5 (212191 en jetons) 
+Place 6: Hero (42120 en jetons) 
+Player1 : met l'ante. 100
+Player2 : met l'ante. 100
+Player3 : met l'ante. 100
+Player4 : met l'ante. 100
+Player5 : met l'ante. 100
+Hero : met l'ante. 100
+Hero : met la petite blind. 400
+Player1 : met la grosse blind. 800
+*** CARTES FERMÉES ***
+Distribuées Hero [8h 2s]
+Player2 : relance. 2600 à 3400
+Player3 : passe. 
+Player4 : relance. 51375 à 54775 et est all-in.
+Player5 : relance. 157316 à 212091 et est all-in.
+Hero : passe. 
+Player1 : passe. 
+Player2 : suit. 22540 et est all-in.
+Personne n'a suivi. (157316) sont retournés à Player5.
+*** FLOP *** [6c Ts 5s]
+*** TOURNANT *** [6c Ts 5s] [7d]
+*** RIVIÈRE *** [6c Ts 5s 7d] [9d]
+*** ABATTAGE ***
+Player4 : montre [Ah Th] (une paire de Dix)
+Player5 : montre [Kh Kc] (une paire de Rois)
+Player5 a remporté 57670  parallèle lors du pot .
+Player2 : montre [Js Jd] (une paire de Valets)
+Player5 a remporté 79620  principal lors du pot .
+Player4 a fini le tournoi en 410e position.
+Player2 a fini le tournoi en 411e position.
+*** SYNTHÈSE ***
+Pot total 137290 Principal pot 79620. Parallèle pot 57670. | Commission 0 
+Tableau [6c Ts 5s 7d 9d]
+Siège 1 : Player1 (grosse blind) s'est couché. avant Flop
+Siège 2 : Player2 a montré [Js Jd] et a perdu avec une paire de Valets
+Siège 3 : Player3 s'est couché. avant Flop (n'a pas misé)
+Siège 4 : Player4 a montré [Ah Th] et a perdu avec une paire de Dix
+Siège 5 : Player5 (bouton) a montré [Kh Kc] et a gagné (137290) avec une paire de Rois
+Siège 6 : Hero (petite blind) s'est couché. avant Flop

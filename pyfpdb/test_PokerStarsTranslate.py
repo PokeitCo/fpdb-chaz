@@ -1,0 +1,126 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""PokerStars hands in other languages: headers, lines, and lines not in the lists.
+
+The full hands are in regression-test-files/{cash,tour}/Stars/Flop, with the
+language in the file name.
+
+Run with:  python -m pytest test_PokerStarsTranslate.py
+"""
+
+from __future__ import unicode_literals
+
+import PokerStarsToFpdb
+import PokerStarsTranslate
+from PokerStarsTranslate import UnknownPhrase, translate
+
+HEADERS = (
+    ("Mão PokerStars #200000020000: Torneio #3900000101, $ 1.00+$ 0.10 USD Hold'em No Limit - Nível XVIII (1200/2400) - 2024/03/29 15:33:47 ET",
+     "PokerStars Hand #200000020000: Tournament #3900000101, $1.00+$0.10 USD Hold'em No Limit - Level XVIII (1200/2400) - 2024/03/29 15:33:47 ET"),
+    ("ão PokerStars Zoom #200000020002:  Hold'em No Limit ($ 0.01/$ 0.02) - 2024/04/25 17:42:27 ET",
+     "PokerStars Zoom Hand #200000020002: Hold'em No Limit ($0.01/$0.02) - 2024/04/25 17:42:27 ET"),
+    ("Mão #200000020003 da PokerStars: Torneio #3900000104Zoom, €1.80+€0.20 EUR Hold'em No Limit - Nível XXXII (12500/25000) - 2024/04/27 1:25:34 WET [2024/04/26 20:25:34 ET]",
+     "PokerStars Hand #200000020003: Zoom Tournament #3900000104, €1.80+€0.20 EUR Hold'em No Limit - Level XXXII (12500/25000) - 2024/04/27 1:25:34 WET [2024/04/26 20:25:34 ET]"),
+    ("Mão de Home Game PokerStars #200000020005: {PS Pro: Clube} Torneio #3900000106, Freeroll  Hold'em No Limit - Nível I (50/100) - 2024/01/15 17:00:43 ET",
+     "PokerStars Home Game Hand #200000020005: {PS Pro: Clube} Tournament #3900000106, Freeroll  Hold'em No Limit - Level I (50/100) - 2024/01/15 17:00:43 ET"),
+    # convert/hand.php on the site puts 'Hand' into a header without it
+    ("PokerStars Hand #200000020005: Torneio #3900000106, $ 0.98+$ 0.12 USD Hold'em No Limit - Nível I (10/20) - 2024/01/15 17:00:43 ET",
+     "PokerStars Hand #200000020005: Tournament #3900000106, $0.98+$0.12 USD Hold'em No Limit - Level I (10/20) - 2024/01/15 17:00:43 ET"),
+    ("Mano n.º 200000020007 de PokerStars: Torneo n.º 3900000108, 45 €+45 €+10 € EUR Hold'em No Limit - Nivel VII (400/800) - 11-10-2024 22:15:40 CET [11-10-2024 16:15:40 ET]",
+     "PokerStars Hand #200000020007: Tournament #3900000108, €45+€45+€10 EUR Hold'em No Limit - Level VII (400/800) - 2024/10/11 22:15:40 CET [2024/10/11 16:15:40 ET]"),
+    ("Mano n.º 200000020009 de Zoom de PokerStars:  Hold'em No Limit (0.10 €/0.25 €) - 25-09-2024 19:22:24 CET [25-09-2024 13:22:24 ET]",
+     "PokerStars Zoom Hand #200000020009: Hold'em No Limit (€0.10/€0.25) - 2024/09/25 19:22:24 CET [2024/09/25 13:22:24 ET]"),
+    ("Mano #200000020010 de PokerStars: Torneo n.º3900000111, 17000+3000 Hold'em sin límite -Nivel  II (50/100) - 2025/05/21 13:08:43 PT [2025/05/21 16:08:43 ET]",
+     "PokerStars Hand #200000020010: Tournament #3900000111, 17000+3000 Hold'em No Limit - Level II (50/100) - 2025/05/21 13:08:43 PT [2025/05/21 16:08:43 ET]"),
+    ("Main PokerStars n°200000020012 : Tournoi #3900000113, 1.50 €+3.00 €+0.50 € EUR Hold'em No Limit - Niveau X (1000/2000) - 27/09/2025 21:27:18 CET [27/09/2025 15:27:18 ET]",
+     "PokerStars Hand #200000020012: Tournament #3900000113, €1.50+€3.00+€0.50 EUR Hold'em No Limit - Level X (1000/2000) - 2025/09/27 21:27:18 CET [2025/09/27 15:27:18 ET]"),
+    ("Mano Sisal n° 200000020014:  Torneo #3900000115, €60+€30+€10 EUR Hold'em No Limit - Livello XIV (500/1000) [ID ADM: M000000000000] - 27/06/2025 23:54:45 CET [27/06/2025 17:54:45 ET]",
+     "Sisal Hand #200000020014: Tournament #3900000115, €60+€30+€10 EUR Hold'em No Limit - Level XIV (500/1000) [ADM ID: M000000000000] - 2025/06/27 23:54:45 CET [2025/06/27 17:54:45 ET]"),
+    ("PokerStars Zoom Hand Nr. 200000020016:  Hold'em No Limit ($0.01/$0.02) - 05.01.2024 4:00:22 MEZ [04.01.2024 22:00:22 ET]",
+     "PokerStars Zoom Hand #200000020016: Hold'em No Limit ($0.01/$0.02) - 2024/01/05 4:00:22 CET [2024/01/04 22:00:22 ET]"),
+)
+
+HAND = """Mão PokerStars #1: Torneio #2, $ 1+$ 0.10 USD Hold'em No Limit - Nível I (10/20) - 2024/03/29 15:33:47 ET
+Mesa '2 9' 6-max Lugar #1 é o botão
+Lugar 1: Ana (1500 em fichas, Bounty de $ 0.50)
+Lugar 2: Ana: desiste (1500 em fichas) está sit out
+Ana: paga o small blind 10
+%s
+*** CARTAS DA MÃO ***
+*** SUMÁRIO ***
+%s"""
+
+LINES = (
+    ("Ana: aumenta 20 para 40 e está all-in", "Ana: raises 20 to 40 and is all-in"),
+    ("Ana: aumenta $ 2.40 para $ 2.50 e atingiu o cap de $ 2.50", "Ana: raises $2.40 to $2.50 and has reached the $2.50 cap"),
+    ("Ana: desiste [7s 7d]", "Ana: folds [7s 7d]"),
+    # a player called 'Ana: desiste'
+    ("Ana: desiste: iguala 20", "Ana: desiste: calls 20"),
+    ("Ana: mostra [7s 7d] (trinca, Sete)", "Ana: shows [7s 7d] (trinca, Sete)"),
+    ("Aposta não-igualada ($ 0.12) voltou para Ana", "Uncalled bet ($0.12) returned to Ana"),
+    ("Ana recebeu 39966 do secundário pote-2", "Ana collected 39966 from side pot-2"),
+    ("Ana terminou o torneio em 22º lugar", "Ana finished the tournament in 22nd place"),
+    ("Ana Acabou o torneio em 113º lugar e recebeu $ 1.70.", "Ana finished the tournament in 113th place and received $1.70."),
+    ("Ana retirou a aposta da mão por $ 1.23 | Taxa de Retirar Aposta $ 0.02", "Ana cashed out the hand for $1.23 | Cash Out Fee $0.02"),
+    ('Ana disse, "desiste $ 5 | nada"', 'Ana disse, "desiste $ 5 | nada"'),
+)
+
+SUMMARY = (
+    ("Total pote 60 Principal pote 30. Secundário pote-1 20. Secundário pote-2 10. | comissão 0",
+     "Total pot 60 Main pot 30. Side pot-1 20. Side pot-2 10. | Rake 0"),
+    ("Mesa [2s Js 7h Qs 9h]", "Board [2s Js 7h Qs 9h]"),
+    ("Lugar 1: Ana (Botão) (small blind) desistiu antes Flop (não apostou)", "Seat 1: Ana (button) (small blind) folded before Flop"),
+    ("Lugar 1: Ana mostrou [7s 7d] e ganhou ($ 4.80) com trinca, Sete", "Seat 1: Ana showed [7s 7d] and won ($4.80) with trinca, Sete"),
+    ("Lugar 1: Ana mostrou [7s 7d] e perdeu com trinca, Sete", "Seat 1: Ana showed [7s 7d] and lost with trinca, Sete"),
+    ("Lugar 1: Ana escondeu as cartas [Qc 7c]", "Seat 1: Ana mucked [Qc 7c]"),
+)
+
+
+def raises(text):
+    try:
+        translate(text)
+    except UnknownPhrase:
+        return True
+    return False
+
+
+def test_headers():
+    for (header, english) in HEADERS:
+        assert len(PokerStarsToFpdb.PokerStars.re_Identify.findall(header)) == 1, header
+        assert translate(header) == english, translate(header)
+        assert len(PokerStarsToFpdb.PokerStars.re_Identify.findall(english)) == 1, english
+
+
+def test_english_is_not_touched():
+    for hand in ("PokerStars Hand #1: Tournament #2, $1+$0.10 USD Hold'em No Limit - Level I (10/20) - 2024/03/29 15:33:47 ET\nMesa: folds ",
+                 "PokerStars Zoom Hand #1:  Hold'em No Limit ($0.01/$0.02) - 2024/01/05 4:00:22 ET\nPlatz 1: passt"):
+        assert translate(hand) is hand
+
+
+def test_seats():
+    english = translate(HAND % ('', '')).split('\n')
+    assert english[1] == "Table '2 9' 6-max Seat #1 is the button"
+    assert english[2] == "Seat 1: Ana (1500 in chips, $0.50 bounty)"
+    assert english[3] == "Seat 2: Ana: desiste (1500 in chips) is sitting out"
+    assert english[4] == "Ana: posts small blind 10"
+    assert english[-3:] == ['*** HOLE CARDS ***', '*** SUMMARY ***', '']
+
+
+def test_lines():
+    for (line, english) in LINES:
+        got = translate(HAND % (line, '')).split('\n')[5]
+        assert got == english, got
+
+
+def test_summary():
+    for (line, english) in SUMMARY:
+        got = translate(HAND % ('', line)).split('\n')[-1]
+        assert got == english, got
+
+
+def test_unknown_lines_are_errors():
+    for line in ("Ana: des", "Ana: faz outra coisa 20", "*** OUTRA RUA *** [2s]", "Lugar 3: Bia (1500 moedas)",
+                 "Ana saiu da mão por $ 5 | Taxa $ 0.10"):
+        assert raises(HAND % (line, '')), line
+    for line in ("Lugar 1: Ana fez outra coisa", "Lugar 1: Bia desistiu antes Flop", "Lugar 1: Ana mostrou [7s 7d] e outra coisa"):
+        assert raises(HAND % ('', line)), line
