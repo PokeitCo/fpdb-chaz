@@ -1,0 +1,60 @@
+Game Hand #2000000003 - Tournament #80000003 - Holdem (No Limit) - Level 6 (900.00/1800.00) - 2026/01/26 17:04:07 UTC
+Table '13' 8-max Seat #8 is the button
+Seat 1: Player1 (190815.00)
+Seat 2: Player2 (92842.00)
+Seat 3: Player3 (193511.00)
+Seat 4: Hero (96692.00)
+Seat 5: Player4 (98471.00)
+Seat 6: Player5 (102261.00)
+Seat 7: Player6 (83151.00)
+Seat 8: Player7 (101037.00)
+Player1 posts ante 225.00
+Player2 posts ante 225.00
+Player3 posts ante 225.00
+Hero posts ante 225.00
+Player4 posts ante 225.00
+Player5 posts ante 225.00
+Player6 posts ante 225.00
+Player7 posts ante 225.00
+Player1 posts the small blind 900.00
+Player2 posts the big blind 1800.00
+*** HOLE CARDS ***
+Main pot 1800.00
+Dealt to Hero [Ts Ac]
+Player3 folds
+Hero raises 3960.00 to 3960.00
+Player4 folds
+Player5 calls 3960.00
+Player6 folds
+Player7 folds
+Player1 folds
+Player2 folds
+*** FLOP *** [Kd 7s Th]
+Main pot 12420.00
+Hero checks
+Player5 bets 6210.00
+Hero calls 6210.00
+*** TURN *** [Kd 7s Th] [3d]
+Main pot 24840.00
+Hero checks
+Player5 bets 18630.00
+Hero calls 18630.00
+*** RIVER *** [Kd 7s Th 3d] [5s]
+Main pot 62100.00
+Hero checks
+Player5 bets 73236.00 and is all-in
+Hero calls 67667.00 and is all-in
+Uncalled bet (5569.00) returned to Player5
+*** SHOW DOWN ***
+Main pot 197434.00
+Hero shows [Ts Ac] (a pair of Tens [Ts Th Ac Kd 7s])
+Player5 shows [7h 7c] (three of a kind, Set of Sevens [7s 7h 7c Kd Th])
+Player5 collected 197434.00 from main pot
+*** SUMMARY ***
+Total pot 197434.00
+Board [Kd 7s Th 3d 5s]
+Seat 1: Player1 (small blind) folded on the Pre-Flop
+Seat 2: Player2 (big blind) folded on the Pre-Flop
+Seat 3: Player3 folded on the Pre-Flop and did not bet
+Seat 4: Hero showed [Ts Ac] and lost with a pair of Tens [Ts Th Ac Kd 7s]
+Seat 5: Player4 folded on the Pre-Flop and did not bet

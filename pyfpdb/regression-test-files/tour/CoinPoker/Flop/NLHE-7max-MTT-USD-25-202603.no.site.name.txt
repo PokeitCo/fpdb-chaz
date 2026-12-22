@@ -1,0 +1,50 @@
+Hand #200000001: NLH (350/700/88) 2026/03/03 20:03:48 CET
+Tournament '$25 Mini CoinMasters - PENGU' '80001' 7-max Seat #2 is the button
+Seat 1: Player1 (21,314 in chips)
+Seat 2: Player2 (78,482.96 in chips)
+Seat 3: Player3 (13,569.10 in chips)
+Seat 4: Player4 (19,912 in chips)
+Seat 5: Player5 (28,301.25 in chips)
+Seat 6: Player6 (17,982.22 in chips)
+Seat 7: Hero (20,000 in chips)
+Player1: posts ante 88
+Player2: posts ante 88
+Player3: posts ante 88
+Player4: posts ante 88
+Player5: posts ante 88
+Player6: posts ante 88
+Hero: posts ante 88
+Player3: posts small blind 350
+Player4: posts big blind 700
+*** HOLE CARDS ***
+Dealt to Player1
+Dealt to Player2
+Dealt to Player3
+Dealt to Player4
+Dealt to Player5
+Dealt to Player6
+Dealt to Hero [8c 4h]
+Player5: folds
+Player6: folds
+Hero: folds
+Player1: raises 1,050 to 1,750
+Player2: calls 1,750
+Player3: folds
+Player4: folds
+*** FLOP *** [2d 5d Js]
+Player1: bets 1,704.78
+Player2: folds
+Player1: RETURN 1,704.78
+*** SHOWDOWN ***
+Player1 collected 5,166 from pot
+*** SUMMARY ***
+Total pot 5,166
+Board [ 2d 5d Js ]
+Game ended: 2026/03/03 20:04:51 CET
+Seat 1: Player1 won (5,166)
+Seat 2: Player2 folded on the Flop
+Seat 3: Player3 folded before Flop (didn't bet)
+Seat 4: Player4 folded before Flop (didn't bet)
+Seat 5: Player5 folded before Flop (didn't bet)
+Seat 6: Player6 folded before Flop (didn't bet)
+Seat 7: Hero folded before Flop (didn't bet)

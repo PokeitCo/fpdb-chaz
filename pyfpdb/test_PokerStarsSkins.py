@@ -125,3 +125,53 @@ def test_plain_pokerstars_still_pokerstars():
            u"Table 'Test' 6-max Seat #1 is the button",
            {'type': 'ring', 'limitType': 'nl', 'sb': '0.05', 'bb': '0.10', 'currency': 'USD'},
            'PokerStars', 2)
+
+
+# Rooms whose hands PokerStarsSkins.toStars() rewrites first
+SKINS = (
+    (u"ClubGG Hand #2000000003:  Bomb Pot Hold'em No Limit (\xa52.50/\xa55 - Ante \xa525 CNY) - 2026/02/10 21:39:09 UTC",
+     {'type': 'ring', 'category': 'holdem', 'limitType': 'nl', 'sb': '2.50', 'bb': '5', 'currency': 'CNY'}, 'ClubGG', 34),
+    (u"PPPoker Hand #20000000000006:  Tournament #8000006, $100 USD Hold'em No Limit - Level  (400/800 - Ante 100) - 2026/04/09 20:33:32 UTC",
+     {'type': 'tour', 'category': 'holdem', 'limitType': 'nl', 'sb': '400', 'bb': '800', 'currency': 'T$'}, 'PPPoker', 35),
+    (u"Pokerrr2 Hand #20000000007:  Hold'em No Limit ($20/$40 USD) - 2025/06/07 17:20:28 UTC",
+     {'type': 'ring', 'sb': '20', 'bb': '40', 'currency': 'USD'}, 'Pokerrr2', 36),
+    (u"1WinPoker Hand #20000009:  Hold'em No Limit (0.02 $/0.04 $) - 2025/03/26 8:50:17 UTC",
+     {'type': 'ring', 'sb': '0.02', 'bb': '0.04', 'currency': 'USD'}, 'EvenBet', 37),
+    (u"Poker Hand #20000008:  Hold'em No Limit (0.15 $/0.30 $) - 2025/01/13 17:49:52 UTC",
+     {'type': 'ring', 'sb': '0.15', 'bb': '0.30', 'currency': 'USD'}, 'EvenBet', 37),
+    (u"BetPlay Hand #20000010:  Hold'em No Limit ($500/$1,000) - 2024/04/26 14:05:58 UTC",
+     {'type': 'ring', 'sb': '500', 'bb': '1000', 'currency': 'COP'}, 'EvenBet', 37),
+    (u"BetRivers Poker Hand #20000013: Tournament #80013, $5.00 ($4.58 + $0.42), Hold'em No Limit Level II (60/120) - 2025/08/01 18:17 EDT",
+     {'type': 'tour', 'sb': '60', 'bb': '120', 'currency': 'T$'}, 'BetRivers', 38),
+    (u"TigerGaming Hand #2000000015: Tournament #8000000015, $55+$5 USD Hold'em No Limit - Level VIII (700/1400) - 2024/09/26 15:13:14 ET",
+     {'type': 'tour', 'sb': '700', 'bb': '1400', 'currency': 'T$'}, 'BetOnline', 19),
+)
+
+
+def test_rewritten_rooms():
+    import Database
+    from PokerStarsSkins import toStars
+    for header, expected, sitename, siteId in SKINS:
+        assert PokerStarsToFpdb.PokerStars.re_Identify.search(header), header
+        _check(toStars(header), expected, sitename, siteId)
+        assert siteId == 19 or (siteId, sitename) in [site[:2] for site in Database.Database.newSites]
+
+
+def test_other_hands_are_left_alone():
+    from PokerStarsSkins import toStars
+    for header in [case[0] for case in CASES] + [u"Poker Hand #RC58843003: Omaha Pot Limit ($0.01/$0.02) - 2021/04/12 07:43:21"]:
+        assert toStars(header) is header
+    assert not PokerStarsToFpdb.PokerStars.re_Identify.search(u"Poker Hand #1171217378123557259: ShortDeck No Limit ($100) - 2021/04/01 11:44:46")
+
+
+def test_winnings():
+    from PokerStarsSkins import toStars
+    head = u"Weplay Hand #1:  Hold'em No Limit ($0.25/$0.50) - 2025/01/21 17:56:14 UTC\n"
+    # Everybody folds: the big blind collects 0.75 in the text, of which 0.25 was never called
+    walk = toStars(head + u"A: posts small blind $0.25\nB: posts big blind $0.50\n*** HOLE CARDS ***\nA: folds\n"
+                   u"B collected $0.75 from pot\n*** SUMMARY ***\nTotal pot $0.75 | Rake $0")
+    assert u"B collected $0.50 from pot" in walk
+    # Winnings before rake: the pot is the smaller number
+    gross = toStars(head + u"A: bets $5\nB: calls $5\nA collected $10 from pot\n*** SUMMARY ***\n"
+                    u"Total pot $9.50 | Rake $0.50\nSeat 1: A showed [As Ad] and won ($10) with a pair of Aces")
+    assert u"A collected $9.50 from pot" in gross and u"won" not in gross

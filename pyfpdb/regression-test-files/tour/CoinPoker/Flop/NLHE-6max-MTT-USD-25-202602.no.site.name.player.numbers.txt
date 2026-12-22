@@ -1,0 +1,32 @@
+Hand #20000002: NLH (50/100/12) 2026/02/05 03:06:10 UTC
+Tournament '₮25 Hyper' '80002' 6-max Seat #2 is the button
+Seat 1: Hero (7000020) (1,000 in chips)
+Seat 2: Player1 (7000021) (1,000 in chips)
+Hero (7000020): posts ante 12
+Player1 (7000021): posts ante 12
+Hero (7000020): posts big blind 100
+Player1 (7000021): posts small blind 50
+*** HOLE CARDS ***
+Dealt to Hero (7000020) [5c 3c]
+Dealt to Player1 (7000021) [2h Th]
+Player1 (7000021): calls 50 [03:06:26] [init:2026-02-05T03:06:22 UTC, resp:2026-02-05T03:06:26 UTC]
+Hero (7000020): checks [03:06:35] [init:2026-02-05T03:06:26 UTC, resp:2026-02-05T03:06:35 UTC]
+*** FLOP *** [As Kh Js]
+Hero (7000020): checks [03:07:03] [init:2026-02-05T03:06:47 UTC, resp:2026-02-05T03:07:03 UTC]
+Player1 (7000021): checks [03:07:23] [init:2026-02-05T03:07:14 UTC, resp:2026-02-05T03:07:23 UTC]
+*** TURN *** [As Kh Js] [3d]
+Hero (7000020): checks [03:07:35] [init:2026-02-05T03:07:24 UTC, resp:2026-02-05T03:07:35 UTC]
+Player1 (7000021): checks [03:07:38] [init:2026-02-05T03:07:35 UTC, resp:2026-02-05T03:07:38 UTC]
+*** RIVER *** [As Kh Js 3d] [2c]
+Hero (7000020): checks [03:07:49] [init:2026-02-05T03:07:38 UTC, resp:2026-02-05T03:07:49 UTC]
+Player1 (7000021): checks [03:07:51] [init:2026-02-05T03:07:49 UTC, resp:2026-02-05T03:07:51 UTC]
+*** SHOWDOWN ***
+Hero (7000020): shows [5c 3c] (One Pair) [03:07:57]
+Hero (7000020) collected 224 from pot [03:07:57]
+Player1 (7000021): mucks hand [2h Th] [03:07:51]
+*** SUMMARY ***
+Total pot 224
+Board [ As Kh Js 3d 2c ]
+Game ended: 2026/02/05 03:07:51 UTC
+Seat 1: Hero (7000020) showed [5c 3c] and won (224) with One Pair
+Seat 2: Player1 (7000021) showed [2h Th] and lost with One Pair

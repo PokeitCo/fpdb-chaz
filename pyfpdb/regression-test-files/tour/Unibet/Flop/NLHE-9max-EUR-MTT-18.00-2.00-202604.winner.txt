@@ -1,0 +1,32 @@
+Unibet Hand #2000000002, Tournament #80000002, €18.00 + €2.00 - 4000.00/8000.00 - No Limit Hold'Em - UTC 20:38:32 2026/04/28
+Table "90000002" 9-max
+*** Seated players ***
+Seat 3: Hero[Unibet_0000000000000000] (133576)
+Seat 5: Player1 (446424)
+*** Blinds and button ***
+Hero[Unibet_0000000000000000] has the button
+Hero[Unibet_0000000000000000] posts ante 800
+Player1 posts ante 800
+Hero[Unibet_0000000000000000] posts small blind 4000
+Player1 posts big blind 8000
+*** Hole cards ***
+Dealt to Player1 [3c 3h]
+Dealt to Hero[Unibet_0000000000000000] [Kd Kh]
+*** Preflop ***
+Hero[Unibet_0000000000000000] raises 12000 to 16000
+Player1 raises 437624 to 445624, and is all-in
+Hero[Unibet_0000000000000000] calls 116776, and is all-in
+Uncalled bet returned to Player1: 312848
+*** Showdown ***
+*** Flop *** [3s 4d 4c]
+*** Turn *** [3s 4d 4c] [5c]
+*** River *** [3s 4d 4c] [5c] [5d]
+Hero[Unibet_0000000000000000] shows [Kd Kh], Two pairs, Kings up
+Player1 shows [3c 3h], Full House
+Player1 wins 267152
+Hero[Unibet_0000000000000000] finished the tournament in 2nd place, and won €242.21
+Player1 finished the tournament in 1st place, and won €396.72
+*** Summary ***
+Total pot 267152
+Seat 3: Hero[Unibet_0000000000000000]: bet 133576 and won 0, net result: -133576
+Seat 5: Player1: bet 446424 and won 580000, net result: 133576

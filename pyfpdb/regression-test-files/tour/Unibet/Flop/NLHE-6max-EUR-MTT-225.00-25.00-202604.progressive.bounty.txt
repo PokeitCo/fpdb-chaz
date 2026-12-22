@@ -1,0 +1,54 @@
+Unibet Hand #2000000001, Tournament #80000001, €225.00 + €25.00 - 30.00/60.00 - No Limit Hold'Em - UTC 18:45:43 2026/04/09
+Table "90000001" 6-max
+*** Seated players ***
+Seat 1: Player1 (355) - €112.50 bounty
+Seat 2: Player2 (19632) - €112.50 bounty
+Seat 3: Player3 (10337) - €112.50 bounty
+Seat 4: Hero[Unibet_0000000000000000] (10230) - €112.50 bounty
+Seat 5: Player4 (9812) - €112.50 bounty
+Seat 6: Player5 (6609) - €112.50 bounty
+*** Blinds and button ***
+Hero[Unibet_0000000000000000] has the button
+Player1 posts ante 6
+Player2 posts ante 6
+Player3 posts ante 6
+Hero[Unibet_0000000000000000] posts ante 6
+Player4 posts ante 6
+Player5 posts ante 6
+Player4 posts small blind 30
+Player5 posts big blind 60
+*** Hole cards ***
+Dealt to Player4 [7h 8h]
+Dealt in Player5
+Dealt to Player1 [Ad 2c]
+Dealt to Player2 [Jc Ah]
+Dealt in Player3
+Dealt to Hero[Unibet_0000000000000000] [Ts Tc]
+*** Preflop ***
+Player1 raises 349 to 349, and is all-in
+Player2 raises 19626 to 19626, and is all-in
+Player3 folds
+Hero[Unibet_0000000000000000] calls 10224, and is all-in
+Player4 calls 9776, and is all-in
+Player5 folds
+Uncalled bet returned to Player2: 9402
+*** Showdown ***
+*** Flop *** [8c 4h 7d]
+*** Turn *** [8c 4h 7d] [5s]
+*** River *** [8c 4h 7d] [5s] [Kc]
+Player1 shows [Ad 2c], High card
+Player2 shows [Jc Ah], High card
+Hero[Unibet_0000000000000000] shows [Ts Tc], A Pair of Tens
+Player4 shows [7h 8h], Two pairs, Eights up
+Player4 wins main pot, 1492
+Player4 wins side pot #1, 28371
+Hero[Unibet_0000000000000000] wins side pot #2, 836
+Player4 wins bounty, €56.25
+*** Summary ***
+Total pot 30699
+Seat 1: Player1: bet 355 and won 0, net result: -355
+Seat 2: Player2: bet 19632 and won 9402, net result: -10230
+Seat 3: Player3: bet 6 and won 0, net result: -6
+Seat 4: Hero[Unibet_0000000000000000]: bet 10230 and won 836, net result: -9394
+Seat 5: Player4: bet 9812 and won 29863, net result: 20051
+Seat 6: Player5: bet 66 and won 0, net result: -66

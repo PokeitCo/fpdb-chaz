@@ -26,6 +26,7 @@ from optparse import OptionParser
 import codecs
 import Database
 import Configuration
+import GeneratedIds
 import logging
 try:
     import xlrd
@@ -205,6 +206,7 @@ class IdentifySite:
         """Identifies the site the hh file originated from"""
         f = FPDBFile(path)
         f.kodec = kodec
+        whole_file = GeneratedIds.unmarked(whole_file)
         for id, site in self.sitelist.iteritems():
             filter_name = site.filter_name
             m = site.re_Identify.search(whole_file[:5000])

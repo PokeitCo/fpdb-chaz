@@ -1,0 +1,50 @@
+Weplay Hand #20000011:  Hold'em No Limit ($0.25/$0.50) - 2025/01/21 17:56:14 UTC
+Table 'Liverpool Bomb Pot (3BB-5BB) #2'(90000011) 8-max (Money 3) Seat #5 is the button
+Seat 1: Player1 ($64.13 in chips)
+Seat 2: Player2 ($75.65 in chips)
+Seat 3: Player3 ($62.87 in chips)
+Seat 4: Hero ($50 in chips)
+Seat 5: Player4 ($64.80 in chips)
+Seat 6: Player5 ($11.06 in chips)
+Seat 7: Player6 ($18.81 in chips)
+Seat 8: Player7 ($75.62 in chips)
+Player5: posts small blind $0.25
+Player6: posts big blind $0.50
+Hero: posts big blind $0.50
+*** HOLE CARDS ***
+Dealt to Hero [Qs Ah]
+Player7: folds
+Player1: raises $2.25 to $2.25
+Player2: folds
+Player3: calls $2.25
+Hero: calls $1.75
+Player4: calls $2.25
+Player5: folds
+Player6: folds
+*** FLOP *** [7c 6s Tc]
+Player1: checks
+Player3: bets $9.27
+Hero: folds
+Player4: calls $9.27
+Player1: folds
+*** TURN *** [7c 6s Tc] [6c]
+Player3: checks
+Player4: bets $20
+Player3: raises $51.35 to $51.35 and is all-in
+Player4: calls $31.35
+*** RIVER *** [7c 6s Tc 6c] [9s]
+*** SHOW DOWN ***
+Player3: shows [2c Ac] (a flush, Ace high)
+Player4: shows [9h 8h] (a straight, Six to Ten)
+Player3 collected $130.99 from pot
+*** SUMMARY ***
+Total pot $127.99 | Rake $3 
+Board [7c 6s Tc 6c 9s]
+Seat 1: Player1 folded on the Flop 
+Seat 2: Player2 folded before Flop (didn't bet)
+Seat 3: Player3 showed [2c Ac] and won ($130.99) with a flush, Ace high
+Seat 4: Hero (big blind) folded on the Flop 
+Seat 5: Player4 (button) showed [9h 8h] and lost with a straight, Six to Ten
+Seat 6: Player5 (small blind) folded before Flop 
+Seat 7: Player6 (big blind) folded before Flop 
+Seat 8: Player7 folded before Flop (didn't bet)

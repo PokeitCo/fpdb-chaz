@@ -19,6 +19,8 @@ def test_identifies_gg_cash_hands():
         u"Poker Hand #RC58843003: Omaha Pot Limit ($0.01/$0.02) - 2021/04/12 07:43:21",
         u"Poker Hand #OM102163: PLO-5 ($2/$5) - 2021/04/03 00:00:47",
         u"Poker Hand #1171217378123557259: ShortDeck No Limit ($100) - 2021/04/01 11:44:46",
+        u"Poker Hand #ring_920724575: NLH No Limit ($1/$2) - 2025/06/06 19:31:18",
+        u"Poker Hand #tour_321942168: Tournament #2270713, NLH No Limit - Level36(25,000/50,000) - 2025/08/25 03:53:21",
     ):
         assert re_Identify.search(header), header
 

@@ -26,6 +26,9 @@ _ = L10n.get_translation()
 import sys
 from HandHistoryConverter import *
 from decimal_wrapper import Decimal
+import ForumText
+import GeneratedIds
+import PokerStarsSkins
 import PokerStarsTranslate
 
 # PokerStars HH Format
@@ -134,7 +137,7 @@ class PokerStars(HandHistoryConverter):
 
     # Static regexes
     re_GameInfo     = re.compile(u"""
-          (?P<SITE>PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker)(?P<TITLE>\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#(?P<HID>[0-9]+):\s+
+          (?P<SITE>PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker|TigerGaming|SportsBetting|""" + PokerStarsSkins.NAMES + u"|" + ForumText.NAMES + u""")(?P<TITLE>\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#(?P<HID>[0-9]+):\s+
           (\{.*\}\s+)?((?P<TOUR>((Zoom|Rush)\s)?(Tournament|TOURNAMENT))(\s\(.+?\))?\s?\#   # open paren of tournament info; SwCPoker: 'Tournament (Name)#N'
           (?P<TOURNO>\d+),\s(Table\s\#(?P<HIVETABLE>\d+),\s)?
           # here's how I plan to use LS
@@ -149,7 +152,7 @@ class PokerStars(HandHistoryConverter):
           (Anonymous\s)?                # IgnitionCasino anonymous tables
           (-\s)?
           (?P<SHOOTOUT>Match.*,\s)?
-          ((Level|LEVEL)\s((?P<LEVEL>[IVXLC\d]+)\s)?)?
+          ((Level|LEVEL)\s+((?P<LEVEL>[IVXLC\d]+)\s)?)?
           \(?                            # open paren of the stakes
           (?P<CURRENCY>%(LS)s|)?
           (ante\s\d+,\s)?
@@ -179,8 +182,8 @@ class PokerStars(HandHistoryConverter):
           (Seat\s\#(?P<BUTTON>\d+)\sis\sthe\sbutton)?""",
           re.MULTILINE|re.VERBOSE)
 
-    re_Identify     = re.compile(u'((PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker)(\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#\d+:|' + PokerStarsTranslate.IDENTIFY + u')')
-    re_SplitHands   = re.compile('(?:\s?\n){2,}')
+    re_Identify     = re.compile(u'((PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker|TigerGaming|SportsBetting)(\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#\d+:|' + PokerStarsSkins.IDENTIFY + u'|' + PokerStarsTranslate.IDENTIFY + u'|' + ForumText.IDENTIFY + u')')
+    re_SplitHands   = re.compile('(?:\s?\n){2,}|\n(?=BetRivers\sPoker\sHand\s\#)')
     re_TailSplitHands   = re.compile('(\n\n\n+)')
     re_Button       = re.compile('Seat #(?P<BUTTON>\d+) is the button', re.MULTILINE)
     re_Board        = re.compile(r"\[(?P<CARDS>.+)\]")
@@ -282,6 +285,12 @@ class PokerStars(HandHistoryConverter):
                 ["tour", "draw", "nl"],
                 ]
 
+    def readFile(self):
+        read = HandHistoryConverter.readFile(self)
+        if self.obs.lstrip(u'\ufeff').startswith(GeneratedIds.FORUM):
+            self.obs = self.whole_file = ForumText.toStars(self.obs)
+        return read
+
     def processHand(self, handText):
         if self.isPartial(handText):
             raise FpdbHandPartial(_("Could not identify as a %s hand") % self.sitename)
@@ -290,7 +299,7 @@ class PokerStars(HandHistoryConverter):
         except PokerStarsTranslate.UnknownPhrase, e:
             log.error(_("PokerStarsToFpdb.processHand: line not translated: '%s'") % e)
             raise FpdbParseError
-        return HandHistoryConverter.processHand(self, handText)
+        return HandHistoryConverter.processHand(self, PokerStarsSkins.toStars(handText))
 
     def determineGameType(self, handText):
         info = {}
@@ -355,7 +364,7 @@ class PokerStars(HandHistoryConverter):
             elif mg['SITE'] in ('PokerBros', 'PokerBROS'):
                 self.sitename = 'PokerBros'
                 self.siteId = 29
-            elif mg['SITE'] == 'Chico':
+            elif mg['SITE'] in ('Chico', 'SportsBetting', 'TigerGaming'):
                 # Chico is BetOnline's network (BetOnline, SportsBetting.ag, Tiger Gaming)
                 self.sitename = 'BetOnline'
                 self.siteId = 19
@@ -375,6 +384,12 @@ class PokerStars(HandHistoryConverter):
                 # Seals With Clubs' current client writes Stars-format HHs
                 self.sitename = 'SealsWithClubs'
                 self.siteId = 23
+            elif mg['SITE'] in PokerStarsSkins.SITES:
+                (self.sitename, self.siteId) = PokerStarsSkins.SITES[mg['SITE']]
+                if mg['SITE'] == 'BetPlay':
+                    info['currency'] = 'COP'
+            elif mg['SITE'] in ForumText.BY_NAME:
+                (self.sitename, self.siteId) = ForumText.BY_NAME[mg['SITE']]
             # Sisal moved its players onto the PokerStars.it network (Dec 2024) and writes
             # exact PokerStars-format HHs, so it imports as PokerStars.
 
@@ -486,7 +501,7 @@ class PokerStars(HandHistoryConverter):
                             log.error(_("PokerStarsToFpdb.readHandInfo: Failed to detect currency.") + " Hand ID: %s: '%s'" % (hand.handid, info[key]))
                             raise FpdbParseError
 
-                        info['BIAMT'] = info['BIAMT'].strip(u'$€£FPPSC₹')
+                        info['BIAMT'] = info['BIAMT'].strip(u'$€£¥FPPSC₹')
 
                         if hand.buyinCurrency!="PSFP":
                             if info['BOUNTY'] != None:
@@ -494,13 +509,13 @@ class PokerStars(HandHistoryConverter):
                                 tmp = info['BOUNTY']
                                 info['BOUNTY'] = info['BIRAKE']
                                 info['BIRAKE'] = tmp
-                                info['BOUNTY'] = info['BOUNTY'].strip(u'$€£₹') # Strip here where it isn't 'None'
+                                info['BOUNTY'] = info['BOUNTY'].strip(u'$€£¥₹') # Strip here where it isn't 'None'
                                 hand.koBounty = int(100*Decimal(info['BOUNTY']))
                                 hand.isKO = True
                             else:
                                 hand.isKO = False
 
-                            info['BIRAKE'] = info['BIRAKE'].strip(u'$€£₹')
+                            info['BIRAKE'] = info['BIRAKE'].strip(u'$€£¥₹')
 
                             hand.buyin = int(100*Decimal(info['BIAMT'])) + hand.koBounty
                             hand.fee = int(100*Decimal(info['BIRAKE']))

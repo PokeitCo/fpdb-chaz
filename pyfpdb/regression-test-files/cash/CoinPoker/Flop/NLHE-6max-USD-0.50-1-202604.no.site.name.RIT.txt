@@ -1,0 +1,53 @@
+Hand #2000000004: NLH (₮0.50/₮1/₮0.16) 2026/04/20 16:08:37 -05
+Table '200911' 6-max Seat #5 is the button
+Seat 1: Hero (₮100 in chips)
+Seat 3: Player1 (₮104.51 in chips)
+Seat 4: Player2 (₮119.69 in chips)
+Seat 5: Player3 (₮100 in chips)
+Seat 6: Player4 (₮232.57 in chips)
+Hero: posts ante ₮0.16
+Player1: posts ante ₮0.16
+Player2: posts ante ₮0.16
+Player3: posts ante ₮0.16
+Player4: posts ante ₮0.16
+Hero: posts big blind ₮1
+Player4: posts small blind ₮0.50
+*** HOLE CARDS ***
+Dealt to Hero [5h 2c]
+Dealt to Player1
+Dealt to Player2
+Dealt to Player3
+Dealt to Player4
+Player1: raises ₮1 to ₮2
+Player2: folds
+Player3: raises ₮5 to ₮7
+Player4: calls ₮6.50
+Hero: folds
+Player1: raises ₮20 to ₮27
+Player3: calls ₮20
+Player4: calls ₮20
+*** FIRST FLOP *** [Jd 8d 6d]
+Player4: checks
+Player1: bets ₮16.56
+Player3: calls ₮16.56
+Player4: folds
+*** FIRST TURN *** [Jd 8d 6d] [Kc]
+Player1: ALLIN ₮60.79
+Player3: ALLIN ₮56.28
+Player1: RETURN ₮4.51
+*** FIRST RIVER *** [Jd 8d 6d Kc] [Qs]
+*** SECOND RIVER *** [Jd 8d 6d Kc] [8h]
+*** FIRST SHOWDOWN ***
+Player1: shows [As Ts] (Straight)
+Player1 collected ₮111.69 from pot
+Player3: shows [Kh Qd] (Two Pair)
+*** SECOND SHOWDOWN ***
+Player3: shows [Kh Qd] (Two Pair)
+Player3 collected ₮111.69 from pot
+Player1: shows [As Ts] (Straight)
+*** SUMMARY ***
+Total pot ₮228.48 | Rake ₮5 | Splash Fee ₮0.10
+Hand was run two times
+FIRST Board [ Jd 8d 6d Kc Qs ]
+SECOND Board [ Jd 8d 6d Kc 8h ]
+Game ended: 2026/04/20 16:10:44 -05

@@ -1,0 +1,51 @@
+Unibet Hand #2000000003 - 2.50/5.00 - Pot Limit Omaha - UTC 08:47:10 2026/08/20
+Table "90000003" 6-max
+*** Seated players ***
+Seat 1: Player1 (€891.69)
+Seat 2: Player2 (€744.07)
+Seat 3: Player3 (€549.26)
+Seat 4: Hero[Unibet_0000000000000000] (€1607)
+Seat 5: Player4 (€533.78)
+Seat 6: Player5 (€537.38)
+*** Blinds and button ***
+Player5 has the button
+Player1 posts small blind €2.50
+Player2 posts big blind €5
+*** Hole cards ***
+Dealt in Player1
+Dealt in Player2
+Dealt in Player3
+Dealt to Hero[Unibet_0000000000000000] [6s 7c 8c Ac]
+Dealt in Player4
+Dealt in Player5
+*** Preflop ***
+Player3 folds
+Hero[Unibet_0000000000000000] raises €17.50 to €17.50
+Player4 raises €60 to €60
+Player5 calls €60
+Player1 folds
+Player2 folds
+Player5 is reconnected
+Hero[Unibet_0000000000000000] calls €42.50
+*** Flop *** [As Ad 6h]
+Hero[Unibet_0000000000000000] checks
+Player4 bets €51.38
+Player5 folds
+Player5 is reconnected
+Hero[Unibet_0000000000000000] raises €125 to €125
+Player4 calls €73.62
+*** Turn *** [As Ad 6h] [7d]
+Hero[Unibet_0000000000000000] bets €143.06
+Player4 calls €143.06
+*** River *** [As Ad 6h] [7d] [2c]
+Hero[Unibet_0000000000000000] bets €719.62
+Player4 folds
+Uncalled bet returned to Hero[Unibet_0000000000000000]: €719.62
+Hero[Unibet_0000000000000000] wins €719.62
+*** Summary ***
+Total pot €723.62 Rake €4
+Seat 1: Player1: bet €2.50 and won €0, net result: €-2.50
+Seat 2: Player2: bet €5 and won €0, net result: €-5
+Seat 4: Hero[Unibet_0000000000000000]: bet €1047.68 and won €1439.24, net result: €391.56
+Seat 5: Player4: bet €328.06 and won €0, net result: €-328.06
+Seat 6: Player5: bet €60 and won €0, net result: €-60

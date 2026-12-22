@@ -1,0 +1,52 @@
+Game #2000000004: Hold'em No Limit (€0,01/€0,02) - 2023-12-26T12:21:17
+AAMS - Session ID N000000000000400 : Table ID: 90000004
+Table 'Sodio 5max - NLH 3' 5-max Seat #4 is the button
+Seat 1: Player1 (€0,83 in chips)
+Seat 2: Player2 (€0,20 in chips)
+Seat 3: Player3 (€0,36 in chips)
+Seat 4: Hero (€3,50 in chips)
+Seat 5: Player4 (€3,52 in chips)
+Player4: posts small blind €0,01
+Player1: posts big blind €0,02
+*** HOLECARDS ***
+Dealt to Hero [Qh, 7h]
+Player2: calls €0,02
+Player3: calls €0,02
+Hero: raises €0,14
+Player4: calls €0,13
+Player1: folds
+Player2: calls €0,12
+Player3: calls €0,12
+*** FLOP ***
+[Qd, As, 7s]
+Player4: checks
+Player2: bets €0,06 and is all-in
+Player3: calls €0,06
+Hero: raises €0,30
+Player4: calls €0,30
+Player3: raises €0,16 and is all-in
+*** TURN ***
+[Qd, As, 7s][Tc]
+Player4: checks
+Hero: bets €1,37
+Player4: calls €1,37
+*** RIVER ***
+[Qd, As, 7s, Tc][6c]
+Player4: checks
+Hero: bets €1,69 and is all-in
+Player4: calls €1,69
+*** SHOWDOWN ***
+Player1: shows [] (High Card, Ace)
+Player2: shows [3c, Ac] (A Pair, Aces)
+Player3: shows [Qc, 9c] (A Pair, Queens)
+Hero: shows [Qh, 7h] (Two Pairs, Queens and Sevens)
+Hero: collected (€7,09) from pot
+Player4: shows [Ah, Jh] (A Pair, Aces)
+*** SUMMARY ***
+Total pot €7,58 | Rake €0,49
+Board [Qd, As, 7s, Tc, 6c]
+Seat 1 (Participation ID: N000000000000401): Player1 (€0,81) (big blind) folded
+Seat 2 (Participation ID: N000000000000402): Player2 (€0)  showed [3c, Ac] and lost with A Pair, Aces
+Seat 3 (Participation ID: N000000000000403): Player3 (€0)  showed [Qc, 9c] and lost with A Pair, Queens
+Seat 4 (Participation ID: N000000000000404): Hero (€7,09) (dealer) showed [Qh, 7h] and won (€7,09) with Two Pairs, Queens and Sevens
+Seat 5 (Participation ID: N000000000000405): Player4 (€0,02) (small blind) showed [Ah, Jh] and lost with A Pair, Aces

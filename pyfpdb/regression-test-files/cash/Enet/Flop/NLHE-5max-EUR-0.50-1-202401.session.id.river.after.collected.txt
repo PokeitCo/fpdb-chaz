@@ -1,0 +1,44 @@
+Game #2000000003: Hold'em No Limit (€0,50/€1) - 2024-01-23T18:32:16
+ADM - Session ID N000000000000300 : Table ID: 90000003
+Table 'Carbonio 5max -- NLH 2' 5-max Seat #2 is the button
+Seat 1: Player1 (€135,34 in chips)
+Seat 2: Hero (€100,83 in chips)
+Seat 4: Player2 (€154,83 in chips)
+Seat 5: Player3 (€112,47 in chips)
+Player2: posts small blind €0,50
+Player3: posts big blind €1
+*** HOLECARDS ***
+Dealt to Hero [8c, Jd]
+Player1: folds
+Hero: raises €2
+Player2: folds
+Player3: calls €1
+*** FLOP ***
+[4c, Qs, Td]
+Player3: checks
+Hero: checks
+*** TURN ***
+[4c, Qs, Td][9s]
+Player3: bets €2,13
+Hero: raises €18,52
+Player3: raises €53,43
+Hero: raises €74,08
+Player3: raises €54,91 and is all-in
+Hero: calls €6,23 and is all-in
+Uncalled bet (€11,64) returned to Player3
+Player3 collected (€198,41) from pot
+*** RIVER ***
+[4c, Qs, Td, 9s][Qc]
+*** SHOWDOWN ***
+Player1: shows [] (A Pair, Queens)
+Hero: shows [8c, Jd] (Straight, Queens high)
+Player2: shows [] (A Pair, Queens)
+Player3: shows [Kd, Jc] (Straight, Kings high)
+Player3: collected (€198,41) from pot
+*** SUMMARY ***
+Total pot €202,16 | Rake €3,75
+Board [4c, Qs, Td, 9s, Qc]
+Seat 1 (Participation ID: N000000000000301): Player1 (€135,34)  folded
+Seat 2 (Participation ID: N000000000000302): Hero (€0) (dealer) showed [8c, Jd] and lost with Straight, Queens high
+Seat 4 (Participation ID: N000000000000303): Player2 (€154,33) (small blind) folded
+Seat 5 (Participation ID: N000000000000304): Player3 (€210,05) (big blind) showed [Kd, Jc] and won (€198,41) with Straight, Kings high
