@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """Stars-format hand histories written by other sites.
 
-Sisal, Chico, Betfair, RedDragon, IgnitionCasino, SwCPoker and PokerBROS write hand
-histories in PokerStars format with their own name in place of 'PokerStars'.
+Sisal, Snai, Chico, Betfair, RedDragon, IgnitionCasino, SwCPoker and PokerBROS write
+hand histories in PokerStars format with their own name in place of 'PokerStars'.
 PokerStarsToFpdb must recognise them, read the game type, and file them under
 the right site. The headers below are the first lines of the anonymised
 regression files added with this change.
@@ -17,7 +17,7 @@ import PokerStarsToFpdb
 config = Configuration.Config(file="HUD_config.test.xml")
 
 # (header, expected game info, expected sitename, expected siteId)
-# siteId 2 is PokerStars: Sisal joined the PokerStars.it player pool, so it imports as PokerStars.
+# siteId 2 is PokerStars: Sisal and Snai joined the PokerStars.it player pool, so they import as PokerStars.
 # RedDragon is a separate room (own player pool), so it gets its own site, 32.
 # Chico is BetOnline's network, so it files under BetOnline (19) like 'BetOnline Hand #'.
 CASES = (
@@ -63,6 +63,13 @@ def _check(header, expected, sitename, siteId):
 
 def test_sisal():
     _check(*CASES[0])
+
+
+def test_snai():
+    _check(u"Snai Hand #263072357050: Tournament #4055716828, \u20ac18+\u20ac9+\u20ac3 EUR Hold'em No Limit - Level IX (80/160) [ADM ID: M66F31294015F0TH] - 2026/12/21 20:12:30 CET [2026/12/21 14:12:30 ET]\n"
+           u"Table '4055716828 22' 8-max Seat #6 is the button",
+           {'type': 'tour', 'base': 'hold', 'category': 'holdem', 'limitType': 'nl', 'sb': '80', 'bb': '160', 'currency': 'T$'},
+           'PokerStars', 2)
 
 
 def test_reddragon():

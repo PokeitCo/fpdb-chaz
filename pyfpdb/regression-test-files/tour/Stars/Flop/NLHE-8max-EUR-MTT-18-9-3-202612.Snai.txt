@@ -1,0 +1,55 @@
+Snai Hand #263072357050: Tournament #4055716828, €18+€9+€3 EUR Hold'em No Limit - Level IX (80/160) [ADM ID: M66F31294015F0TH] - 2026/12/21 20:12:30 CET [2026/12/21 14:12:30 ET]
+Table '4055716828 22' 8-max Seat #6 is the button
+Seat 1: Player1 (6261 in chips)
+Seat 2: Player2 (3411 in chips)
+Seat 3: Player3 (1710 in chips)
+Seat 4: Hero (9566 in chips)
+Seat 5: Player5 (7497 in chips)
+Seat 6: Player6 (12822 in chips)
+Seat 7: Player7 (4972 in chips)
+Seat 8: Player8 (5742 in chips)
+Player1: posts the ante 24
+Player2: posts the ante 24
+Player3: posts the ante 24
+Hero: posts the ante 24
+Player5: posts the ante 24
+Player6: posts the ante 24
+Player7: posts the ante 24
+Player8: posts the ante 24
+Player7: posts small blind 80
+Player8: posts big blind 160
+*** HOLE CARDS ***
+Dealt to Hero [5c 6c]
+Player1: folds
+Player2: folds
+Player3: folds
+Hero: raises 160 to 320
+Player5: folds
+Player6: raises 720 to 1040
+Player7: folds
+Player8: folds
+Hero: calls 720
+*** FLOP *** [5h 8c 7d]
+Hero: bets 669
+Player6: calls 669
+*** TURN *** [5h 8c 7d] [Td]
+Hero: bets 2240
+Player6: calls 2240
+*** RIVER *** [5h 8c 7d Td] [Ks]
+Hero: checks
+Player6: checks
+*** SHOW DOWN ***
+Hero: shows [5c 6c] (a pair of Fives)
+Player6: shows [4d Kd] (a pair of Kings)
+Player6 collected 8330 from pot
+*** SUMMARY ***
+Total pot 8330 | Rake 0
+Board [5h 8c 7d Td Ks]
+Seat 1: Player1 folded before Flop (didn't bet)
+Seat 2: Player2 folded before Flop (didn't bet)
+Seat 3: Player3 folded before Flop (didn't bet)
+Seat 4: Hero showed [5c 6c] and lost with a pair of Fives
+Seat 5: Player5 folded before Flop (didn't bet)
+Seat 6: Player6 (button) showed [4d Kd] and won (8330) with a pair of Kings
+Seat 7: Player7 (small blind) folded before Flop
+Seat 8: Player8 (big blind) folded before Flop

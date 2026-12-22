@@ -137,7 +137,7 @@ class PokerStars(HandHistoryConverter):
 
     # Static regexes
     re_GameInfo     = re.compile(u"""
-          (?P<SITE>PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker|TigerGaming|SportsBetting|""" + PokerStarsSkins.NAMES + u"|" + ForumText.NAMES + u""")(?P<TITLE>\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#(?P<HID>[0-9]+):\s+
+          (?P<SITE>PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Snai|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker|TigerGaming|SportsBetting|""" + PokerStarsSkins.NAMES + u"|" + ForumText.NAMES + u""")(?P<TITLE>\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#(?P<HID>[0-9]+):\s+
           (\{.*\}\s+)?((?P<TOUR>((Zoom|Rush)\s)?(Tournament|TOURNAMENT))(\s\(.+?\))?\s?\#   # open paren of tournament info; SwCPoker: 'Tournament (Name)#N'
           (?P<TOURNO>\d+),\s(Table\s\#(?P<HIVETABLE>\d+),\s)?
           # here's how I plan to use LS
@@ -182,7 +182,7 @@ class PokerStars(HandHistoryConverter):
           (Seat\s\#(?P<BUTTON>\d+)\sis\sthe\sbutton)?""",
           re.MULTILINE|re.VERBOSE)
 
-    re_Identify     = re.compile(u'((PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker|TigerGaming|SportsBetting)(\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#\d+:|' + PokerStarsSkins.IDENTIFY + u'|' + PokerStarsTranslate.IDENTIFY + u'|' + ForumText.IDENTIFY + u')')
+    re_Identify     = re.compile(u'((PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Snai|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker|TigerGaming|SportsBetting)(\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#\d+:|' + PokerStarsSkins.IDENTIFY + u'|' + PokerStarsTranslate.IDENTIFY + u'|' + ForumText.IDENTIFY + u')')
     re_SplitHands   = re.compile('(?:\s?\n){2,}|\n(?=BetRivers\sPoker\sHand\s\#)')
     re_TailSplitHands   = re.compile('(\n\n\n+)')
     re_Button       = re.compile('Seat #(?P<BUTTON>\d+) is the button', re.MULTILINE)
@@ -390,8 +390,8 @@ class PokerStars(HandHistoryConverter):
                     info['currency'] = 'COP'
             elif mg['SITE'] in ForumText.BY_NAME:
                 (self.sitename, self.siteId) = ForumText.BY_NAME[mg['SITE']]
-            # Sisal moved its players onto the PokerStars.it network (Dec 2024) and writes
-            # exact PokerStars-format HHs, so it imports as PokerStars.
+            # Sisal (Dec 2024) and Snai (2026) moved their players onto the PokerStars.it network and write
+            # exact PokerStars-format HHs, so they import as PokerStars.
 
         if 'TOURNO' in mg and mg['TOURNO'] is None:
             info['type'] = 'ring'

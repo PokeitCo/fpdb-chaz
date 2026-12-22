@@ -36,6 +36,8 @@ HEADERS = (
      "PokerStars Hand #200000020012: Tournament #3900000113, €1.50+€3.00+€0.50 EUR Hold'em No Limit - Level X (1000/2000) - 2025/09/27 21:27:18 CET [2025/09/27 15:27:18 ET]"),
     ("Mano Sisal n° 200000020014:  Torneo #3900000115, €60+€30+€10 EUR Hold'em No Limit - Livello XIV (500/1000) [ID ADM: M000000000000] - 27/06/2025 23:54:45 CET [27/06/2025 17:54:45 ET]",
      "Sisal Hand #200000020014: Tournament #3900000115, €60+€30+€10 EUR Hold'em No Limit - Level XIV (500/1000) [ADM ID: M000000000000] - 2025/06/27 23:54:45 CET [2025/06/27 17:54:45 ET]"),
+    ("Mano Snai n° 261560077612: Torneo #4018414245, €1.80+€0.20 EUR Hold'em No Limit - Livello II (20/40) [ID ADM: M665F127D6607ECA] - 27/07/2026 11:53:51 UTC [27/07/2026 7:53:51 ET]",
+     "Snai Hand #261560077612: Tournament #4018414245, €1.80+€0.20 EUR Hold'em No Limit - Level II (20/40) [ADM ID: M665F127D6607ECA] - 2026/07/27 11:53:51 UTC [2026/07/27 7:53:51 ET]"),
     ("PokerStars Zoom Hand Nr. 200000020016:  Hold'em No Limit ($0.01/$0.02) - 05.01.2024 4:00:22 MEZ [04.01.2024 22:00:22 ET]",
      "PokerStars Zoom Hand #200000020016: Hold'em No Limit ($0.01/$0.02) - 2024/01/05 4:00:22 CET [2024/01/04 22:00:22 ET]"),
 )
