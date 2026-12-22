@@ -58,6 +58,7 @@ class PartyPoker(HandHistoryConverter):
                   "Double Hold'em" : ('hold','2_holdem'),
                    "Double Holdem" : ('hold','2_holdem'),
                       "Short Deck" : ('hold','6_holdem'),
+         "ShortDeck Texas Holdem" : ('hold','6_holdem'),
             }
 
     Lim_Blinds = {      '0.04': ('0.01', '0.02'),    '0.08': ('0.02', '0.04'),
@@ -120,7 +121,8 @@ class PartyPoker(HandHistoryConverter):
              ((?P<CASHBI>[%(NUM)s]+)\s*(?:%(LEGAL_ISO)s)?\s*)(?P<FAST2>fastforward\s)?(?P<LIMIT2>(NL|PL|FL|))?\s*
             )
             (Tourney\s*)?
-            (?P<GAME>(Texas\sHold\'?em|Hold\'?em|Omaha\sHi-Lo|Omaha\sHi/Lo|Omaha(\sHi)?|7\sCard\sStud\sHi-Lo|7\sCard\sStud\sHi/Lo|7\sCard\sStud|Double\sHold\'?em|Short\sDeck))\s*
+            (?P<GAME>(Texas\sHold\'?em|Hold\'?em|Omaha\sHi-Lo|Omaha\sHi/Lo|Omaha(\sHi)?|7\sCard\sStud\sHi-Lo|7\sCard\sStud\sHi/Lo|7\sCard\sStud|Double\sHold\'?em|Short\sDeck|ShortDeck\sTexas\sHoldem))\s*
+            ((?P<LIMIT4>NL)\s*)?                      # Mac client: '$0.25 USD Short Deck NL'
             (Game\sTable\s*)?
             (
              (\((?P<LIMIT>(NL|PL|FL|Limit|))\)\s*)?
@@ -236,7 +238,7 @@ class PartyPoker(HandHistoryConverter):
                 r"%(PLYR)s posts big blind \+ dead [%(BRAX)s]?%(CUR_SYM)s?(?P<BBNDEAD>[.,0-9]+)\s*%(CUR_SYM)s?[%(BRAX)s]?\.?\s*$" %  subst,
                 re.MULTILINE)
             self.re_PostBUB = re.compile(
-                r"%(PLYR)s posts button blind  ?[%(BRAX)s]?%(CUR_SYM)s?(?P<BUB>[.,0-9]+)\s*%(CUR)s?[%(BRAX)s]?\.?\s*$" %  subst,
+                r"%(PLYR)s [Pp]osts button (?:blind|ante)  ?[%(BRAX)s]?\s?%(CUR_SYM)s?(?P<BUB>[.,0-9]+)\s*(%(CUR)s)?\s?[%(BRAX)s]?\.?\s*$" %  subst,
                 re.MULTILINE)
             self.re_Antes = re.compile(
                 r"%(PLYR)s posts ante( of)? [%(BRAX)s]?%(CUR_SYM)s?(?P<ANTE>[.,0-9]+)\s*(%(CUR)s)?[%(BRAX)s]?\.?\s*$" %  subst,
@@ -332,17 +334,24 @@ class PartyPoker(HandHistoryConverter):
             info['limitType'] = self.limits[mg['LIMIT2']]
         if 'LIMIT3' in mg and mg['LIMIT3'] != None:
             info['limitType'] = self.limits[mg['LIMIT3']]
+        if 'LIMIT4' in mg and mg['LIMIT4'] != None:
+            info['limitType'] = self.limits[mg['LIMIT4']]
         if 'FAST2' in mg and mg['FAST2'] != None:
             info['fast'] = True
         elif 'FAST3' in mg and mg['FAST3'] != None:
             info['fast'] = True
         else:
             info['fast'] = False
-        if mg['LIMIT'] == None and mg['LIMIT2'] == None and mg['LIMIT3'] == None:
+        if mg['LIMIT'] == None and mg['LIMIT2'] == None and mg['LIMIT3'] == None and mg.get('LIMIT4') == None:
             info['limitType'] = 'fl'
         if 'GAME' in mg:
             (info['base'], info['category']) = self.games[mg['GAME']]
-        if 'CASHBI' in mg and mg['CASHBI'] != None:
+        if 'CASHBI' in mg and mg['CASHBI'] != None and info['category'] == '6_holdem':
+            # Mac client: the header has the ante, not the buyin
+            info['sb'] = '0'
+            info['bb'] = self.clearMoneyString(mg['CASHBI'])
+            info['buyinType'] = 'regular'
+        elif 'CASHBI' in mg and mg['CASHBI'] != None:
             # The summary is using buyin rather then listing the blinds
             # Only with NL games?
             mg['CASHBI'] = self.clearMoneyString(mg['CASHBI'])

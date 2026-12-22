@@ -54,6 +54,8 @@ class Winning(HandHistoryConverter):
     games1 = {# base, category
         "Hold'em" : ('hold','holdem'),
         "Six Plus Hold'em" : ('hold','6_holdem'),
+        "Short Deck Hold'em" : ('hold','6_holdem'),
+        "6+ Hold'em" : ('hold','6_holdem'),
         'Omaha' : ('hold','omahahi'),
         'Omaha HiLow' : ('hold','omahahilo'),
         'Seven Cards Stud' : ('stud','studhi'),
@@ -142,7 +144,7 @@ class Winning(HandHistoryConverter):
         Game\sID:\s(?P<HID>\d+)\s
         (?P<SB>[%(NUM)s]+)/(?P<BB>[%(NUM)s]+)\s
         (?P<TABLE>.+?)?\s
-        \((?P<GAME>(Six\sPlus\s)?Hold\'em|Omaha|Omaha\sHiLow|Seven\sCards\sStud|Seven\sCards\sStud\sHiLow)\)
+        \((?P<GAME>((Six\sPlus|Short\sDeck|6\+)\s)?Hold\'em|Omaha|Omaha\sHiLow|Seven\sCards\sStud|Seven\sCards\sStud\sHiLow)\)
         (\s(?P<MAX>\d+\-max))?$
         """ % substitutions, 
         re.MULTILINE|re.VERBOSE
