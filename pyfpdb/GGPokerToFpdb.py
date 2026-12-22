@@ -563,8 +563,14 @@ class GGPoker(HandHistoryConverter):
                 straddles[a.group('PNAME')] = self.clearMoneyString(a.group('STRADDLE'))
             elif Decimal(straddles[a.group('PNAME')]) < Decimal(self.clearMoneyString(a.group('STRADDLE'))):
                 straddles[a.group('PNAME')] = self.clearMoneyString(a.group('STRADDLE'))
+        # A straddle is written as the total: it includes the button blind or small
+        # blind the same player already posted. (A big blind is left out below.)
+        blinds = dict((a.group('PNAME'), a.group('BUB')) for a in self.re_PostBUB.finditer(hand.handText))
+        blinds.update([(a.group('PNAME'), a.group('SB')) for a in self.re_PostSB.finditer(hand.handText)][:1])
         for p, amount in straddles.iteritems():
-            hand.addBlind(p, 'straddle', amount)
+            posted = Decimal(self.clearMoneyString(blinds.get(p, '0')))
+            hand.addBlind(p, 'straddle', str(Decimal(amount) - posted))
+            hand.lastBet['PREFLOP'] = max(hand.lastBet.get('PREFLOP') or 0, Decimal(amount))
         for a in self.re_PostBB.finditer(hand.handText):
             if straddles.get(a.group('PNAME')) is None:
                 hand.addBlind(a.group('PNAME'), 'big blind', self.clearMoneyString(a.group('BB')))
