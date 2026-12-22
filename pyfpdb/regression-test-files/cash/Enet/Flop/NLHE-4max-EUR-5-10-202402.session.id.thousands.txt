@@ -1,0 +1,43 @@
+Game #2000000002: Hold'em No Limit (€5/€10) - 2024-02-17T22:49:31
+AAMS - Session ID N000000000000200 : Table ID: 90000002
+Table 'Uranio 4max -- NLH 5' 4-max Seat #2 is the button
+Seat 1: Player1 (€751,29 in chips)
+Seat 2: Player2 (€966,43 in chips)
+Seat 3: Hero (€775,31 in chips)
+Seat 4: Player3 (€1.996,99 in chips)
+Hero: posts small blind €5
+Player3: posts big blind €10
+*** HOLECARDS ***
+Dealt to Hero [Qh, Kh]
+Player1: folds
+Player2: folds
+Hero: raises €25
+Player3: raises €80
+Hero: calls €60
+*** FLOP ***
+[Js, Qs, 4d]
+Hero: checks
+Player3: bets €57,40
+Hero: calls €57,40
+*** TURN ***
+[Js, Qs, 4d][6c]
+Hero: checks
+Player3: checks
+*** RIVER ***
+[Js, Qs, 4d, 6c][6d]
+Hero: bets €216,60
+Player3: calls €216,60
+Player3: mucked
+*** SHOWDOWN ***
+Player1: shows [] (A Pair, Sixes)
+Player2: shows [] (A Pair, Sixes)
+Hero: shows [Qh, Kh] (Two Pairs, Queens and Sixes)
+Hero: collected (€722) from pot
+Player3: mucks hand
+*** SUMMARY ***
+Total pot €728 | Rake €6
+Board [Js, Qs, 4d, 6c, 6d]
+Seat 1 (Participation ID: N000000000000201): Player1 (€751,29)  folded
+Seat 2 (Participation ID: N000000000000202): Player2 (€966,43) (dealer) folded
+Seat 3 (Participation ID: N000000000000203): Hero (€1.133,31) (small blind) showed [Qh, Kh] and won (€722) with Two Pairs, Queens and Sixes
+Seat 4 (Participation ID: N000000000000204): Player3 (€1.632,99) (big blind) lost

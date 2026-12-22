@@ -109,7 +109,7 @@ class Enet(HandHistoryConverter):
           (Seat\s\#(?P<BUTTON>\d+)\sis\sthe\sbutton)?""", 
           re.MULTILINE|re.VERBOSE)
 
-    re_Identify     = re.compile(u'^Game\s\#\d+:\s[OH]')
+    re_Identify     = re.compile(u'^Game\s\#\d+:\s([OH]|Tournament\s\#\d+,\s\S+\s(Hold\'em|Omaha)\s\()')
     re_SplitHands   = re.compile('\n\n+')
     re_TailSplitHands   = re.compile('(\n\n+)')
     re_Button       = re.compile('Seat #(?P<BUTTON>\d+) is the button', re.MULTILINE)
@@ -141,6 +141,66 @@ class Enet(HandHistoryConverter):
 
     def compilePlayerRegexs(self,  hand):
         pass
+
+    # The layout since 2023:
+    #   Game #2024083900: Hold'em No Limit (€0,50/€1) - 2024-01-23T18:32:16
+    #   AAMS - Session ID M5DD7303AFD0E7UP : Table ID: 55539176
+    #   Table 'Carbonio 5max -- NLH 2' 5-max Seat #2 is the button
+    # and for tournaments:
+    #   Game #2086718677: Hold'em (125/250) - 2024-07-24T22:22:33
+    #   AAMS - Session ID M5E8D1212CACA2FWN/A
+    #   Tournament ID 32590084
+    #   Table 'MONTE HOOD P-KO 500€ Grt [N] 4 - No Limit' 9-max Buyin €2,40+€0,70 Seat #6 is the button
+    re_NewHeader     = re.compile(u"^\s*(?P<HID>Game #\d+: )(?P<GAME>Hold'em|Omaha)(?: (?P<LIMIT>No Limit|Pot Limit|Limit))? (?P<STAKES>\([^)\n]+\)) - (?P<DATE>\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)[^\n]*\n[A-Z]+ - (?P<SESSION>Session ID)")
+    re_NewTable      = re.compile(u"^Table '(?P<TABLE>.+?)' (?P<MAX>\d+-max )?(?:Buyin (?P<BUYIN>\S+) )?(?P<BUTTON>Seat #\d+ is the button)", re.M)
+    re_NewTourNo     = re.compile(u"^Tournament ID (?P<TOURNO>\d+)", re.M)
+    re_NewStreet     = re.compile(u"^(\*\*\* (?:FLOP|TURN|RIVER) \*\*\*) *\n(?=\[)", re.M)
+    re_NewSummary    = re.compile(u"^(Seat \d+) \(Participation ID: \w+\): (.+?) \([^()]+\) ", re.M)
+    re_NewAllIn      = re.compile(u"^(.+: )(?:raises|goes all-in) (\S+)(?: and is all-in)?[ ]*$", re.M)
+    re_NewEuro       = re.compile(u"\u20ac([\d.]+)(?:,(\d+))?")
+    re_TourTable     = re.compile(u"(?P<NAME>.+?) \[N\] (?P<TABLE>\d+)$")
+
+    def processHand(self, handText):
+        m = self.re_NewHeader.match(handText)
+        if m:
+            handText = self.newToOld(handText, m)
+        return HandHistoryConverter.processHand(self, handText)
+
+    def newToOld(self, handText, m):
+        """Write a hand of the layout since 2023 the way the older ones were."""
+        if handText.count('*** SUMMARY ***') != 1:
+            raise FpdbHandPartial(_("Hand is not cleanly split into pre and post Summary"))
+        text = re.sub(u'\xc2?\xa0', u' ', handText)
+        # 1.996,99 -> 1996.99
+        text = self.re_NewEuro.sub(lambda e: u'\u20ac' + e.group(1).replace(u'.', u'') + (u'.' + e.group(2) if e.group(2) else u''), text)
+        m, table, tour = self.re_NewHeader.match(text), self.re_NewTable.search(text), self.re_NewTourNo.search(text)
+        if not table:
+            log.error(_("EnetToFpdb.newToOld: no table line: '%s'") % handText[0:200])
+            raise FpdbParseError
+        time = datetime.datetime.strptime(m.group('DATE'), '%Y-%m-%dT%H:%M:%S')
+        name, buyin = re.sub(u' +', u' ', table.group('TABLE')), u''
+        if tour:
+            # cash games are in UTC, tournaments in Italian time (seen against the times the hands were sent to us)
+            time = HandHistoryConverter.changeTimezone(time, 'CET', 'UTC')
+            buyin = u'Tournament #%s, %s ' % (tour.group('TOURNO'), table.group('BUYIN') or u'Freeroll')
+        else:
+            name += u' - ' + (m.group('LIMIT') or u'No Limit')
+        text = u"%s%s%s %s - %s\nTable '%s' %s%s\n%s" % (m.group('HID'), buyin, m.group('GAME'), m.group('STAKES'),
+            time.strftime('%H:%M:%S %d.%m.%Y'), name, table.group('MAX') or u'', table.group('BUTTON'), text[table.end():].lstrip())
+        # 'Player: shows [] (A Pair, Sixes)': a player who folded
+        text = re.sub(u'(?m)^.*: shows \\[\\] .*\n', u'', text)
+        # each street on its own line, and cards apart: '*** TURN ***\n[Js, Qs, 4d][6c]'
+        text = self.re_NewStreet.sub(u'\\1 ', text)
+        text = re.sub(u'(?m)^(\\*\\*\\* (?:TURN|RIVER) \\*\\*\\* \\[[^\\]]+)\\]\\[', u'\\1', text)
+        text = re.sub(u'\\[([2-9TJQKA][cdhs](?:, [2-9TJQKA][cdhs])+)', lambda c: c.group(0).replace(u', ', u''), text)
+        # some lines are in Italian
+        text = re.sub(u'(?m)^Distribuite a (?=.+ \\[)', u'Dealt to ', text)
+        text = re.sub(u'(?m)^(.+: )(?:posts|punta) ante (?=\\d)', u'\\1posts the ante ', text)
+        # 'raises' is the amount added, and an all-in raise can be less than the bet
+        text = self.re_NewAllIn.sub(u'\\1goes all-in \\2', text)
+        text = re.sub(u'(?m)^(.+: (?:bets|calls) \\S+) and is all-in', u'\\1', text)
+        text = self.re_NewSummary.sub(u'\\1: \\2 ', text)
+        return text.replace(u'*** SUMMARY ***', u'*** SUMMARY ***\nSession ID', 1)
 
     def readSupportedGames(self):
         return [["ring", "hold", "nl"],
@@ -259,7 +319,10 @@ class Enet(HandHistoryConverter):
             if key == 'LEVEL':
                 hand.level = info[key]
             if key == 'TABLE':
-                if hand.tourNo != None:
+                tour = self.re_TourTable.match(info[key])
+                if hand.tourNo != None and tour:
+                    hand.tourneyName, hand.tablename = tour.group('NAME'), tour.group('TABLE')
+                elif hand.tourNo != None:
                     hand.tablename = re.split(" ", info[key])[1]
                 else:
                     hand.tablename = info[key]
@@ -345,7 +408,7 @@ class Enet(HandHistoryConverter):
                     hand.hero = found.group('PNAME')
                     cards = found.group('NEWCARDS')
                     cards = [cards[i:i+2] for i in range(len(cards)) if i%2==0 and i+2<=len(cards)]
-                    hand.addHoleCards(street, hand.hero, closed=newcards, shown=False, mucked=False, dealt=True)
+                    hand.addHoleCards(street, hand.hero, closed=cards, shown=False, mucked=False, dealt=True)
 
     def readAction(self, hand, street):
         m = self.re_Action.finditer(hand.streets[street])
@@ -379,7 +442,7 @@ class Enet(HandHistoryConverter):
             hand.addShownCards(cards, shows.group('PNAME'))
 
     def readCollectPot(self,hand):
-        hand.adjustCollected = True
+        hand.adjustCollected = 'Session ID' not in hand.handText # the new layout states the right amounts
         for m in self.re_CollectPot.finditer(hand.handText):
             hand.addCollectPot(player=m.group('PNAME'),pot=self.clearMoneyString(m.group('POT')))
         for m in self.re_Rake.finditer(hand.handText):

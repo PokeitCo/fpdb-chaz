@@ -1,0 +1,37 @@
+Game #20000001: Hold'em No Limit (€0,05/€0,10) - 2026-01-01T18:13:43
+AAMS - Session ID N000000000000100 : Table ID: 90000001
+Table 'Litio 5max - NLH 2' 5-max Seat #1 is the button
+Seat 1: Player1 (€10,60 in chips)
+Seat 2: Player2 (€21,34 in chips)
+Seat 3: Hero (€12,13 in chips)
+Seat 5: Player3 (€19,86 in chips)
+Player2: posts small blind €0,05
+Hero: posts big blind €0,10
+*** HOLECARDS ***
+Dealt to Hero [As, Ks]
+Player3: folds
+Player1: folds
+Player2: raises €0,20
+Hero: raises €0,70
+Player2: raises €1,95
+Hero: raises €11,33 and is all-in
+Player2: calls €9,93
+*** FLOP ***
+[Qh, 9c, 3s]
+*** TURN ***
+[Qh, 9c, 3s][8c]
+*** RIVER ***
+[Qh, 9c, 3s, 8c][Ad]
+*** SHOWDOWN ***
+Player1: shows [] (High Card, Ace)
+Player2: shows [Tc, Td] (A Pair, Tens)
+Hero: shows [As, Ks] (A Pair, Aces)
+Hero: collected (€22,81) from pot
+Player3: shows [] (High Card, Ace)
+*** SUMMARY ***
+Total pot €24,26 | Rake €1,45
+Board [Qh, 9c, 3s, 8c, Ad]
+Seat 1 (Participation ID: N000000000000101): Player1 (€10,60) (dealer) folded
+Seat 2 (Participation ID: N000000000000102): Player2 (€9,21) (small blind) showed [Tc, Td] and lost with A Pair, Tens
+Seat 3 (Participation ID: N000000000000103): Hero (€22,81) (big blind) showed [As, Ks] and won (€22,81) with A Pair, Aces
+Seat 5 (Participation ID: N000000000000104): Player3 (€19,86)  folded
