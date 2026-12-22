@@ -1,0 +1,39 @@
+Winning Poker Network Hand #2000000004:  Hold'em No Limit ($10/$20 USD) - 2025/05/15 6:15:22 UTC
+Table 'Stone Mountain' 6-max Seat #5 is the button
+Seat 2: Hero ($3052.78 in chips)
+Seat 3: Player1 ($2875 in chips)
+Seat 4: Player2 ($2000 in chips)
+Seat 5: Player3 ($3259.14 in chips)
+Seat 6: Player4 ($2303 in chips)
+Player4: posts small blind $10
+Hero: posts big blind $20
+*** HOLE CARDS ***
+Dealt to Hero [Kc 6c]
+Player1: folds
+Player2: raises $26 to $46
+Player3: folds
+Player4: folds
+Hero: raises $204 to $250
+Player2: calls $204
+*** FLOP *** [2c 5s 5d] {Rake: $0}
+Hero: bets $341.70
+Player2: calls $341.70
+*** TURN *** [2c 5s 5d] [3s] {Rake: $0}
+Hero: bets $595.20
+Player2: calls $595.20
+*** RIVER *** [2c 5s 5d 3s] [2h] {Rake: $0}
+Hero: bets $1865.88 and is all-in
+Player2: calls $813.10 and is all-in
+Uncalled bet ($1052.78) returned to Hero
+*** SHOW DOWN ***
+Hero: shows [6c Kc] (two pair, Fives and Deuces)
+Player2: shows [6h 5h] (a full house, Fives full of Deuces)
+Player2 collected $4007 from pot
+*** SUMMARY ***
+Total pot $4010 | Rake $3
+Board [2c 5s 5d 3s 2h]
+Seat 2: Hero (big blind) showed [6c Kc] and lost with two pair, Fives and Deuces
+Seat 3: Player1 folded before Flop (didn't bet)
+Seat 4: Player2 showed [6h 5h] and won ($4007) with a full house, Fives full of Deuces
+Seat 5: Player3 (button) folded before Flop (didn't bet)
+Seat 6: Player4 (small blind) folded before Flop

@@ -1,0 +1,47 @@
+PPPoker Hand #200000000000005:  6 Card Omaha Pot Limit ($0.05/$0.10 USD) - 2024/09/30 15:01:24 UTC
+Table 'ClubId:9000005,Table:PPP_90000005' 6-max Seat #6 is the button
+Seat 1: Player1 ($5 in chips)
+Seat 2: Player2 ($44.03 in chips)
+Seat 4: Player3 ($4.93 in chips)
+Seat 5: Player4 ($6.52 in chips)
+Seat 6: Hero ($28.48 in chips)
+Player1: posts small blind $0.05
+Player2: posts big blind $0.10
+*** HOLE CARDS ***
+Dealt to Hero [7h Kd Js 9c 4d Th]
+Player3: calls $0.10
+Player4: calls $0.10
+Hero: raises $0.45 to $0.55
+Player1: folds
+Player2: calls $0.45
+Player3: raises $1.80 to $2.35
+Player4: calls $2.25
+Hero: calls $1.80
+Player2: calls $1.80
+*** FLOP *** [Jd 2h 8s] {Rake: $0}
+Player2: checks
+Player3: bets $2.58 and is all-in
+Player4: raises $1.59 to $4.17 and is all-in
+Hero: calls $4.17
+Player2: raises $24.54 to $28.71
+Hero: calls $21.96 and is all-in
+Uncalled bet ($2.58) returned to Player2
+*** TURN *** [Jd 2h 8s] [2c] {Rake: $0.19}
+*** RIVER *** [Jd 2h 8s 2c] [Ad] {Rake: $0.19}
+*** SHOW DOWN ***
+Player2: mucks hand
+Hero: mucks hand
+Player2 collected $43.60 from side pot-2
+Player4: mucks hand
+Player2 collected $4.69 from side pot-1
+Player3: mucks hand
+Player3 collected $19.58 from main pot
+*** SUMMARY ***
+Total pot $68.46 Main pot $19.58. Side pot-1 $4.69. Side pot-2 $43.60. | Rake $0.59
+Board [Jd 2h 8s 2c Ad]
+Seat 1: Player1 (small blind) folded before Flop
+Seat 2: Player2 (big blind) showed [Qs 4s Jc 6s 8c Jh]
+Seat 4: Player3 showed [Kh Ac Ah Qd Tc 6d]
+Seat 5: Player4 showed [Qc 5h Td 9s Qh 9h]
+Seat 6: Hero (button) mucked
+Hand ended at 2024/09/30 15:02:59

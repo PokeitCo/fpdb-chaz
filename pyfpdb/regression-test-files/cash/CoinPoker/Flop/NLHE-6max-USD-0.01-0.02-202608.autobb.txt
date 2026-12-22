@@ -1,0 +1,52 @@
+CoinPoker Hand#200000000003: NLH (₮0.01/₮0.02) 2026/08/20 21:33:53 CEST
+Table '200588' 6-max Seat #5 is the button
+Seat 1: Player1 (₮2.20 in chips)
+Seat 2: Player2 (₮1.90 in chips)
+Seat 3: Player3 (₮0.80 in chips)
+Seat 4: Player4 (₮1.39 in chips)
+Seat 5: Hero (₮0.98 in chips)
+Seat 6: Player5 (₮4.08 in chips)
+Player5: posts small blind ₮0.01
+Player1: posts big blind ₮0.02
+*** HOLE CARDS ***
+Dealt to Player1
+Dealt to Player2
+Dealt to Player3
+Dealt to Player4
+Dealt to Hero [8s 4s]
+Dealt to Player5
+Player3: AUTOBB ₮0.02
+Player2: folds
+Player3: checks
+Player4: folds
+Hero: folds
+Player5: calls ₮0.01
+Player1: checks
+*** FLOP *** [3d Ts 5s]
+Player5: checks
+Player1: checks
+Player3: checks
+*** TURN *** [3d Ts 5s] [Ah]
+Player5: checks
+Player1: checks
+Player3: bets ₮0.02
+Player5: calls ₮0.02
+Player1: folds
+*** RIVER *** [3d Ts 5s Ah] [9c]
+Player5: checks
+Player3: bets ₮0.10
+Player5: folds
+Player3: RETURN ₮0.10
+*** SHOWDOWN ***
+Player3 collected ₮0.10 from pot
+*** SUMMARY ***
+Total pot ₮0.10 | Rake ₮0
+Hand was run once
+Board [ 3d Ts 5s Ah 9c ]
+Game ended: 2026/08/20 21:35:12 CEST
+Seat 1: Player1 folded on the Turn
+Seat 2: Player2 folded before Flop (didn't bet)
+Seat 3: Player3 won (₮0.10)
+Seat 4: Player4 folded before Flop (didn't bet)
+Seat 5: Hero folded before Flop (didn't bet)
+Seat 6: Player5 folded on the River

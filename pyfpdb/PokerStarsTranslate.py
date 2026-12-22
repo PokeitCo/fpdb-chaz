@@ -16,7 +16,7 @@
 #    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 ########################################################################
 
-"""Rewrites PokerStars (and Sisal) hands in other languages into the English
+"""Rewrites PokerStars (and Sisal, Snai) hands in other languages into the English
 layout, which PokerStarsToFpdb then reads like any other hand.
 
 A hand is only rewritten when its header is one of the translated ones below, so
@@ -25,7 +25,7 @@ English hands never come through here:
   Portuguese  Mão PokerStars #N:            Mão #N da PokerStars:
   Spanish     Mano n.º N de PokerStars:     Mano #N de PokerStars:
   French      Main PokerStars n°N :
-  Italian     Mano PokerStars n° N:         Mano Sisal n° N:
+  Italian     Mano PokerStars n° N:         Mano Sisal n° N:         Mano Snai n° N:
   German      PokerStars Hand Nr. N:
 
 Portuguese and Spanish come in two wordings (Brazil and Portugal, Spain and Latin
@@ -317,7 +317,7 @@ HEADERS = [
     ('pt', r'PokerStars(?: Hand)? #(?P<HID>\d+):(?=\s+Torneio #)'),
     ('es', r'Mano (?:#|n\.º )(?P<HID>\d+) de (?P<ZOOM>Zoom de )?PokerStars:'),
     ('fr', r'Main PokerStars(?P<ZOOM> Zoom)? n° ?(?P<HID>\d+) ?:'),
-    ('it', r'Mano (?P<SITE>PokerStars|Sisal)(?P<ZOOM> Zoom)? n° ?(?P<HID>\d+):'),
+    ('it', r'Mano (?P<SITE>PokerStars|Sisal|Snai)(?P<ZOOM> Zoom)? n° ?(?P<HID>\d+):'),
     ('de', r'PokerStars(?P<ZOOM> Zoom)? Hand Nr\. (?P<HID>\d+):'),
 ]
 

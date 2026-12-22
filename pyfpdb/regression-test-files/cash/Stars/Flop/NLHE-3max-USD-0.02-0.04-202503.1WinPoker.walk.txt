@@ -1,0 +1,18 @@
+1WinPoker Hand #20000009:  Hold'em No Limit (0.02 $/0.04 $) - 2025/03/26 8:50:17 UTC
+Table 'Virginia #2'(900009) 6-max (Real Money) Seat #2 is the button
+Seat 2: Player1 (4.99 $ in chips)
+Seat 4: Hero (3.86 $ in chips)
+Seat 5: Player2 (5.06 $ in chips)
+Hero: posts big blind 0.04 $
+*** HOLE CARDS ***
+Dealt to Hero [9h Qh]
+Player2: folds
+Player1: folds
+*** SHOW DOWN ***
+Hero: doesn't show hand
+Hero collected 0.04 $ from pot
+*** SUMMARY ***
+Total pot 0.04 $ | Rake 0 $ 
+Seat 2: Player1 (button) folded before Flop (didn't bet)
+Seat 4: Hero (big blind) collected (0.04 $)
+Seat 5: Player2 folded before Flop (didn't bet)

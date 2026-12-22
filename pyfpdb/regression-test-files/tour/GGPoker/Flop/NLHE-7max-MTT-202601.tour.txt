@@ -1,0 +1,26 @@
+Poker Hand #tour_200000004: Tournament #8000004, 30K GTD ♠ FLOP ’TIL YOU DROP ♠ NLH NLH No Limit - Level30(40,000/80,000) - 2026/01/02 01:43:37
+Table '' 7-max Seat #1 is the button
+Seat 1: Hero (3,294,097 in chips)
+Seat 6: Player1 (760,903 in chips)
+Player1: posts the ante 10,000
+Hero: posts the ante 10,000
+Hero: posts small blind 40,000
+Player1: posts big blind 80,000
+*** HOLE CARDS ***
+Dealt to Hero [Qc Js]
+Dealt to Player1 
+Hero: raises 720,000 to 800,000
+Player1: calls 670,903 and is all-in
+Uncalled bet (49,097) returned to Hero
+Hero: shows [Qc Js]
+Player1: shows [7c Ad]
+*** FLOP *** [Ts Ks Jd]
+*** TURN *** [Ts Ks Jd] [Tc]
+*** RIVER *** [Ts Ks Jd Tc] [7d]
+*** SHOWDOWN ***
+Hero collected 1,521,806 from pot
+*** SUMMARY ***
+Total pot 1,521,806
+Board [Ts Ks Jd Tc 7d]
+Seat 1: Hero(small blind) showed [Qc Js] and won (1,521,806) with Pair of Jacks and Pair of Tens
+Seat 6: Player1(big blind) showed [7c Ad] and lost with Pair of Tens and Pair of Sevens

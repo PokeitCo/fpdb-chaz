@@ -1,0 +1,54 @@
+Game #2000000005: Hold'em (125/250) - 2024-07-24T22:22:33
+AAMS - Session ID N0000000000000500/A
+Tournament ID 80000005
+Table 'MONTE HOOD P-KO 500€ Grt   [N] 4 - No Limit' 9-max Buyin €2,40+€0,70 Seat #6 is the button
+Seat 1: Player1 (30679 in chips)
+Seat 2: Player2 (6190 in chips)
+Seat 3: Player3 (14285 in chips)
+Seat 4: Player4 (4430 in chips)
+Seat 5: Hero (7885 in chips)
+Seat 6: Player5 (6643 in chips)
+Seat 7: Player6 (11403 in chips)
+Seat 8: Player7 (5235 in chips)
+Player6: posts ante 25
+Player7: posts ante 25
+Player1: posts ante 25
+Player2: posts ante 25
+Player3: posts ante 25
+Player4: posts ante 25
+Hero: posts ante 25
+Player5: posts ante 25
+Player6: posts small blind 125
+Player7: posts big blind 250
+*** HOLECARDS ***
+Dealt to Hero [KhJh]
+Player1: folds
+Player2: folds
+Player3: folds
+Player4: folds
+Hero: raises 750
+Player5: folds
+Player6: folds
+Player7: calls 500
+*** FLOP ***
+[2c, Jc, 8h]
+Player7: goes all-in 4460
+Hero: calls 4460
+*** TURN ***
+[2c, Jc, 8h][5h]
+*** RIVER ***
+[2c, Jc, 8h, 5h][Tc]
+*** SHOWDOWN ***
+Player7: shows [Ac7c] (Flush, Aces high)
+Player7: collected (10745) from pot
+*** SUMMARY ***
+Total pot 5235 | Rake 0
+Board [2cJc8h5hTc]
+Seat 1: Player1  folded
+Seat 2: Player2  folded
+Seat 3: Player3  folded
+Seat 4: Player4  folded
+Seat 5: Hero  showed [KhJh] and lost with A Pair, Jacks
+Seat 6: Player5 (dealer) folded
+Seat 7: Player6 (small blind) folded
+Seat 8: Player7 (big blind) showed [Ac7c] and won (10745) with Flush, Aces high

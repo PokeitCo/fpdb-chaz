@@ -1,0 +1,58 @@
+Game #20000006: Hold'em (250/500) - 2025-10-12T17:48:15
+AAMS - Session ID N0000000000000600/A
+Tournament ID 80000006
+Table 'PICO BOLIVAR 1.000€ Grt Rby   [N] 5 - No Limit' 9-max Buyin €9+€1 Seat #2 is the button
+Seat 1: Player1 (4575 in chips)
+Seat 2: Player2 (7797 in chips)
+Seat 3: Player3 (6760 in chips)
+Seat 4: Player4 (66070 in chips)
+Seat 5: Player5 (43196 in chips)
+Seat 6: Hero (42745 in chips)
+Seat 7: Player6 (39337 in chips)
+Player3: punta ante 50
+Player4: punta ante 50
+Player5: punta ante 50
+Hero: punta ante 50
+Player6: punta ante 50
+Player1: punta ante 50
+Player2: punta ante 50
+Player3: posts small blind 250
+Player4: posts big blind 500
+*** HOLECARDS ***
+Distribuite a Hero [QsKs]
+Player5: raises 1016
+Hero: calls 1016
+Player6: folds
+Player1: folds
+Player2: folds
+Player3: calls 766
+Player4: calls 516
+*** FLOP ***
+[Qh, Ts, Jd]
+Player3: checks
+Player4: checks
+Player5: bets 2130
+Hero: calls 2130
+Player3: folds
+Player4: folds
+*** TURN ***
+[Qh, Ts, Jd][Ad]
+Player5: bets 8674
+Hero: calls 8674
+*** RIVER ***
+[Qh, Ts, Jd, Ad][Jc]
+Player5: bets 26022
+Hero: folds
+Uncalled bet (26022) returned to Player5
+Player5 collected (26022) from pot
+Player5: mucked
+*** SUMMARY ***
+Total pot 11870 | Rake 0
+Board [QhTsJdAdJc]
+Seat 1: Player1  folded
+Seat 2: Player2 (dealer) folded
+Seat 3: Player3 (small blind) folded
+Seat 4: Player4 (big blind) folded
+Seat 5: Player5  collected (26022) from pot
+Seat 6: Hero  folded
+Seat 7: Player6  folded

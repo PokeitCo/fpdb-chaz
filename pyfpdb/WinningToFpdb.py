@@ -153,12 +153,13 @@ class Winning(HandHistoryConverter):
     #Hand #1916523972 - Omaha H/L (No Limit) - $3.00/$6.00 - 2023/11/02 13:08:56 UTC
     #Game Hand #80586589 - Tournament #11182752 - Holdem(No Limit) - Level 15 (250.00/500.00)- 2019/07/21 17:44:50 UTC
     #Game Hand #82980175 - Tournament #11212445 - Omaha H/L(Pot Limit) - Level 1 (250.00/500.00)- 2019/07/25 02:31:33 UTC
+    #Game Hand #2009726786 - $22 Supersat - 5 Seats GTD Tournament #31108971 - Holdem (No Limit) - Level 17 (750.00/1500.00)- 2024/01/28 15:05:26 UTC
     #Game Hand #1296393662 - $5,000 GTD Tournament #27099516 - Holdem(No Limit) - Level 10 (3000.00/6000.00)- 2022/07/11 01:11:44 UTC
     
     re_GameInfo2 = re.compile(u"""
           (Game\s)?Hand\s\#(?P<HID>[0-9]+)\s\-\s
           (
-          (?P<TOUR>([\$.,\dKkmM]+\sGTD\s)?Tournament\s\#(?P<TOURNO>\d+)\s\-\s) # open paren of tournament info
+          (?P<TOUR>([^\n]+?\s)?Tournament\s\#(?P<TOURNO>\d+)\s\-\s) # open paren of tournament info
           )?
           # close paren of tournament info
           (?P<GAME>Holdem|Omaha|Omaha\sH/L|7Stud|7Stud\sH/L|5Card\sOmaha|5Card\sOmaha\sH/L)
@@ -243,9 +244,10 @@ class Winning(HandHistoryConverter):
     re_buyin        = re.compile("%(CUR)s(?P<BUYIN>[,.0-9]+)" %  substitutions, re.MULTILINE)
     re_Step         = re.compile("\sStep\s(?P<STEPNO>\d+)")
 
-    re_Identify     = re.compile(u'Game\sID:\s\d+|Hand\s\#\d+\s\-\s')
+    re_Identify     = re.compile(u'Game\sID:\s\d+|(?<!Unibet\s)Hand\s\#\d+\s\-\s')
     re_Identify_Old = re.compile(u'Game\sID:\s\d+')
-    re_SplitHands   = re.compile('\n\n')
+    # Copied hands can have blank lines inside: a new hand starts at its header
+    re_SplitHands   = re.compile('\n\s*\n(?=\s*(?:Game started at: |(?:Game )?Hand #\d+ - |\Z))')
     re_Button1      = re.compile('Seat (?P<BUTTON>\d+) is the button')
     re_Button2      = re.compile('Seat #(?P<BUTTON>\d+) is the button')
     re_Board        = re.compile(r"\[(?P<CARDS>.+)\]")    
@@ -1029,6 +1031,11 @@ class Winning(HandHistoryConverter):
             if not m0:
                 hand.setUncalledBets(True)
                 
+        if not self.re_CollectPot2.search(post) and self.re_CollectPot3.search(pre):
+            # The winner's line is missing from the summary: use the 'collected' lines
+            self._readCollectPot3(hand)
+            return
+
         for m in self.re_CollectPot2.finditer(post):
             pot = self.clearMoneyString(m.group('POT'))
             if bovadaUncalled_v1 and Decimal(pot) == (blindsantes):

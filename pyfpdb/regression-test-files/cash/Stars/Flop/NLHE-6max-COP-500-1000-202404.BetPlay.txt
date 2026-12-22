@@ -1,0 +1,46 @@
+BetPlay Hand #20000010:  Hold'em No Limit ($500/$1,000) - 2024/04/26 14:05:58 UTC
+Table 'Amberes 6 Max fast'(90010) 6-max (Real Money) Seat #4 is the button
+Seat 1: Player1 ($29,676.24 in chips)
+Seat 2: Player2 ($44,668.75 in chips)
+Seat 3: Player3 ($76,161.34 in chips)
+Seat 4: Player4 ($104,650 in chips)
+Seat 5: Player5 ($104,745.37 in chips)
+Seat 6: Hero ($100,000 in chips)
+Player5: posts small blind $500
+Hero: posts big blind $1,000
+*** HOLE CARDS ***
+Dealt to Hero [6d Kd]
+Player1: folds
+Player2: folds
+Player3: calls $1,000
+Player4: folds
+Player5: calls $500
+Hero: checks
+*** FLOP *** [5s Kc 8h]
+Player5: checks
+Hero: checks
+Player3: bets $1,800
+Player5: calls $1,800
+Hero: calls $1,800
+*** TURN *** [5s Kc 8h] [9h]
+Player5: checks
+Hero: checks
+Player3: bets $3,600
+Player5: folds
+Hero: calls $3,600
+*** RIVER *** [5s Kc 8h 9h] [6s]
+Hero: checks
+Player3: checks
+*** SHOW DOWN ***
+Hero: shows [6d Kd] (two pair, Kings and Sixes)
+Player3: mucks hand
+Hero collected $15,350 from pot
+*** SUMMARY ***
+Total pot $15,350 | Rake $250 
+Board [5s Kc 8h 9h 6s]
+Seat 1: Player1 folded before Flop (didn't bet)
+Seat 2: Player2 folded before Flop (didn't bet)
+Seat 3: Player3 mucked
+Seat 4: Player4 (button) folded before Flop (didn't bet)
+Seat 5: Player5 (small blind) folded on the Turn 
+Seat 6: Hero (big blind) showed [6d Kd] and won ($15,350) with two pair, Kings and Sixes

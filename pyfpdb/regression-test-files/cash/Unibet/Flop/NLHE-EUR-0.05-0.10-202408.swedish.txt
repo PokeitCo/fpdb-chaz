@@ -1,0 +1,41 @@
+Spel #2000000006: Bord €10 NL - 0.05/0.10 - No Limit Hold'Em - 13:47:47 2024/08/15
+*** Antalet spelare ***
+Platser 1: Player1 (€11.13)
+Platser 3: Player2 (€4.55) (sitter ut)
+Platser 4: Player3 (€11.43)
+Platser 5: Player4 (€12.28)
+Platser 6: Player5 (€13.15)
+*** Blindar och knapp ***
+Player4 har knappen
+Player5 lägger lilla mörken €0.05
+Player1 lägger stora mörken €0.10
+*** Hålkort ***
+Dealt in Player5
+Delat ut till Player1 [Kh 3h]
+Dealt in Player3
+Delat ut till Player4 [8s 5s]
+*** Innan flop ***
+Player3 lägger sig
+Player4 höjer €0.30 med €0.30
+Player5 lägger sig
+Player1 synar €0.20
+*** Flop *** [5r 3k Js]
+Player1 passar
+Player4 satsar €0.15
+Player1 höjer €0.70 med €0.70
+Player4 synar €0.55
+*** Turn *** [5r 3k Js] [9h]
+Player1 passar
+Player4 passar
+*** River *** [5r 3k Js] [9h] [Qk]
+Player1 satsar €2.50
+Player4 synar €2.50
+*** Sammanfattning ***
+Player1 visar [Kh 3h], Par i Treor
+Player4 visar [8s 5s], Par i Femmor
+Player4 vinner €6.80
+*** Sammanfattning ***
+Totalpot €7.05 Avgift €0.25
+Säte 1: Player1: satsar €3.50 och vinner €0, nettoresultat: €-3.50
+Säte 5: Player4: satsar €3.50 och vinner €6.80, nettoresultat: €3.30
+Säte 6: Player5: satsar €0.05 och vinner €0, nettoresultat: €-0.05

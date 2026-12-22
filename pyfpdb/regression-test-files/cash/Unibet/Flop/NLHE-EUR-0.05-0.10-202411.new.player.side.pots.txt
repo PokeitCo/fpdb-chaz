@@ -1,0 +1,52 @@
+Game #2000000004: Table €10 NL - 0.05/0.10 - No Limit Hold'Em - 14:31:44 2024/11/01
+*** Seated players ***
+Seat 1: Player1 (€10.87)
+Seat 2: Player2 (€5.07)
+Seat 3: Player3 (€10.77)
+Seat 4: Player4 (€10)
+Seat 5: Player5 (€11)
+Seat 6: Player6 (€11.41)
+*** Blinds and button ***
+Player4 has the button
+Player2 posts new player's blind €0.10
+Player5 posts small blind €0.05
+Player6 posts big blind €0.10
+*** Hole cards ***
+Dealt to Player5 [Kd Kc]
+Dealt in Player6
+Dealt to Player1 [7s 6s]
+Dealt to Player2 [Tc 9c]
+Dealt in Player3
+Dealt in Player4
+*** Preflop ***
+Player1 raises €0.35 to €0.35
+Player2 calls €0.25
+Player3 folds
+Player4 folds
+Player5 raises €1.35 to €1.40
+Player6 folds
+Player1 calls €1.05
+Player2 calls €1.05
+*** Flop *** [Jh Ks 9s]
+Player5 checks
+Player1 checks
+Player2 bets €3.67, and is all-in
+Player5 calls €3.67
+Player1 calls €3.67
+*** Turn *** [Jh Ks 9s] [7d]
+Player5 bets €5.93, and is all-in
+Player1 calls €5.80, and is all-in
+Uncalled bet returned to Player5: €0.13
+*** Showdown ***
+*** River *** [Jh Ks 9s] [7d] [2h]
+Player1 shows [7s 6s], A Pair of Sevens
+Player2 shows [Tc 9c], A Pair of Nines
+Player5 shows [Kd Kc], Three of a kind, Kings
+Player5 wins main pot, €14.77
+Player5 wins side pot #1, €11.20
+*** Summary ***
+Total pot €26.91 Rake €0.94
+Seat 1: Player1: bet €10.87 and won €0, net result: €-10.87
+Seat 2: Player2: bet €5.07 and won €0, net result: €-5.07
+Seat 5: Player5: bet €11 and won €26.10, net result: €15.10
+Seat 6: Player6: bet €0.10 and won €0, net result: €-0.10

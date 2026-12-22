@@ -1,0 +1,30 @@
+Partie 2000000005 : Table €100 PL - 0.50/1.00 - Limite du pot Omaha - 23:55:47 2025/05/22
+*** Joueurs assis ***
+Siège 1: Player1 (€228.58)
+Siège 2: Player2 (€100)
+Siège 3: Player3 (€100)
+Siège 4: Hero (€134.86)
+*** Blinds et bouton ***
+Hero possède le bouton
+Player1 place le gros blind €1
+*** Cartes fermées ***
+A distribué les cartes à Player1
+A distribué les cartes à Player2
+A distribué les cartes à Player3
+Distribué à Hero [RCo 10Pi 6Ca 8Tr]
+*** Préflop ***
+Player2 se couche
+Player3 se couche
+Hero relance de €3 à €3
+Player1 suit à €2
+*** Flop *** [8Ca 1Ca VCo]
+Player1 checke
+Hero mise €2.81
+Player1 relance de €7.01 à €7.01
+Hero se couche
+Mise non suivie rendue à Player1 : €4.20
+Player1 remporte €10.88
+*** Sommaire ***
+Totale pot €11.62 Rake €0.74
+Place 1 : Player1 : a misé €10.01 et gagné €15.08, résultat net : €5.07
+Place 4 : Hero : a misé €5.81 et gagné €0, résultat net : €-5.81

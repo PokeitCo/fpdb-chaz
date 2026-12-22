@@ -45,6 +45,7 @@ _ = L10n.get_translation()
 
 import sys
 from HandHistoryConverter import *
+import GeneratedIds
 from decimal_wrapper import Decimal
 
 
@@ -228,7 +229,7 @@ class iPoker(HandHistoryConverter):
         if gametype is None:
             gametype = self.determineGameType(whole_file)
             if gametype is None and '<gametype>' not in whole_file:
-                gametype = self.inferGameType(handText)
+                gametype = self.inferGameType(handText, whole_file)
             if gametype is None:
                 # catch iPoker hands lacking actions / starttime and funnel them to partial
                 if self.re_Partial.search(whole_file):
@@ -240,10 +241,10 @@ class iPoker(HandHistoryConverter):
                     raise FpdbHandPartial("iPoker partial hand history: %s" % message)
         return gametype
 
-    def inferGameType(self, handText):
+    def inferGameType(self, handText, whole_file):
         """A single <game> pasted without the session header, which is where the game, stakes, currency
         and hero are. Cash games are readable from the hand itself. Tournaments are not: their number
-        is only in the header, so they still fail"""
+        is only in the header, so only text from the converter page is taken (see GeneratedIds)"""
         blinds, currency = {}, None
         for a in self.re_Action.finditer(handText):
             if a.group('ATYPE') in ('1', '2') and a.group('ATYPE') not in blinds:
@@ -254,7 +255,16 @@ class iPoker(HandHistoryConverter):
         pockets = [(c.group('PNAME'), c.group('CARDS').split()) for c in self.re_HeroCards.finditer(handText)
                    if 'type="Pocket"' in c.group(0)]
         sizes = set(len(cards) for (pname, cards) in pockets)
-        if currency is None or '1' not in blinds or '2' not in blinds or len(sizes) != 1:
+        # Tournament chips have no currency sign, and the blinds are listed in the hand's own header
+        tourney = currency is None and '<smallblind>' in handText
+        if tourney:
+            if not self.numberless:
+                return None
+            for (atype, tag) in (('1', 'smallblind'), ('2', 'bigblind')):
+                m = re.search('<%s>(?P<AMT>[^<]+)</' % tag, handText)
+                if m:
+                    blinds[atype] = self.clearMoneyString(m.group('AMT'))
+        if (currency is None and not tourney) or '1' not in blinds or '2' not in blinds or len(sizes) != 1:
             return None
         # Fixed limit can't be told apart here; iPoker cash games are nearly all NL Hold'em and PL Omaha
         games = {2: ('holdem', 'nl'), 4: ('omahahi', 'pl'), 5: ('5_omahahi', 'pl')}
@@ -267,6 +277,14 @@ class iPoker(HandHistoryConverter):
         self.uncalledbets = False
         self.info = {'type': 'ring', 'base': 'hold', 'category': games[size][0], 'limitType': games[size][1],
                      'sb': blinds['1'], 'bb': blinds['2'], 'currency': currency}
+        if tourney:
+            self.info['type'] = 'tour'
+            self.info['currency'] = 'T$'
+            # One tournament for all the hands pasted together
+            first = self.re_HandInfo.search(whole_file)
+            self.tinfo = {'tourNo': GeneratedIds.number(self.sitename, 'tournament', first.group('HID')),
+                          'buyinCurrency': 'NA', 'buyin': 0, 'fee': 0}
+            self.tablename = '1'
         return self.info
 
     def determineGameType(self, handText):

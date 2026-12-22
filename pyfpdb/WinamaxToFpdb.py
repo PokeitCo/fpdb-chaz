@@ -79,7 +79,7 @@ class Winamax(HandHistoryConverter):
 
     # Static regexes
     # ***** End of hand R5-75443872-57 *****
-    re_Identify = re.compile(u'Winamax\sPoker\s\-\s(CashGame|Go\sFast|HOLD\-UP|Tournament\s\")')
+    re_Identify = re.compile(u'Winamax\sPoker\s\-\s(CashGame|Go\sFast|HOLD\-UP|ESCAPE|Tournament\s\")')
     re_SplitHands = re.compile(r'\n\n')
 
 
@@ -88,7 +88,7 @@ class Winamax(HandHistoryConverter):
 # Table: 'Charenton-le-Pont' 9-max (real money) Seat #5 is the button
     re_HandInfo = re.compile(u"""
             \s*Winamax\sPoker\s-\s
-            (?P<RING>(CashGame|Go\sFast\s"[^"]+"|HOLD\-UP\s"[^"]+"))?
+            (?P<RING>(CashGame|Go\sFast\s"[^"]+"|HOLD\-UP\s"[^"]+"|ESCAPE\s"[^"]+"))?
             (?P<TOUR>Tournament\s
             (?P<TOURNAME>.+)?\s
             buyIn:\s(?P<BUYIN>(?P<BIAMT>[%(LS)s\d\,.]+)?(\s\+?\s|-)(?P<BIRAKE>[%(LS)s\d\,.]+)?\+?(?P<BOUNTY>[%(LS)s\d\.]+)?\s?(?P<TOUR_ISO>%(LEGAL_ISO)s)?|(?P<FREETICKET>[\sa-zA-Z]+))?\s
@@ -115,7 +115,7 @@ class Winamax(HandHistoryConverter):
     re_Board        = re.compile(r"\[(?P<CARDS>.+)\]")
     re_Total        = re.compile(r"Total pot (?P<TOTAL>[\.\d]+).*(No rake|Rake (?P<RAKE>[\.\d]+))" % substitutions)
     re_Mixed        = re.compile(r'_(?P<MIXED>10games|8games|horse)_')
-    re_HUTP         = re.compile(r'Hold\-up\sto\sPot:\stotal\s((%(LS)s)?(?P<AMOUNT>[.0-9]+)(%(LS)s)?)' %  substitutions, re.MULTILINE|re.VERBOSE)
+    re_HUTP         = re.compile(r'(Hold\-up|Escape)\sto\sPot:\stotal\s((%(LS)s)?(?P<AMOUNT>[.0-9]+)(%(LS)s)?)' %  substitutions, re.MULTILINE|re.VERBOSE)
 
     # 2010/09/21 03:10:51 UTC
     re_DateTime = re.compile("""
@@ -208,7 +208,7 @@ class Winamax(HandHistoryConverter):
             else:
                 info['currency'] = 'play'
                 
-            if 'Go Fast' in mg.get('RING'):
+            if 'Go Fast' in mg.get('RING') or 'ESCAPE' in mg.get('RING'): # both deal every hand at a new table
                 info['fast'] = True
             else:
                 info['fast'] = False

@@ -87,6 +87,7 @@ class GGPoker(HandHistoryConverter):
               }
     games = {                          # base, category
                               "Hold'em" : ('hold','holdem'),
+                                'NLH'   : ('hold','holdem'),
                             "ShortDeck" : ('hold','6_holdem'),
                                 'Omaha' : ('hold','omahahi'),
                           'Omaha Hi/Lo' : ('hold','omahahilo'),
@@ -112,23 +113,23 @@ class GGPoker(HandHistoryConverter):
     #Poker Hand #TM247771977: Tournament #5259595, Daily Special $250 Hold'em No Limit - Level2 (60/120) - 2020/06/02 19:17:33
     # Static regexes
     re_GameInfo     = re.compile(u"""
-          Poker\sHand\s\#([A-Z]{0,2}|ring_)(?P<HID>[0-9]+):\s+
+          Poker\sHand\s\#([A-Z]{0,2}|ring_|tour_)(?P<HID>[0-9]+):\s+
           (\{.*\}\s+)?((?P<TOUR>((Zoom|Rush)\s)?(Tournament))\s\#                # open paren of tournament info
           (?P<TOURNO>\d+),\s
           # here's how I plan to use LS
-          (?P<TOURNAME>.+?)\s
+          ((?P<TOURNAME>.+?)\s)?
           )?
           # close paren of tournament info
-          (?P<GAME>Hold\'em|Hold\'em|ShortDeck|Omaha|PLO|Omaha\sHi/Lo|PLO\-(5|6))\s
+          (?P<GAME>Hold\'em|NLH|ShortDeck|Omaha|PLO|Omaha\sHi/Lo|PLO\-(5|6))\s
           (?P<LIMIT>No\sLimit|Fixed\sLimit|Limit|Pot\sLimit|\(NL\spostflop\))?,?\s*
           (-\s)?
           (?P<SHOOTOUT>Match.*,\s)?
-          (Level(?P<LEVEL>[IVXLC\d]+)\s?)?
+          (Level(\s(?=\d))?(?P<LEVEL>[IVXLC\d]+)\s?)?
           \(?                            # open paren of the stakes
           (?P<CURRENCY>%(LS)s|)?
           (ante\s\d+,\s)?
           ((?P<SB>[,.0-9]+)/(%(LS)s)?(?P<BB>[,.0-9]+)|(?P<BUB>[,.0-9]+))
-          (\((?P<LEVELANTE>[,.0-9]+)\))?   # tournament level ante: Level28(8,000/16,000(2,000))
+          (\((%(LS)s)?(?P<LEVELANTE>[,.0-9]+)\))?   # ante: Level28(8,000/16,000(2,000)), ($5/$10($5))
           (?P<CAP>\s-\s[%(LS)s]?(?P<CAPAMT>[,.0-9]+)\sCap\s-\s)?        # Optional Cap part
           \s?(?P<ISO>%(LEGAL_ISO)s)?
           \)                        # close paren of the stakes
@@ -147,18 +148,18 @@ class GGPoker(HandHistoryConverter):
           re.MULTILINE|re.VERBOSE)
 
     re_HandInfo     = re.compile("""
-          ^\s?Table\s(ID\s)?\'(?P<TABLE>.+?)\'\s
+          ^\s?Table\s(ID\s)?\'(?P<TABLE>.*?)\'\s
           ((?P<MAX>\d+)-max\s)?
           (?P<PLAY>\(Play\sMoney\)\s)?
           (Seat\s\#(?P<BUTTON>\d+)\sis\sthe\sbutton)?""", 
           re.MULTILINE|re.VERBOSE)
 
-    re_Ring         = re.compile(u'^\s*Poker\sHand\s\#ring_')
+    re_Ring         = re.compile(u'^\s*Poker\sHand\s\#(ring|tour)_')
     re_TotalPot     = re.compile(u'^Total\spot\s%(CUR)s(?P<POT>[,.\d]+)' % substitutions, re.MULTILINE)
     re_PLOCards     = re.compile(u'^Dealt\sto\s.+?\s\[(?P<CARDS>[^\]]+)\]', re.MULTILINE)
     # CoinPoker is not GG: its hands from 2022 to 2025 had no site name in the header, but a ₮ in it, no ' - ' before the date, or a time in GMT.
-    # ring_: GG private tables
-    re_Identify     = re.compile(u'(?<!Coin)Poker\sHand\s\#(?!\d+:[^\n]*(\u20ae|\)\s\d{4}/\d\d/\d\d\s|:\d\d\sGMT))([A-Z]{0,2}?|ring_)\d+:')
+    # ring_, tour_: GG private tables and tournaments
+    re_Identify     = re.compile(u'(?<!Coin)Poker\sHand\s\#(?!\d+:[^\n]*(\u20ae|\)\s\d{4}/\d\d/\d\d\s|:\d\d\sGMT))([A-Z]{0,2}?|ring_|tour_)\d+:')
     re_SplitHands   = re.compile('(?:\s?\n){2,}')
     re_TailSplitHands   = re.compile('(\n\n\n+)')
     re_Button       = re.compile('Seat #(?P<BUTTON>\d+) is the button', re.MULTILINE)
@@ -721,8 +722,13 @@ class GGPoker(HandHistoryConverter):
     def processHand(self, handText):
         if self.re_Ring.match(handText):
             handText = self.ringToGG(handText)
+        handText = self.re_TimeBank.sub(u'', handText)
         return HandHistoryConverter.processHand(self, handText)
 
+    # 'Seat 2: ac6eacc8 (big blind) received ($0.25) from time bank card, showed [Ts Qs] and won': bought from or by
+    # other players between hands, not part of the pot
+    re_TimeBank  = re.compile(u'(?<= )(bought time bank card \(%(CUR)s[,.\d]+\)|received \(%(CUR)s[,.\d]+\) from time bank card), ' % substitutions)
+    re_NoRaise   = re.compile(u'(?m)(?<=:)(?= %(CUR)s[,.\d]+ to %(CUR)s[,.\d]+)' % substitutions)
     re_RunStreet = re.compile(u'^\*\*\* (FIRST|SECOND|THIRD) (FLOP|TURN|RIVER) \*\*\*')
 
     def ringToGG(self, handText):
@@ -732,6 +738,8 @@ class GGPoker(HandHistoryConverter):
         markStreets reads. Reorder each block of run-out street lines."""
         runs = {u'FIRST': 0, u'SECOND': 1, u'THIRD': 2}
         streets = {u'FLOP': 0, u'TURN': 1, u'RIVER': 2}
+        # some of these exports lost the word: 'Hero: 20,000 to 40,000'
+        handText = self.re_NoRaise.sub(u' raises', handText)
         lines, out, block = handText.split(u'\n'), [], []
         def key(line):
             m = self.re_RunStreet.match(line)

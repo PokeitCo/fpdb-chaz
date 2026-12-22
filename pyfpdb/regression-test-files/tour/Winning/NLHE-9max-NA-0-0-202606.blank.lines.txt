@@ -1,0 +1,69 @@
+Game Hand #2000000002 - Tournament #80000002 - Holdem (No Limit) - Level 22 (8000.00/16000.00) - 2026/06/06 22:37:39 UTC
+
+Table '8' 9-max Seat #2 is the button
+
+Seat 2: Player1 (464435.00)
+
+Seat 6: Hero (775565.00)
+
+Player1 posts ante 2500.00
+
+Hero posts ante 2500.00
+
+Player1 posts the small blind 8000.00
+
+Hero posts the big blind 16000.00
+
+*** HOLE CARDS ***
+
+Main pot 5000.00
+
+Dealt to Hero [8c 6d]
+
+Player1 raises 24000.00 to 32000.00
+
+Hero calls 16000.00
+
+*** FLOP *** [7c Kc Ac]
+
+Main pot 69000.00
+
+Hero checks
+
+Player1 bets 51750.00
+
+Hero calls 51750.00
+
+*** TURN *** [7c Kc Ac] [5d]
+
+Main pot 172500.00
+
+Hero checks
+
+Player1 bets 378185.00 and is all-in
+
+Hero calls 378185.00
+
+*** RIVER *** [7c Kc Ac 5d] [Jc]
+
+Main pot 928870.00
+
+*** SHOW DOWN ***
+
+Main pot 928870.00
+
+Player1 shows [Jd Ad] (two pair, Aces and Jacks [Ad Ac Jd Jc Kc])
+
+Hero shows [8c 6d] (a flush, Ace high [Ac Kc Jc 8c 7c])
+
+Hero collected 928870.00 from main pot
+
+*** SUMMARY ***
+
+Total pot 928870.00
+
+Board [7c Kc Ac 5d Jc]
+
+Seat 2: Player1 (button) showed [Jd Ad] and lost with two pair, Aces and Jacks [Ad Ac Jd Jc Kc]
+
+Seat 6: Hero (big blind) showed [8c 6d] and won 928870.00 with a flush, Ace high [Ac Kc Jc 8c 7c]
