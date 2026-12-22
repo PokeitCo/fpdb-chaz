@@ -115,6 +115,7 @@ names = {
 # site that is not listed are stored without hand strength or all-in EV.
 shortDeckGames = {
            'GGPoker'    : 'shortdeck',
+           'PartyPoker' : 'shortdeck',
            'PokerStars' : 'shortdeck',
           }
 
