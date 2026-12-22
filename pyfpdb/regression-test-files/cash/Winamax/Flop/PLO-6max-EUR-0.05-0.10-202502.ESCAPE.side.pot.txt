@@ -1,0 +1,40 @@
+Winamax Poker - ESCAPE "Brighton" - HandId: #20000002-2-1740168895 - Omaha pot limit (0.05€/0.10€) - 2025/02/21 20:14:55 UTC
+Table: 'Brighton' 6-max (real money) Seat #5 is the button
+Seat 1: Player1 (12.14€)
+Seat 2: Player2 (2.63€)
+Seat 3: Hero (50.47€)
+Seat 4: Player3 (9.25€)
+Seat 5: Player4 (2.50€)
+Escape to Pot: total 10€
+*** ANTE/BLINDS ***
+Player1 posts small blind 0.05€
+Player2 posts big blind 0.10€
+Dealt to Hero [Tc Ad Qd 5d]
+*** PRE-FLOP ***
+Hero raises 0.25€ to 0.35€
+Player3 calls 0.35€
+Player4 calls 0.35€
+Player1 calls 0.30€
+Player2 raises 1.75€ to 2.10€
+Hero raises 5.25€ to 7.35€
+Player3 calls 7€
+Player4 folds
+Player1 folds
+Player2 calls 0.53€ and is all-in
+*** FLOP *** [7h 2c Kd]
+Hero bets 28.03€
+Player3 calls 1.90€ and is all-in
+*** TURN *** [7h 2c Kd][9c]
+*** RIVER *** [7h 2c Kd 9c][9s]
+*** SHOW DOWN ***
+Player3 shows [Th Qc 8s Jc] (One pair : 9)
+Player2 shows [6s 5s 2s 8c] (Two pairs : 9 and 2)
+Hero shows [Tc Ad Qd 5d] (One pair : 9)
+Hero collected 38.05€ from side pot 1
+Player2 collected 17.73€ from main pot
+*** SUMMARY ***
+Total pot 55.78€ | Rake 2.18€
+Board: [7h 2c Kd 9c 9s]
+Seat 2: Player2 (big blind) showed [6s 5s 2s 8c] and won 17.73€ with Two pairs : 9 and 2
+Seat 3: Hero showed [Tc Ad Qd 5d] and won 38.05€ with One pair : 9
+Seat 4: Player3 showed [Th Qc 8s Jc] and lost with One pair : 9
