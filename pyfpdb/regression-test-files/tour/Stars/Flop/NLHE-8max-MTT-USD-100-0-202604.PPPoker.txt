@@ -16,7 +16,7 @@ Player5: posts the ante 100
 Player6: posts the ante 100
 Player6: posts small blind 400
 Hero: posts big blind 800
-* HOLE CARDS *
+*** HOLE CARDS ***
 Dealt to Hero [6s 5d]
 Player1: folds
 Player2: folds
@@ -25,17 +25,17 @@ Player4: raises 800 to 1600
 Player5: folds
 Player6: folds
 Hero: calls 800
-* FLOP * [4c Jc 8d]
+*** FLOP *** [4c Jc 8d]
 Hero: checks
 Player4: bets 1600
 Hero: raises 3800 to 5400
 Player4: calls 3800
-* TURN * [4c Jc 8d] [5h]
+*** TURN *** [4c Jc 8d] [5h]
 Hero: bets 9400
 Player4: folds
 Uncalled bet (9400) returned to Hero
 Hero collected 15100 from pot
-* SUMMARY *
+*** SUMMARY ***
 Total pot 15100 | Rake 0
 Board [4c Jc 8d 5h]
 Seat 1: Hero (big blind) collected (15100)

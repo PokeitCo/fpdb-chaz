@@ -32,6 +32,8 @@ returned as it is. The headers seen so far:
       Rooms on EvenBet's software (also PokerPlanets, StockPoker, Weplay), stored
       under one site. Older hands have no room name: the currency sign after the
       amount tells them from GGPoker's. BetPlay is Colombian: its $ is the peso.
+  Winning Poker Network Hand #N:  Hold'em No Limit ($10/$20 USD) - 2025/05/15 6:15:22 UTC
+      Made by a hand grabber, from hands of the rooms WinningToFpdb reads.
   BetRivers Poker Hand #N: Tournament #N, $5.00 ($4.58 + $0.42), Hold'em No Limit Level II (60/120) - 2025/08/01 18:17 EDT
       The seat line marks the hero with '[hero]'. Cards that other players showed
       are also listed as if they had been dealt to the reader.
@@ -41,10 +43,10 @@ import re
 from decimal_wrapper import Decimal
 
 EVENBET = u'1WinPoker|BetPlay|PokerPlanets|StockPoker|Weplay'
-NAMES   = u'ClubGG|PPPoker|Pokerrr2|BetRivers|EvenBet|' + EVENBET
+NAMES   = u'WinningPoker|ClubGG|PPPoker|Pokerrr2|BetRivers|EvenBet|' + EVENBET
 
 # What PokerStarsToFpdb.re_Identify needs to know these hands by
-IDENTIFY = (u'(?:ClubGG|PPPoker|Pokerrr2|BetRivers(?:\\sPoker)?|EvenBet|' + EVENBET + u')\\sHand\\s\\#\\d+:'
+IDENTIFY = (u'(?:Winning\\sPoker\\sNetwork|WinningPoker|ClubGG|PPPoker|Pokerrr2|BetRivers(?:\\sPoker)?|EvenBet|' + EVENBET + u')\\sHand\\s\\#\\d+:'
             u'|(?<!\\S)Poker\\sHand\\s\\#\\d+:\\s+[^\\n(]*\\([\\d.,]+\\s[$\u20ac]/')
 
 # (site name, site id) by the name in the header
@@ -52,17 +54,17 @@ SITES = {u'ClubGG'    : ('ClubGG', 34),
          u'PPPoker'   : ('PPPoker', 35),
          u'Pokerrr2'  : ('Pokerrr2', 36),
          u'EvenBet'   : ('EvenBet', 37),
-         u'BetRivers' : ('BetRivers', 38)}
+         u'BetRivers' : ('BetRivers', 38),
+         u'WinningPoker' : ('WinningPoker', 24)}
 for name in EVENBET.split(u'|'):
     SITES[name] = SITES[u'EvenBet']
 
-re_Header     = re.compile(u'^\\s*(?P<SITE>ClubGG|PPPoker|Pokerrr2|BetRivers(?=\\sPoker)|Poker(?=\\sHand\\s\\#\\d+:\\s+[^\\n(]*\\([\\d.,]+\\s[$\u20ac]/)|'
-                           + EVENBET + u')(\\sPoker)?\\sHand\\s\\#(?P<HID>\\d+):\\s+(Bomb\\sPot\\s+)?(?P<REST>[^\\n]*)')
+re_Header     = re.compile(u'^\\s*(?P<SITE>Winning(?=\\sPoker\\sNetwork)|ClubGG|PPPoker|Pokerrr2|BetRivers(?=\\sPoker)|Poker(?=\\sHand\\s\\#\\d+:\\s+[^\\n(]*\\([\\d.,]+\\s[$\u20ac]/)|'
+                           + EVENBET + u')(\\sPoker(\\sNetwork)?)?\\sHand\\s\\#(?P<HID>\\d+):\\s+(Bomb\\sPot\\s+)?(?P<REST>[^\\n]*)')
 re_SignAfter  = re.compile(u'(?<=[ (/])(?P<AMT>\\d[\\d.,]*) (?P<SIGN>[$\u20ac])(?=[\\s)/]|$)', re.MULTILINE)
 re_Comma      = re.compile(u'(?<=\\d),(?=\\d{3})')
 re_FlatBuyIn  = re.compile(u'^(Tournament #\\d+, )([$\u20ac\xa5][\\d.]+)(?= [A-Z]{3} )')
 re_RakeSoFar  = re.compile(u'[ \\t]*\\{Rake:[^}\\n]*\\}')
-re_BareStreet = re.compile(u'^[ \\t]*(?:\\* )?(HOLE CARDS|FLOP(?=(?: \\*)?\\s+\\[)|TURN(?=(?: \\*)?\\s+\\[)|RIVER(?=(?: \\*)?\\s+\\[)|SHOW DOWN|SUMMARY)(?: \\*)?(?=\\s*$|\\s+\\[)', re.MULTILINE)
 re_ShowDown   = re.compile(u'^\\*\\*\\* ((FIRST|SECOND) )?SHOW ?DOWN \\*\\*\\*', re.MULTILINE)
 re_TableNote  = re.compile(u"^(Table '.*'(?:\\(\\d+\\))? \\d+-max )\\((?:Real )?Money(?: \\d+)?\\) ", re.MULTILINE)
 re_Collected  = re.compile(u'^.+ collected [$\u20ac\xa5]?(?P<AMT>[\\d.,]+)(?= from )', re.MULTILINE)
@@ -91,15 +93,14 @@ def toStars(handText):
     site, rest, body = m.group('SITE'), m.group('REST').strip(), handText[m.end():]
     if site == u'BetRivers':
         rest, body = _betRivers(rest, body)
-    elif site == u'Poker':
-        site = u'EvenBet'
+    elif site in (u'Poker', u'Winning'):
+        site = {u'Poker': u'EvenBet', u'Winning': u'WinningPoker'}[site]
     if SITES[site][0] == 'EvenBet':
         rest, body = [re_SignAfter.sub(u'\\g<SIGN>\\g<AMT>', text) for text in (rest, body)]
         rest = re_Comma.sub(u'', rest)
         body = re_TableNote.sub(u'\\1', body)
     rest = re_FlatBuyIn.sub(u'\\1\\2+0', re.sub(u'\\s+', u' ', rest))
     body = re_RakeSoFar.sub(u'', body)
-    body = re_BareStreet.sub(u'*** \\1 ***', body)
     body = re_ShowDown.sub(u'*** SHOW DOWN ***', body)
     return u'%s Hand #%s: %s%s' % (site, m.group('HID'), rest, _summary(body))
 

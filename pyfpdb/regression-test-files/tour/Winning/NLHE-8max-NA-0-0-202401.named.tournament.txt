@@ -1,0 +1,35 @@
+Game Hand #2000000001 - $22 Supersat - 5 Seats GTD Tournament #80000001 - Holdem (No Limit) - Level 17 (750.00/1500.00)- 2024/01/28 15:05:26 UTC
+Table '13' 8-max Seat #6 is the button
+Seat 3: Player1 (31033.00)
+Seat 4: Player2 (14572.00)
+Seat 5: Player3 (23491.00)
+Seat 6: Player4 (17604.00)
+Seat 7: Hero (13198.00)
+Seat 8: Player5 (22602.00)
+Player1 posts ante 150.00
+Player2 posts ante 150.00
+Player3 posts ante 150.00
+Player4 posts ante 150.00
+Hero posts ante 150.00
+Player5 posts ante 150.00
+Hero posts the small blind 750.00
+Player5 posts the big blind 1500.00
+*** HOLE CARDS ***
+Main pot 900.00
+Dealt to Hero [7s 7h]
+Player1 folds
+Player2 folds
+Player3 folds
+Player4 raises 17454.00 to 17454.00 and is all-in
+Hero folds
+Player5 folds
+Uncalled bet (15954.00) returned to Player4
+Player4 does not show
+*** SUMMARY ***
+Total pot 4650.00
+Seat 3: Player1 folded on the Pre-Flop and did not bet
+Seat 4: Player2 folded on the Pre-Flop and did not bet
+Seat 5: Player3 folded on the Pre-Flop and did not bet
+Seat 6: Player4 did not show and won 4650.00
+Seat 7: Hero (small blind) folded on the Pre-Flop
+Seat 8: Player5 (big blind) folded on the Pre-Flop
