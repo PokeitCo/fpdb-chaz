@@ -1,0 +1,26 @@
+Poker Hand #TM2000000000000000006: Tournament #800000006, Sunday Fifty Stack $5.50 Hold'em No Limit - Level 47 (800000/1600000) - 2025/02/03 01:54:24
+Table '257257' 9-max Seat #8 is the button
+Seat 1: Player1 (8942070 in chips)
+Seat 2: Player2 (65442349 in chips)
+Seat 8: Player3 (85442960 in chips)
+Seat 9: Player4 (21222621 in chips)
+Player1: posts the ante 200000
+Player2: posts the ante 200000
+Player3: posts the ante 200000
+Player4: posts the ante 200000
+Player4: posts small blind 800000
+Player1: posts big blind 1600000
+*** HOLE CARDS ***
+Player2: folds
+Player3: raises 1600000 to 3200000
+Player4: folds
+Player1: folds
+Uncalled bet (1600000) returned to Player3
+*** SHOWDOWN ***
+Player3 collected 4800000 from pot
+*** SUMMARY ***
+Total pot 4800000 | Rake 0 | Jackpot 0 | Bingo 0
+Seat 1: Player1 (big blind) folded before Flop
+Seat 2: Player2 folded before Flop (didn't bet)
+Seat 8: Player3 (button) collected (4800000)
+Seat 9: Player4 (small blind) folded before Flop

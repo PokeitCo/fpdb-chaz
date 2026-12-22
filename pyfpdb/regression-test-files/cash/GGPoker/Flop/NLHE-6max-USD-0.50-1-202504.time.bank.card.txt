@@ -1,0 +1,41 @@
+Poker Hand #HD2000000002: Hold'em No Limit ($0.5/$1) - 2025/04/03 02:09:16
+Table 'NLHBronze9' 6-max Seat #6 is the button
+Seat 1: Hero ($394.2 in chips)
+Seat 2: Player1 ($100 in chips)
+Seat 3: Player2 ($103.93 in chips)
+Seat 4: Player3 ($134.22 in chips)
+Seat 6: Player4 ($100 in chips)
+Hero: posts small blind $0.5
+Player1: posts big blind $1
+*** HOLE CARDS ***
+Dealt to Hero [Kd Jc]
+Dealt to Player1
+Dealt to Player2
+Dealt to Player3
+Dealt to Player4
+Player2: folds
+Player3: folds
+Player4: folds
+Hero: raises $2 to $3
+Player1: calls $2
+*** FLOP *** [Ac As Ah]
+Hero: bets $3
+Player1: calls $3
+*** TURN *** [Ac As Ah] [Qd]
+Hero: bets $6
+Player1: calls $6
+*** RIVER *** [Ac As Ah Qd] [8d]
+Hero: bets $24
+Player1: calls $24
+Hero: shows [Kd Jc] (three of a kind, Aces)
+Player1: shows [Ts Qs] (a full house, Aces full of Queens)
+*** SHOWDOWN ***
+Player1 collected $67.45 from pot
+*** SUMMARY ***
+Total pot $72 | Rake $3.55 | Jackpot $1 | Bingo $0 | Fortune $0 | Tax $0
+Board [Ac As Ah Qd 8d]
+Seat 1: Hero (small blind) bought time bank card ($1), showed [Kd Jc] and lost with three of a kind, Aces
+Seat 2: Player1 (big blind) received ($0.25) from time bank card, showed [Ts Qs] and won ($67.45) with a full house, Aces full of Queens
+Seat 3: Player2 received ($0.25) from time bank card, folded before Flop (didn't bet)
+Seat 4: Player3 received ($0.25) from time bank card, folded before Flop (didn't bet)
+Seat 6: Player4 (button) received ($0.25) from time bank card, folded before Flop (didn't bet)

@@ -1,0 +1,18 @@
+Poker Hand #ring_200000001: NLH No Limit ($1/$2) - 2025/06/06 18:53:01
+Table 'NLH 1/2' 8-max Seat #0 is the button
+Seat 6: Player1 ($245.11 in chips)
+Seat 7: Hero ($734.98 in chips)
+Player1: posts small blind $1
+Hero: posts big blind $2
+*** HOLE CARDS ***
+Dealt to Player1 
+Dealt to Hero [Th 6c]
+Player1: raises $4 to $6
+Hero: folds
+Uncalled bet ($4) returned to Player1
+*** SHOWDOWN ***
+Player1 collected $4 from pot
+*** SUMMARY ***
+Total pot $4
+Seat 6: Player1(small blind)won ($4) with 
+Seat 7: Hero(big blind) folded before Flop
