@@ -58,6 +58,7 @@ class PartyPoker(HandHistoryConverter):
                   "Double Hold'em" : ('hold','2_holdem'),
                    "Double Holdem" : ('hold','2_holdem'),
                       "Short Deck" : ('hold','6_holdem'),
+         "ShortDeck Texas Holdem" : ('hold','6_holdem'),
             }
 
     Lim_Blinds = {      '0.04': ('0.01', '0.02'),    '0.08': ('0.02', '0.04'),
@@ -120,7 +121,7 @@ class PartyPoker(HandHistoryConverter):
              ((?P<CASHBI>[%(NUM)s]+)\s*(?:%(LEGAL_ISO)s)?\s*)(?P<FAST2>fastforward\s)?(?P<LIMIT2>(NL|PL|FL|))?\s*
             )
             (Tourney\s*)?
-            (?P<GAME>(Texas\sHold\'?em|Hold\'?em|Omaha\sHi-Lo|Omaha\sHi/Lo|Omaha(\sHi)?|7\sCard\sStud\sHi-Lo|7\sCard\sStud\sHi/Lo|7\sCard\sStud|Double\sHold\'?em|Short\sDeck))\s*
+            (?P<GAME>(Texas\sHold\'?em|Hold\'?em|Omaha\sHi-Lo|Omaha\sHi/Lo|Omaha(\sHi)?|7\sCard\sStud\sHi-Lo|7\sCard\sStud\sHi/Lo|7\sCard\sStud|Double\sHold\'?em|Short\sDeck|ShortDeck\sTexas\sHoldem))\s*
             (Game\sTable\s*)?
             (
              (\((?P<LIMIT>(NL|PL|FL|Limit|))\)\s*)?
@@ -236,7 +237,7 @@ class PartyPoker(HandHistoryConverter):
                 r"%(PLYR)s posts big blind \+ dead [%(BRAX)s]?%(CUR_SYM)s?(?P<BBNDEAD>[.,0-9]+)\s*%(CUR_SYM)s?[%(BRAX)s]?\.?\s*$" %  subst,
                 re.MULTILINE)
             self.re_PostBUB = re.compile(
-                r"%(PLYR)s posts button blind  ?[%(BRAX)s]?%(CUR_SYM)s?(?P<BUB>[.,0-9]+)\s*%(CUR)s?[%(BRAX)s]?\.?\s*$" %  subst,
+                r"%(PLYR)s posts button (?:blind|ante)  ?[%(BRAX)s]?%(CUR_SYM)s?(?P<BUB>[.,0-9]+)\s*(%(CUR)s)?[%(BRAX)s]?\.?\s*$" %  subst,
                 re.MULTILINE)
             self.re_Antes = re.compile(
                 r"%(PLYR)s posts ante( of)? [%(BRAX)s]?%(CUR_SYM)s?(?P<ANTE>[.,0-9]+)\s*(%(CUR)s)?[%(BRAX)s]?\.?\s*$" %  subst,

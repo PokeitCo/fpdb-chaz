@@ -156,7 +156,7 @@ class PokerStars(HandHistoryConverter):
           \(?                            # open paren of the stakes
           (?P<CURRENCY>%(LS)s|)?
           (ante\s\d+,\s)?
-          ((?P<SB>[.0-9]+)/(%(LS)s)?(?P<BB>[.0-9]+)(\s-\sAnte\s(%(LS)s)?[.0-9]+)?|Button\sBlind\s(?P<CURRENCY1>%(LS)s|)(?P<BUB>[.0-9]+)\s\-\sAnte\s(%(LS)s)?[.0-9]+\s)
+          ((?P<SB>[.0-9]+)/(%(LS)s)?(?P<BB>[.0-9]+)(\s-\sAnte\s(%(LS)s)?[.0-9]+)?|Button\sBlind(\s|\xc2\s|\ufffd)(?P<CURRENCY1>%(LS)s|)(?P<BUB>[.0-9]+)\s\-\sAnte(\s|\xc2\s|\ufffd)(%(LS)s)?[.0-9]+\s)   # a no-break space can be damaged
           (?P<CAP>\s-\s[%(LS)s]?(?P<CAPAMT>[.0-9]+)\sCap\s-\s)?        # Optional Cap part
           \s?(?P<ISO>%(LEGAL_ISO)s)?
           \)                        # close paren of the stakes
