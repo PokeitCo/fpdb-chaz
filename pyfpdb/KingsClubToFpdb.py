@@ -766,6 +766,8 @@ class KingsClub(HandHistoryConverter):
                     newcards = [x for x in action.group('DRAWS1').split(' ') if x != 'X']
                     discards = action.group('CARDS').split(' ')
                     laststreet = hand.allStreets[hand.allStreets.index(street)-1]
+                    if hand.gametype['category'] in ('drawmaha', 'dramadugi'):
+                        laststreet = 'DEAL'  # the one draw is from the dealt hand: no cards change on the flop itself
                     oldcards = [x for x in hand.join_holecards(player, True, laststreet) if x not in discards]
                     hand.addHoleCards(street, player, open=newcards, closed=oldcards, shown=False, mucked=False, dealt=False)
             elif action.group('ATYPE') == ' draws':

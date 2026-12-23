@@ -1320,6 +1320,9 @@ class DrawHand(Hand):
             self.actionStreets += ['DRAWTWO', 'DRAWTHREE']
         self.discardStreets = self.holeStreets
         self.communityStreets = []
+        if gametype['category'] in ('drawmaha', 'dramadugi'):
+            # Draw games with a flop, turn and river, kept under the draw streets' names
+            self.communityStreets = ['DRAWONE', 'DRAWTWO', 'DRAWTHREE']
         Hand.__init__(self, self.config, sitename, gametype, handText)
         self.sb = gametype['sb']
         self.bb = gametype['bb']
@@ -1345,6 +1348,9 @@ class DrawHand(Hand):
             hhc.readButton(self)
             hhc.readHoleCards(self)
             hhc.readShowdownActions(self)
+            for street in self.communityStreets:
+                if self.streets[street]:
+                    hhc.readCommunityCards(self, street)
             # Read actions in street order
             for street in self.streetList:
                 if self.streets[street]:
