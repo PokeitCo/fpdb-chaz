@@ -19,6 +19,7 @@
 import L10n
 _ = L10n.get_translation()
 import Card
+import HandNames
 from decimal_wrapper import Decimal, ROUND_DOWN
 
 import sys
@@ -163,6 +164,7 @@ class DerivedStats():
         if pokereval and hand.gametype['category'] in Card.games:
             self.assembleHandsStove(hand)
             self.assembleHandsPots(hand)
+            HandNames.nameHands(pokereval, hand, self.handsplayers, self.handsactions)
 
     def getHands(self):
         return self.hands
@@ -412,9 +414,14 @@ class DerivedStats():
         holecards, holeplayers, allInStreets = {}, [], hand.allStreets[1:]
         base, evalgame, hilo, streets, last, hrange = Card.games[category]
         evalgame = getEvalGame(hand)
-        # Only short deck needs to name the game: two rankings share its cards
-        rankBy = {'game': evalgame} if category == '6_holdem' else {}
         hiLoKey = {'h': [('h', 'hi')], 'l': [('l', 'low')], 's': [('h', 'hi'),('l', 'low')], 'r': [('l', 'hi')]}
+        # Most games are ranked by side alone. Short deck has two rankings for the same cards, and a low
+        # is an eight or better unless the game is named. A pokereval from before the low games were
+        # added ranks them as it did
+        rankBy = {}
+        if category == '6_holdem' or evalgame in getattr(pokereval, 'LOW_GAMES', ()):
+            rankBy = {'game': evalgame}
+            hiLoKey['r'] = [('l', 'low')]
         boards = self.getBoardsDict(hand, base, streets) 
         for player in hand.players:
             pname = player[1]
