@@ -360,7 +360,9 @@ class PokerStarsSummary(TourneySummary):
                 self.isKO = True
                 
             
-            re_HTMLEntries = re.compile(ur'<td align="center">%s</td>.+?<td align="?right"?>(?P<RANK>[,.0-9]+)</td>' % self.tourNo, re.IGNORECASE)
+            # The number is also in the row of a satellite that won a seat here, but as its last cell.
+            # So a match can't go on into the next row
+            re_HTMLEntries = re.compile(ur'<td align="center">%s</td>((?!<tr|</tr).)+?<td align="?right"?>(?P<RANK>[,.0-9]+)</td>' % self.tourNo, re.IGNORECASE)
             m = re_HTMLEntries.finditer(self.header)
             entries = []
             for a in m:

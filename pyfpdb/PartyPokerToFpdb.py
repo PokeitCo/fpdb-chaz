@@ -22,6 +22,8 @@ import L10n
 _ = L10n.get_translation()
 
 import sys
+import calendar
+import zlib
 from collections import defaultdict
 
 from Configuration import LOCALE_ENCODING
@@ -481,7 +483,8 @@ class PartyPoker(HandHistoryConverter):
 
             if key == 'HID':
                 if str(info[key]) == '1111111111':
-                    hand.handid = str(int(time.time()*1000))
+                    # Not a number: set below, from the start time
+                    hand.handid = None
                     hand.roundPenny = True
                 else:
                     if re.search('[a-z]', info[key]):
@@ -549,6 +552,16 @@ class PartyPoker(HandHistoryConverter):
                 hand.buyin = 0
                 hand.fee = 0
                 hand.buyinCurrency = "NA"
+
+        if hand.handid is None:
+            hand.handid = self.numberFromText(hand)
+
+    def numberFromText(self, hand):
+        """Converted hands all have the number 1111111111. Use the start time in milliseconds instead.
+        The hand only gives seconds, so the last three digits come from its text: the same hand always
+        gets the same number, and two tables that start in the same second don't"""
+        seconds = calendar.timegm(hand.startTime.utctimetuple())
+        return str(seconds * 1000 + zlib.crc32(hand.handText.strip().encode('utf-8')) % 1000)
 
     def readButton(self, hand):
         m = self.re_Button.search(hand.handText)

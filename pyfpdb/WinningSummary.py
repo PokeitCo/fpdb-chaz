@@ -141,7 +141,7 @@ class WinningSummary(TourneySummary):
                 
         if self.gametype['category'] == 'holdem':
             self.gametype['limitType'] = 'nl'
-        elif self.gametype['category'] == 'omaha':
+        elif self.gametype['category'] in ('omahahi', 'omahahilo'):
             self.gametype['limitType'] = 'pl'
         else:
             self.gametype['limitType'] = 'fl'
@@ -212,7 +212,9 @@ class WinningSummary(TourneySummary):
         rebuyCount = None
         addOnCount = None
         koCount = None
-        rank = 9999 #fix with lookups
+        # The report doesn't say where the player finished. addPlayer drops the winnings of a player
+        # without a rank, so it is taken out again below
+        rank = 9999
         
         if 'WINNINGS' in info and info['WINNINGS'] != None:
             winnings = int(100*Decimal(self.clearMoneyString(info['WINNINGS'])))
@@ -228,4 +230,5 @@ class WinningSummary(TourneySummary):
         self.hero = info['PNAME']
             
         self.addPlayer(rank, info['PNAME'], winnings, self.currency, rebuyCount, addOnCount, koCount)
+        self.ranks[info['PNAME']][-1] = None
         

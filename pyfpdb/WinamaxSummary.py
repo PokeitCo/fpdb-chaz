@@ -276,9 +276,11 @@ class WinamaxSummary(TourneySummary):
             if 'sng' in mg['MODE']:
                 self.isSng = True
         if 'SPEED' in mg and mg['SPEED'] != None:
-            if mg['SPEED']=='turbo':
+            # Files with Windows line ends leave one on the value
+            speed = mg['SPEED'].strip()
+            if speed=='turbo':
                 self.speed = 'Hyper'
-            elif mg['SPEED']=='semiturbo':
+            elif speed=='semiturbo':
                 self.speed = 'Turbo'
             
         if 'PNAME' in mg and mg['PNAME'] is not None:

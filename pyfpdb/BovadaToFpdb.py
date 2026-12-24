@@ -249,8 +249,11 @@ class Bovada(HandHistoryConverter):
                     log.error(_("BovadaToFpdb.determineGameType: Lim_Blinds has no lookup for '%s' - '%s'") % (mg['BB'], tmp))
                     raise FpdbParseError
             else:
-                info['sb'] = str((Decimal(info['sb'])/2).quantize(Decimal("0.01")))
-                info['bb'] = str(Decimal(info['sb']).quantize(Decimal("0.01")))   
+                # The header gives the blinds, unless its first number is the big blind that was posted
+                m1 = self.re_PostBB.search(handText)
+                if m1 and Decimal(self.clearMoneyString(m1.group('BB'))) == Decimal(info['sb']):
+                    info['bb'] = info['sb']
+                    info['sb'] = str((Decimal(info['bb'])/2).quantize(Decimal("0.01")))
 
         return info
 
@@ -427,29 +430,23 @@ class Bovada(HandHistoryConverter):
         if not hand.streets.get(firststreet):
             hand.streets[firststreet] = hand.handText
         if hand.gametype['base'] == "hold":
-            if True: #hand.gametype['fast']:
-                for street in ('FLOP', 'TURN', 'RIVER'):
-                    m1 = self.re_Board2[street].search(hand.handText)
-                    if m1 and m1.group('CARDS') and not hand.streets.get(street):
-                        hand.streets[street] = m1.group('CARDS')
-            else:
-                m1 = self.re_Board1.search(hand.handText)
-                for street in ('FLOP', 'TURN', 'RIVER'):
-                    if m1 and m1.group(street) and not hand.streets.get(street):
-                        hand.streets[street] = m1.group(street)
-            
+            for street in ('FLOP', 'TURN', 'RIVER'):
+                cards = self.boardCards(hand, street)
+                if cards and not hand.streets.get(street):
+                    hand.streets[street] = cards
+
+    def boardCards(self, hand, street):
+        """The cards of a street, from its own line. Hands from 2012 only have the board in the summary"""
+        m = self.re_Board2[street].search(hand.handText)
+        if not m and not self.re_Board2['FLOP'].search(hand.handText):
+            m = self.re_Board1.search(hand.handText)
+            return m.group(street) if m else None
+        return m.group('CARDS') if m else None
 
     def readCommunityCards(self, hand, street): # street has been matched by markStreets, so exists in this hand
-        if True: #hand.gametype['fast']:
-            m = self.re_Board2[street].search(hand.handText)
-            if m and m.group('CARDS'):
-                hand.setCommunityCards(street, m.group('CARDS').split(' '))
-        else:
-            if street in ('FLOP','TURN','RIVER'):   # a list of streets which get dealt community cards (i.e. all but PREFLOP)
-                m = self.re_Board1.search(hand.handText)
-                if m and m.group(street):
-                    cards = m.group(street).split(' ')
-                    hand.setCommunityCards(street, cards)
+        cards = self.boardCards(hand, street)
+        if cards:
+            hand.setCommunityCards(street, cards.split(' '))
 
     def readAntes(self, hand):
         antes = None
@@ -529,12 +526,13 @@ class Bovada(HandHistoryConverter):
         
     def fixBlinds(self, hand):
         if hand.gametype['sb'] == None and hand.gametype['bb'] != None:
-            BB = str(Decimal(hand.gametype['bb']) * 2)
-            if self.Lim_Blinds.get(BB) != None:
-                hand.gametype['sb'] = self.Lim_Blinds.get(BB)[0]
+            # The hand can say 0.5 where the table says 0.50
+            for k, v in self.Lim_Blinds.iteritems():
+                if Decimal(hand.gametype['bb']) == Decimal(v[1]):
+                    hand.gametype['sb'] = v[0]
         elif hand.gametype['bb'] == None and hand.gametype['sb'] != None:
             for k, v in self.Lim_Blinds.iteritems():
-                if hand.gametype['sb'] == v[0]:
+                if Decimal(hand.gametype['sb']) == Decimal(v[0]):
                     hand.gametype['bb'] = v[1]
         if hand.gametype['sb'] == None or hand.gametype['bb'] == None:
             log.error(_("BovadaToFpdb.fixBlinds: Failed to fix blinds") + " Hand ID: %s" % (hand.handid, ))
@@ -556,14 +554,17 @@ class Bovada(HandHistoryConverter):
                         newcards = found.group('NEWCARDS').split(' ')
                         hand.addHoleCards(street, hand.hero, closed=newcards, shown=False, mucked=False, dealt=True)
                     
-        for street, text in hand.streets.iteritems():
-            if not text or street in ('PREFLOP', 'DEAL'): continue  # already done these
-            m = self.re_ShowdownAction.finditer(hand.streets[street])
-            foundDict = None
-            for found in m:
-                if foundDict!=found.groupdict():
-                    foundDict = found.groupdict()
-                    player = self.playerSeatFromPosition('BovadaToFpdb.readHoleCards', hand.handid, found.group('PNAME'))
+        if hand.gametype['base'] == 'stud':
+            # A street's cards come before its betting, and after an all-in the rest come in one go.
+            # So count what each player was dealt: three cards, then one for each street
+            dealt = {}
+            for found in self.re_ShowdownAction.finditer(hand.handText):
+                player = self.playerSeatFromPosition('BovadaToFpdb.readHoleCards', hand.handid, found.group('PNAME'))
+                lines = dealt.setdefault(player, [])
+                # Some files have every line twice
+                if found.group('CARDS') not in lines and len(lines) < 5:
+                    lines.append(found.group('CARDS'))
+                    street = ('THIRD', 'FOURTH', 'FIFTH', 'SIXTH', 'SEVENTH')[len(lines) - 1]
                     if street != 'SEVENTH' or found.group('HERO'):
                         newcards = found.group('CARDS').split(' ')
                         oldcards = []

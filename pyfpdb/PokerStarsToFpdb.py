@@ -187,8 +187,10 @@ class PokerStars(HandHistoryConverter):
     re_TailSplitHands   = re.compile('(\n\n\n+)')
     re_Button       = re.compile('Seat #(?P<BUTTON>\d+) is the button', re.MULTILINE)
     re_Board        = re.compile(r"\[(?P<CARDS>.+)\]")
+    re_BadFlop      = re.compile(r"\*\*\* FLOP \*\*\* \[(?P<CARDS>\S\S( \S\S){3,})\]")
+    re_SummaryBoard = re.compile(r"^Board \[(?P<FLOP>\S\S \S\S \S\S)", re.MULTILINE)
     re_Board2       = re.compile(r"\[(?P<C1>\S\S)\] \[(\S\S)?(?P<C2>\S\S) (?P<C3>\S\S)\]")
-    re_DateTime1     = re.compile("""(?P<Y>[0-9]{4})\/(?P<M>[0-9]{2})\/(?P<D>[0-9]{2})[\- ]+(?P<H>[0-9]+):(?P<MIN>[0-9]+):(?P<S>[0-9]+)(\s(?P<TZ>[A-Z]+))?""", re.MULTILINE)
+    re_DateTime1     = re.compile("""(?P<Y>[0-9]{4})\/(?P<M>[0-9]{2})\/(?P<D>[0-9]{2})[\- ]+(?P<H>[0-9]+):(?P<MIN>[0-9]+):(?P<S>[0-9]+)(\s(?P<TZ>[A-Z]+)(?![A-Za-z]))?""", re.MULTILINE)
     re_DateTime2     = re.compile("""(?P<Y>[0-9]{4})\/(?P<M>[0-9]{2})\/(?P<D>[0-9]{2})[\- ]+(?P<H>[0-9]+):(?P<MIN>[0-9]+)""", re.MULTILINE)
     # revised re including timezone (not currently used):
     #re_DateTime     = re.compile("""(?P<Y>[0-9]{4})\/(?P<M>[0-9]{2})\/(?P<D>[0-9]{2})[\- ]+(?P<H>[0-9]+):(?P<MIN>[0-9]+):(?P<S>[0-9]+) \(?(?P<TZ>[A-Z0-9]+)""", re.MULTILINE)
@@ -453,8 +455,7 @@ class PokerStars(HandHistoryConverter):
                     tz = "ET"
                     for a in m1:
                         datetimestr = "%s/%s/%s %s:%s:%s" % (a.group('Y'), a.group('M'),a.group('D'),a.group('H'),a.group('MIN'),a.group('S'))
-                        tz = "UTC" if a.group('TZ') in ("UTC", "GMT") else "ET"
-                        #tz = a.group('TZ')  # just assume ET??
+                        tz = a.group('TZ') or "ET"
                         #print "   tz = ", tz, " datetime =", datetimestr
                     hand.startTime = datetime.datetime.strptime(datetimestr, "%Y/%m/%d %H:%M:%S") # also timezone at end, e.g. " ET"
                     hand.startTime = HandHistoryConverter.changeTimezone(hand.startTime, tz, "UTC")
@@ -592,6 +593,13 @@ class PokerStars(HandHistoryConverter):
                 hand.handText = ""
                 for i in discard_split:
                     hand.handText += i
+
+        # Some Omaha hands print the hero's cards as the flop. The summary has the real board
+        m = self.re_BadFlop.search(hand.handText)
+        board = self.re_SummaryBoard.search(hand.handText)
+        if m and board:
+            flop, wrong = board.group('FLOP'), re.escape(m.group('CARDS'))
+            hand.handText = re.sub(r"(\*\*\* (?:FLOP|TURN|RIVER) \*\*\* \[)" + wrong, r"\g<1>" + flop, hand.handText)
 
         # PREFLOP = ** Dealing down cards **
         # This re fails if,  say, river is missing; then we don't get the ** that starts the river.

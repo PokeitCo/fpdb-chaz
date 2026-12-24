@@ -165,7 +165,7 @@ class BetOnline(HandHistoryConverter):
                         (\son|\scards?)?
                         (\s\[(?P<CARDS>.+?)\])?\.?\s*$"""
                          %  substitutions, re.MULTILINE|re.VERBOSE)
-    re_ShowdownAction   = re.compile(r"^%s: shows (?P<CARDS>.*)" % substitutions['PLYR'], re.MULTILINE)
+    re_ShowdownAction   = re.compile(r"^%s:? shows (?P<CARDS>.*)" % substitutions['PLYR'], re.MULTILINE)
     re_sitsOut          = re.compile("^%s sits out" %  substitutions['PLYR'], re.MULTILINE)
     re_JoinsTable       = re.compile("^.+ joins the table at seat #\d+", re.MULTILINE)
     re_TotalPot         = re.compile(r"^Total pot (?P<POT>[%(NUM)s]+)( \| Rake (?P<RAKE>[%(NUM)s]+))?", re.MULTILINE)
@@ -596,7 +596,7 @@ class BetOnline(HandHistoryConverter):
     def readShowdownActions(self, hand):
 # TODO: pick up mucks also??
         for shows in self.re_ShowdownAction.finditer(hand.handText):            
-            cards = shows.group('CARDS').split(' ')
+            cards = shows.group('CARDS').strip('[] ').split(' ')
             cards = [c[:-1].replace('10', 'T') + c[-1].lower() for c in cards]
             hand.addShownCards(cards, shows.group('PNAME'))
 

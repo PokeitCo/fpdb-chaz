@@ -243,6 +243,8 @@ class Absolute(HandHistoryConverter):
             hand.tablename = 'TABLE'
 
         hand.startTime = datetime.datetime.strptime(m.group('DATETIME'), "%Y-%m-%d %H:%M:%S")
+        if m.group('TZ') == 'ET':
+            hand.startTime = HandHistoryConverter.changeTimezone(hand.startTime, "ET", "UTC")
 
         if hand.gametype['type']=='tour':
             hand.buyin = 0
@@ -402,6 +404,10 @@ class Absolute(HandHistoryConverter):
                 bet = action.group('BET').replace(',', '')
                 hand.setUncalledBets(None)
                 hand.addCall( street, action.group('PNAME'), bet)
+            elif action.group('ATYPE') == 'All-In ' and action.group('BET') is not None:
+                # A bet, or a call for less. The amount is what the player put in
+                hand.setUncalledBets(None)
+                hand.addAllIn( street, action.group('PNAME'), action.group('BET'))
             elif action.group('ATYPE') == 'Bets ' or action.group('ATYPE') == 'All-In ':
                 if action.group('BET') == None:
                     # timeout all-in
