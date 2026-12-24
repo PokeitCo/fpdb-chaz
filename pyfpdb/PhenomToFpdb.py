@@ -31,6 +31,10 @@ rewrites each hand into the PokerStars layout and lets PokerStarsToFpdb read it:
   'brings in for $0.00'.
 - In draw games the hero's new cards come as 'X: draws [cards]' after the
   discard line; PokerStars writes 'Dealt to X [kept] [new]'.
+- Fixed limit cash games with blinds give the blinds in the header, not the bets:
+  '($1000.00/$2000.00)' has a $2000 big blind and $2000/$4000 bets. Stud games and
+  tournaments give the bets, like PokerStars.
+- A draw tournament can put the limit before the game: 'Pot Limit 2-7 Triple Draw'.
 - Hands from before May 2026 write the hero's draws as repeated
   'Dealt to X [whole hand]' lines, and leave out the street markers between the
   draws. Those hands keep their betting on one street.
@@ -58,6 +62,7 @@ class Phenom(PokerStars):
               '2-7 Triple Draw' : ('draw', '27_3draw'),
               '2-7 Single Draw' : ('draw', '27_1draw'),
               'A-5 Triple Draw' : ('draw', 'a5_3draw'),
+                     '2-7 Razz' : ('stud', '27_razz'),
                       'Badeucy' : ('draw', 'badeucey'),
              })
 
@@ -67,11 +72,12 @@ class Phenom(PokerStars):
     re_GameInfo = re.compile(
         PokerStars.re_GameInfo.pattern.replace(
             u'(?P<SITE>PokerStars|', u'(?P<SITE>Phenom\\sPoker|PokerStars|', 1).replace(
-            u'(?P<GAME>', u'(?P<GAME>A\\-5\\sTriple\\sDraw|Badeucy|', 1),
+            u'(?P<GAME>', u'(?P<GAME>A\\-5\\sTriple\\sDraw|Badeucy|2\\-7\\sRazz|', 1),
         PokerStars.re_GameInfo.flags)
 
     re_Header   = re.compile(u'^Phenom\sPoker\sHand\s\#(?P<HID>[0-9a-f]+):\s+'
                              u'(Tournament\s\#(?P<TOURNO>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}),\s)?')
+    re_LimitFirst = re.compile(u'(?P<LIMIT>(No |Pot |Fixed |)Limit) (?P<GAME>(2-7|A-5) (Triple|Single) Draw)(?= - Level)')
     re_ZeroCall = re.compile(u'^(?P<PNAME>.+?): calls (\$|)0(\.00)?\s*$', re.MULTILINE)
     re_Discard  = re.compile(u'^(?P<PNAME>.+?): discards \d+ cards? \[(?P<CARDS>[^\]]+)\]\s*$')
     re_Draws    = re.compile(u'^(?P<PNAME>.+?): draws \[(?P<CARDS>[^\]]+)\]\s*$')
@@ -91,6 +97,10 @@ class Phenom(PokerStars):
     def processHand(self, handText):
         return PokerStars.processHand(self, self.toStars(handText))
 
+    def limitBlinds(self, mg, handText):
+        """Phenom's header has the blinds themselves."""
+        return mg['SB'], mg['BB']
+
     def toStars(self, handText):
         """Rewrite one Phenom hand into the PokerStars layout."""
         m = self.re_Header.match(handText)
@@ -100,6 +110,7 @@ class Phenom(PokerStars):
                 head += u'Tournament #%d, ' % self.tourneyNo(m.group('TOURNO'))
             handText = head + handText[m.end():]
         first, nl, rest = handText.partition(u'\n')
+        first = self.re_LimitFirst.sub(u'\\g<GAME> \\g<LIMIT>', first)
         first = first.replace(u'2-7 Triple Draw ', u'Triple Draw 2-7 Lowball ')
         first = first.replace(u'2-7 Single Draw ', u'Single Draw 2-7 Lowball ')
         handText = first + nl + rest
