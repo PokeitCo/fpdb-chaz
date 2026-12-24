@@ -596,7 +596,7 @@ class Hand(object):
                 self.sitout.add(name)
                 
     def removePlayer(self, name):
-        if self.stacks.get(name):
+        if name in self.stacks:
             self.players = [p for p in self.players if p[1]!=name]
             del self.stacks[name]
             self.pot.removePlayer(name)
