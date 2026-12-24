@@ -8951,6 +8951,13 @@ class Sql:
                                                        WHERE tourneyId=%s
         """
 
+        self.query['getTypedTourneysPlayers'] = """SELECT tp.id, tp.tourneyId, tp.playerId, tp.comment
+                                                FROM TourneysPlayers tp
+                                                INNER JOIN Tourneys t ON (t.id = tp.tourneyId)
+                                                INNER JOIN TourneyTypes tt ON (tt.id = t.tourneyTypeId)
+                                                WHERE t.siteTourneyNo=%s AND tt.siteId=%s AND tp.comment LIKE 'typed:%%'
+        """
+
         self.query['updateTourneysPlayer'] = """UPDATE TourneysPlayers
                                                  SET rank = %s,
                                                      winnings = %s,
