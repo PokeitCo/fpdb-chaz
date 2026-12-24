@@ -441,7 +441,7 @@ class PokerStarsSummary(TourneySummary):
                 else:
                     targetBuyin, targetCurrency = 21500, "USD"  
             else:
-                self.prizepool = int(Decimal(self.clearMoneyString(mg['PRIZEPOOL'])))
+                self.prizepool = int(100*Decimal(self.clearMoneyString(mg['PRIZEPOOL'])))
         if 'ENTRIES'   in mg: self.entries               = int(mg['ENTRIES'])
         if 'SATELLITE' in mg and mg['SATELLITE'] != None:
             self.isSatellite = True

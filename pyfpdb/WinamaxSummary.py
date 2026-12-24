@@ -139,7 +139,7 @@ class WinamaxSummary(TourneySummary):
         for m in self.re_Prizepool.finditer(str(div)):
             mg = m.groupdict()
             #print mg
-            self.prizepool = mg['PRIZEPOOL'].replace(u',','.')
+            self.prizepool = int(100*Decimal(mg['PRIZEPOOL'].replace(u',','.')))
             
 
         for m in self.re_GameType.finditer(str(tl[0])):

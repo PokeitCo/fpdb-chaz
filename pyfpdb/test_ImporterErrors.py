@@ -27,6 +27,7 @@ import CakeToFpdb
 import EntractionToFpdb
 import EverleafToFpdb
 import iPokerToFpdb
+import MergeSummary
 import MergeToFpdb
 import PacificPokerToFpdb
 import PartyPokerToFpdb
@@ -392,11 +393,16 @@ def test_merge_seats_after_stakes():
 
 # --- Summaries
 
-def summary(cls, text, header=''):
+class NoDatabase(object):
+    def __getattr__(self, name):
+        return lambda *args, **kwargs: None
+
+
+def summary(cls, text, header='', path='-'):
     s = cls.__new__(cls)
     s.hhtype = getattr(cls, 'hhtype', 'summary')    # normally set as the file is read
     s.parseSummary, parse_later = lambda: None, cls.parseSummary
-    s.__init__(db=object(), config=config, siteName='PokerStars', summaryText=text, header=header)
+    s.__init__(db=NoDatabase(), config=config, siteName='PokerStars', summaryText=text, in_path=path, header=header)
     parse_later(s)
     return s
 
@@ -420,6 +426,18 @@ Place: 2, Player: Bert, Won: %(cur)s0.00,
 
 def test_pokertracker_prize_pool_in_cents():
     assert summary(PokerTrackerSummary.PokerTrackerSummary, PT4 % {'cur': '$'}).prizepool == 15000
+
+
+def test_stars_prize_pool_in_cents():
+    text = sample('summaries', 'Stars', 'NLHE-USD-MTT-4max-2.00-201011.Stars.local.format.txt')
+    result = summary(PokerStarsSummary.PokerStarsSummary, text)
+    assert (result.buyin, int(result.entries), result.prizepool) == (200, 440, 88000)
+
+
+def test_merge_prize_pool_in_cents():
+    path = os.path.join(HERE, 'regression-test-files', 'tour', 'Merge', 'Flop', 'NLHE-USD-STT-201202.exported.txt')
+    result = summary(MergeSummary.MergeSummary, sample('tour', 'Merge', 'Flop', 'NLHE-USD-STT-201202.exported.txt'), path=path)
+    assert (result.buyin, int(result.entries), result.prizepool) == (2100, 2, 4200)
 
 
 @pytest.mark.parametrize('cur', ['SC', 'P'])

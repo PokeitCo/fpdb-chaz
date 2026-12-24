@@ -208,7 +208,7 @@ class MergeSummary(TourneySummary):
                     self.isKO = True
                     self.koBounty = int(100*structure['bounty'])
                 
-                self.prizepool = sum(structure['payouts'])
+                self.prizepool = int(round(100*sum(structure['payouts'])))
                 payouts = len(structure['payouts'])
                 self.isSng     = True
                 
@@ -339,7 +339,7 @@ class MergeSummary(TourneySummary):
                 m = self.re_HTMLPrizepool.search(str(p))
                 if m:
                     #print "DEBUG: re_HTMLPrizepool: '%s'" % m.group('PRIZEPOOL')
-                    self.prizepool = int(self.convert_to_decimal(m.group('PRIZEPOOL').strip()))
+                    self.prizepool = int(100*self.convert_to_decimal(m.group('PRIZEPOOL').strip()))
                 m = self.re_HTMLBuyIn.search(str(p))
                 if m:
                     #print "DEBUG: re_HTMLBuyIn: '%s'" % m.group('BUYIN')
