@@ -7283,10 +7283,10 @@ class Sql:
                 street0Aggr,
                 street0CalledRaiseChance,
                 street0CalledRaiseDone,
-                street0_3BChance,
-                street0_3BDone,
                 street0_2BChance,
                 street0_2BDone,
+                street0_3BChance,
+                street0_3BDone,
                 street0_4BChance,
                 street0_4BDone,
                 street0_C4BChance,
@@ -8949,6 +8949,13 @@ class Sql:
         self.query['getTourneysPlayersByTourney'] = """SELECT playerId, entryId
                                                        FROM TourneysPlayers
                                                        WHERE tourneyId=%s
+        """
+
+        self.query['getTypedTourneysPlayers'] = """SELECT tp.id, tp.tourneyId, tp.playerId, tp.comment
+                                                FROM TourneysPlayers tp
+                                                INNER JOIN Tourneys t ON (t.id = tp.tourneyId)
+                                                INNER JOIN TourneyTypes tt ON (tt.id = t.tourneyTypeId)
+                                                WHERE t.siteTourneyNo=%s AND tt.siteId=%s AND tp.comment LIKE 'typed:%%'
         """
 
         self.query['updateTourneysPlayer'] = """UPDATE TourneysPlayers

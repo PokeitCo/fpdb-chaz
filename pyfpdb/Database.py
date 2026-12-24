@@ -3344,6 +3344,48 @@ class Database:
             return True
         return False
     
+    def replaceTypedResults(self, summary):
+        """\
+Makes room for the site's own result where the player typed one in by hand.
+pokeit.co fills what a site left out into TourneysPlayers, Tourneys and TourneyTypes, and notes in
+TourneysPlayers.comment which columns those are: 'typed:<stamp> rank winnings t.entries tt.buyin'.
+The functions below keep what the database already has, so a typed value that this summary knows
+better is emptied here first. The stamp becomes 'site': pokeit.co then compares the two and tells
+the player when they differ (lib/TourneyResults.php there).
+"""
+        summary.typedTourneyType = set()
+        cursor = self.get_cursor()
+        q = self.sql.query['getTypedTourneysPlayers'].replace('%s', self.sql.query['placeholder'])
+        cursor.execute(q, (summary.tourNo, summary.siteId))
+        names = dict((playerId, name) for name, playerId in summary.dbid_pids.iteritems())
+        known = set()
+        if summary.entries:   known.add('t.entries')
+        if summary.prizepool: known.add('t.prizepool')
+        if summary.buyinCurrency not in (None, '', 'NA'): known.add('tt.currency')
+        if summary.buyin or summary.fee or summary.buyinCurrency=='FREE': known.update(('tt.buyin', 'tt.fee'))
+        for attribute, column in (('isRebuy', 'tt.rebuy'), ('rebuyCost', 'tt.rebuycost'), ('isAddOn', 'tt.addon'),
+                                  ('addOnCost', 'tt.addoncost'), ('isKO', 'tt.knockout'), ('koBounty', 'tt.kobounty')):
+            if getattr(summary, attribute): known.add(column)
+        for tpid, tourneyId, playerId, comment in cursor.fetchall():
+            typed = comment.split(' ')[1:]
+            gone = known.intersection(typed)
+            player = names.get(playerId)
+            if player in summary.players:
+                for attribute, column in (('ranks', 'rank'), ('winnings', 'winnings'), ('winningsCurrency', 'winningscurrency'),
+                                          ('rebuyCounts', 'rebuycount'), ('addOnCounts', 'addoncount'), ('koCounts', 'kocount')):
+                    # any entry: what was typed is for all of the player's entries together
+                    if column in typed and [v for v in getattr(summary, attribute)[player] if v is not None]:
+                        gone.add(column)
+            if not gone: continue
+            summary.typedTourneyType.update(c[3:] for c in gone if c.startswith('tt.'))
+            tourney = [c[2:] for c in gone if c.startswith('t.')]
+            if tourney:
+                q = 'UPDATE Tourneys SET %s WHERE id=%s' % (', '.join(c + '=NULL' for c in tourney), self.sql.query['placeholder'])
+                cursor.execute(q, (tourneyId,))
+            columns = [c + '=NULL' for c in gone if '.' not in c] + ['comment=' + self.sql.query['placeholder']]
+            q = 'UPDATE TourneysPlayers SET %s WHERE id=%s' % (', '.join(columns), self.sql.query['placeholder'])
+            cursor.execute(q, (' '.join(['typed:site'] + [c for c in typed if c not in gone]), tpid))
+
     def createOrUpdateTourneyType(self, obj):
         ttid, _ttid, updateDb = None, None, False
         setattr(obj, 'limitType', obj.gametype['limitType'])
@@ -3363,6 +3405,8 @@ class Database:
                              , ('timeAmt', 'timeamt'), ('isSatellite', 'satellite'), ('isDoubleOrNothing', 'doubleornothing'), ('isCashOut', 'cashout')
                              , ('isOnDemand', 'ondemand'), ('isFlighted', 'flighted'), ('isGuarantee', 'guarantee'), ('guaranteeAmt', 'guaranteeamt'))
             resultDict = dict(zip(columnNames, result))
+            for dbField in getattr(obj, 'typedTourneyType', ()): #typed in by hand on the site and now in the summary
+                resultDict[dbField] = 'NA' if dbField == 'currency' else 0
             ttid = resultDict["id"]
             for ev in expectedValues:
                 objField, dbField = ev
@@ -3573,7 +3617,9 @@ class Database:
 
             tourneyId = resultDict["id"]
             for ev in expectedValues :
-                if getattr(summary, ev[0])==None and resultDict[ev[1]]!=None:#DB has this value but object doesnt, so update object
+                # a summary that doesn't say how many entries or what prize pool there was has 0
+                unknown = getattr(summary, ev[0])==None or (ev[0] in ('entries', 'prizepool') and not getattr(summary, ev[0]))
+                if unknown and resultDict[ev[1]]!=None:#DB has this value but object doesnt, so update object
                     setattr(summary, ev[0], resultDict[ev[1]])
                 elif getattr(summary, ev[0])!=None and not resultDict[ev[1]]:#object has this value but DB doesnt, so update DB
                     updateDb=True
