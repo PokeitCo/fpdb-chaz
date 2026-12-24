@@ -408,6 +408,9 @@ or None if we fail to get the info """
     def readButton(self, hand): abstract
     def readHoleCards(self, hand): abstract
     def readAction(self, hand, street): abstract
+    def betsOnFirstBoard(self, hand, street):
+        """Whether a hand dealt twice has bets on a street that only the first board has"""
+        return False
     def readCollectPot(self, hand): abstract
     def readShownCards(self, hand): abstract
     def readTourneyResults(self, hand): 

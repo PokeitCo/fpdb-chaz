@@ -47,7 +47,7 @@ class PokerStars(HandHistoryConverter):
                             'LS' : u"\$|\xe2\x82\xac|\u20ac|\£|\u20b9|\¥|Rs\.\s|", # legal currency symbols - Euro(cp1252, utf-8)
                            'PLYR': r'\s?(?P<PNAME>.+?)',
                             'CUR': u"(\$|\xe2\x82\xac|\u20ac||\£|\u20b9|\¥|Rs\.\s|)",
-                          'BRKTS': r'(\(button\) |\(small blind\) |\(big blind\) |\(button blind\) |\(button\) \(small blind\) |\(small blind\) \(button\) |\(big blind\) \(button\) |\(small blind/button\) |\(button\) \(big blind\) )?',
+                          'BRKTS': r'(?:\((?:button|small blind|big blind|button blind|small blind/button)\) )*',
                     }
 
     # translations from captured groups to fpdb info strings
@@ -253,7 +253,7 @@ class PokerStars(HandHistoryConverter):
             player_re = "(?P<PNAME>" + "|".join(map(re.escape, players)) + ")"
             subst = {
                 'PLYR': player_re,
-                'BRKTS': r'(\(button\) |\(small blind\) |\(big blind\) |\(button\) \(small blind\) |\(button\) \(big blind\) )?',
+                'BRKTS': r'(?:\((?:button|small blind|big blind|button blind|small blind/button)\) )*',
                 'CUR': u"(\$|\xe2\x82\xac|\u20ac||\£|)"
             }
             if self.siteId == 26:
@@ -742,11 +742,18 @@ class PokerStars(HandHistoryConverter):
                     hand.addHoleCards(street, player, open=newcards, closed=oldcards, shown=False, mucked=False, dealt=False)
 
 
+    def betsOnFirstBoard(self, hand, street):
+        # Club apps deal the whole hand twice: '*** FIRST FLOP ***' is where the betting is
+        return (not hand.streets.get(street) and not hand.gametype['split']
+                and self.re_Action.search(hand.streets.get(street + '1') or u'') is not None)
+
     def readAction(self, hand, street):
         if hand.gametype['split'] and street in hand.communityStreets:
             s = street + '2'
         else:
             s = street
+        if self.betsOnFirstBoard(hand, street):
+            s = street + '1'
         if not hand.streets[s]:
             return
         m = self.re_Action.finditer(hand.streets[s])
