@@ -158,3 +158,59 @@ def test_run_it_twice_street_names():
     # the older client repeats the plain names
     assert hhc.streets([u'*** RIVER *** [a]', u'*** SHOW DOWN ***', u'*** RIVER *** [b]', u'*** SHOW DOWN ***', u'*** RNG ***', u'x']) == [
         u'*** FIRST RIVER *** [a]', u'*** FIRST SHOW DOWN ***', u'*** SECOND RIVER *** [b]', u'*** SECOND SHOW DOWN ***']
+
+
+# A player who comes back posts both blinds, the small one dead
+DEAD_SMALL_BLIND = u"""Hand #100000031: Omaha Pot Limit (1.00/2.00 ante 0.20 ) 2025/01/01 12:00:00 GMT
+Table 'PLO \u20ae200 made 1' 7-max Seat #1 is the button
+Seat 1: Ann (210.50 in chips)
+Seat 3: Bob (120.40 in chips)
+Seat 4: Cid (130.30 in chips)
+Seat 5: Dee (200.00 in chips)
+Seat 6: Eve (900.20 in chips)
+Cid: posts the ante 0.20
+Dee: posts the ante 0.20
+Eve: posts the ante 0.20
+Ann: posts the ante 0.20
+Bob: posts the ante 0.20
+Cid: posts small blind 1.00
+Dee: posts big blind 2.00
+Bob: posts small blind (dead) and big blind 3.00
+*** HOLE CARDS ***
+Eve: folds
+Ann: folds
+Bob: checks
+Cid: folds
+Dee: checks
+*** FLOP *** [Ah Kh 7c]
+Bob: checks
+Dee: bets 4
+Bob: calls 4
+*** TURN *** [Ah Kh 7c] [2d]
+Bob: checks
+Dee: checks
+*** RIVER *** [Ah Kh 7c 2d] [3s]
+Bob: checks
+Dee: checks
+*** SHOW DOWN ***
+Bob: shows [Qs Qd 9c 8c] (a pair of Queens)
+Dee: shows [As Ks 9d 8d] (two pair, Aces and Kings)
+Dee collected 14.40 from pot
+*** SUMMARY ***
+Total pot 15.00 | Rake 0.60
+Board [ Ah Kh 7c 2d 3s ]
+Game ended: 2025/01/01 12:01:00 GMT
+Seat 1: Ann (button) folded before Flop
+Seat 3: Bob showed [Qs Qd 9c 8c]
+Seat 4: Cid (small blind) folded before Flop
+Seat 5: Dee (big blind) showed [As Ks 9d 8d] and won (14.40) with two pair, Aces and Kings
+Seat 6: Eve folded before Flop
+"""
+
+
+def test_dead_small_blind_and_byte_order_mark():
+    for text in (DEAD_SMALL_BLIND, u'\ufeff' + DEAD_SMALL_BLIND):
+        config.get_site_id = lambda name: 0
+        hand = converter().processHand(text)
+        assert (str(hand.totalpot), str(hand.rake)) == ('15.00', '0.60')
+        assert str(hand.collectees['Dee']) == '14.40'

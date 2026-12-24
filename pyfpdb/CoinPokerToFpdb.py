@@ -74,8 +74,8 @@ class CoinPoker(PokerStars):
     re_Identify = re.compile(u'(Coin[Pp]oker\\sHand\\s?\\#\\d+:'
                              u'|(?<!\\S)Poker\\sHand\\s\\#\\d+:(?=[^\\n]*(\u20ae|\\)\\s\\d{4}/\\d\\d/\\d\\d\\s|:\\d\\d\\sGMT))'
                              # the client's own export of 2026, copied without the site's name
-                             u'|^[ \\t]*Hand\\s\\#\\d+:\\s(NLH|PLO\\s?[456]?)\\s\\([^\\n]+\\n\\s*(Table|Tournament)\\s\\x27'
-                             u'|^[ \\t]*Hand\\s\\#\\d+:(?=[^\\n]*\\)\\s(-\\s)?\\d{4}/\\d\\d/\\d\\d\\s[\\d:]+\\sGMT))', re.MULTILINE)
+                             u'|^[\ufeff \\t]*Hand\\s\\#\\d+:\\s(NLH|PLO\\s?[456]?)\\s\\([^\\n]+\\n\\s*(Table|Tournament)\\s\\x27'
+                             u'|^[\ufeff \\t]*Hand\\s\\#\\d+:(?=[^\\n]*\\)\\s(-\\s)?\\d{4}/\\d\\d/\\d\\d\\s[\\d:]+\\sGMT))', re.MULTILINE)
 
     # Some texts have blank lines inside a hand: a new hand starts at its header
     re_SplitHands = re.compile(u'\\n\\s*(?=(?:(?:Coin[Pp]oker|Poker)\\s)?Hand\\s?\\#\\d+:|\\Z)')
@@ -139,6 +139,7 @@ class CoinPoker(PokerStars):
     re_Chips    = re.compile(u'\u20ae(?=[\\d,.])')
     re_BigNumber = re.compile(u'(?<![\\w.])\\d\\.\\d+e\\+\\d\\d(?!\\w)')
     re_Blinds   = re.compile(u'^posts (auto )?(?P<TYPE>small blind|big blind|straddle)(?P<DEAD> \\(dead\\))? (?P<AMT>[,.\\d]+)')
+    re_DeadSmall = re.compile(u'^posts small blind \\(dead\\) and big blind (?P<AMT>[,.\\d]+)')
     # A seat line with the player's number, and the times some texts add to each line
     re_NumberedSeat = re.compile(u'^Seat \\d+: (?P<PNAME>.+) (?P<NUMBER>\\(\\d{5,9}\\)) \\([\u20ae$\u20ac]?[,.\\d]+ in chips', re.MULTILINE)
     re_Stamps   = re.compile(u'( \\[(\\d\\d:\\d\\d:\\d\\d|init:[^\\]\\n]*)\\])+[ ]*$', re.MULTILINE)
@@ -156,6 +157,7 @@ class CoinPoker(PokerStars):
     re_AllInLine = re.compile(u'^.+: (bets|calls|raises) .* and is all-in$', re.MULTILINE)
 
     def processHand(self, handText):
+        handText = handText.lstrip(u'\ufeff')   # the first hand of a file can start with a byte order mark
         if self.isPartial(handText):
             raise FpdbHandPartial(_("Could not identify as a %s hand") % self.sitename)
         return PokerStars.processHand(self, self.toStars(handText))
@@ -300,6 +302,9 @@ class CoinPoker(PokerStars):
                 act = u'posts %s %s' % (m.group('TYPE'), m.group('AMT'))
                 if not m.group('DEAD'):   # a dead blind goes to the pot, not towards a call
                     put += self.amount(m)
+            elif self.re_DeadSmall.match(act):
+                act = u'posts small & big blinds %s' % self.re_DeadSmall.match(act).group('AMT')
+                put += last   # only the big blind goes towards a call
             elif act.startswith(u'posts ante '):
                 act = u'posts the ante ' + act[len(u'posts ante '):]
             elif self.re_Straddle.match(act):

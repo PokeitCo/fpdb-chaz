@@ -59,10 +59,13 @@ SITES = {u'ClubGG'    : ('ClubGG', 34),
 for name in EVENBET.split(u'|'):
     SITES[name] = SITES[u'EvenBet']
 
-re_Header     = re.compile(u'^\\s*(?P<SITE>Winning(?=\\sPoker\\sNetwork)|ClubGG|PPPoker|Pokerrr2|BetRivers(?=\\sPoker)|Poker(?=\\sHand\\s\\#\\d+:\\s+[^\\n(]*\\([\\d.,]+\\s[$\u20ac]/)|'
+re_Header     = re.compile(u'^[\ufeff\\s]*(?P<SITE>Winning(?=\\sPoker\\sNetwork)|ClubGG|PPPoker|Pokerrr2|BetRivers(?=\\sPoker)|Poker(?=\\sHand\\s\\#\\d+:\\s+[^\\n(]*\\([\\d.,]+\\s[$\u20ac]/)|'
                            + EVENBET + u')(\\sPoker(\\sNetwork)?)?\\sHand\\s\\#(?P<HID>\\d+):\\s+(Bomb\\sPot\\s+)?(?P<REST>[^\\n]*)')
-# Club apps that PokerStarsToFpdb.re_GameInfo knows by name
-re_ClubHeader = re.compile(u'^(?P<HEAD>\\s*(?:PokerMaster|PokerBros|PokerBROS|SupremaPoker|MPLPoker)\\sHand\\s\\#\\d+:\\s+)(?:Bomb\\sPot\\s+)?')
+# Club apps that PokerStarsToFpdb.re_GameInfo knows by name. The same tool writes hands under
+# other names too: they all have the time in UTC, and PokerStars itself writes ET
+re_ClubHeader = re.compile(u'^(?P<HEAD>[\ufeff\\s]*(?:(?:PokerMaster|PokerBros|PokerBROS|SupremaPoker|MPLPoker)\\sHand\\s\\#\\d+:'
+                           u'|\\w+\\sHand\\s\\#\\d+:(?=[^\\n]*\\d\\sUTC\\s*\\n))\\s+)(?:Bomb\\sPot\\s+)?')
+re_BlindRaise = re.compile(u'^(?P<PNAME>.+): posts small & big blinds (?P<REST>[$\u20ac\xa5\u20b9]?(?P<AMT>[\\d.,]+) and is all-in[ \\t]*)$', re.MULTILINE)
 re_SignAfter  = re.compile(u'(?<=[ (/])(?P<AMT>\\d[\\d.,]*) (?P<SIGN>[$\u20ac])(?=[\\s)/]|$)', re.MULTILINE)
 re_Comma      = re.compile(u'(?<=\\d),(?=\\d{3})')
 re_FlatBuyIn  = re.compile(u'^(Tournament #\\d+, )([$\u20ac\xa5][\\d.]+)(?= [A-Z]{3} )')
@@ -90,13 +93,18 @@ re_RiversWon    = re.compile(u'^(Seat \\d+: .+ and won) ([$]?[\\d.,]+)', re.MULT
 
 def toStars(handText):
     """One hand in the PokerStars layout, or the text itself when it is not one of these rooms'."""
+    m = re_Header.match(handText)
+    if m:
+        return _room(m, handText[m.end():])
     m = re_ClubHeader.match(handText)
     if m:
-        return m.group('HEAD') + _mucked(_bombPot(re_RakeSoFar.sub(u'', handText[m.end():])))
-    m = re_Header.match(handText)
-    if not m:
-        return handText
-    site, rest, body = m.group('SITE'), m.group('REST').strip(), handText[m.end():]
+        text = m.group('HEAD') + _mucked(_bombPot(_blindRaise(re_RakeSoFar.sub(u'', handText[m.end():]))))
+        return handText if text == handText else text
+    return handText
+
+
+def _room(m, body):
+    site, rest = m.group('SITE'), m.group('REST').strip()
     if site == u'BetRivers':
         rest, body = _betRivers(rest, body)
     elif site in (u'Poker', u'Winning'):
@@ -107,7 +115,7 @@ def toStars(handText):
         body = re_TableNote.sub(u'\\1', body)
     rest = re_FlatBuyIn.sub(u'\\1\\2+0', re.sub(u'\\s+', u' ', rest))
     body = re_RakeSoFar.sub(u'', body)
-    body = re_ShowDown.sub(u'*** SHOW DOWN ***', body)
+    body = re_ShowDown.sub(u'*** SHOW DOWN ***', _bombPot(_blindRaise(body)))
     return u'%s Hand #%s: %s%s' % (site, m.group('HID'), rest, _summary(body))
 
 
@@ -121,7 +129,9 @@ def _summary(body):
     play, mark, summary = body.partition(u'*** SUMMARY ***')
     collected = sum([amount(m) for m in re_Collected.finditer(play)])
     rake = re_Total.search(summary)
-    if collected and u'*** FLOP' not in play and not re_BetOrBack.search(play):
+    winners = [m.group(0).rpartition(u' collected ')[0] for m in re_Collected.finditer(play)]
+    if (collected and u'FLOP ***' not in play and not re_BetOrBack.search(play)
+            and u'\n%s: posts big blind ' % winners[0] in play):
         # Everybody folded to the big blind, who gets the part nobody called back
         blinds = sorted([amount(m) for m in re_Blind.finditer(play)])
         back = blinds[-1] - (blinds[-2] if len(blinds) > 1 else 0) if blinds else 0
@@ -164,6 +174,17 @@ def _bombPot(body):
             return u''
         return u'%s: posts the ante %s%s\n' % (m.group('PNAME'), m.group('SIGN'), each)
     return re_Post.sub(allAnte, posts) + mark + play
+
+
+def _blindRaise(body):
+    """An all-in before the cards are dealt is written as 'posts small & big blinds $3000
+    and is all-in'. All of it is live, like a straddle."""
+    blinds = sum([amount(m) for m in re_Blind.finditer(body)])
+    def straddle(m):
+        if amount(m) <= blinds:
+            return m.group(0)
+        return u'%s: posts straddle %s' % m.group('PNAME', 'REST')
+    return re_BlindRaise.sub(straddle, body)
 
 
 def _mucked(body):

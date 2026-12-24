@@ -38,6 +38,10 @@ rewrites each hand into the PokerStars layout and lets PokerStarsToFpdb read it:
 - Hands from before May 2026 write the hero's draws as repeated
   'Dealt to X [whole hand]' lines, and leave out the street markers between the
   draws. Those hands keep their betting on one street.
+- Single draw hands mark the draw '*** FIRST DRAW ***'.
+- Some fixed limit cash hands leave out the 'posts' lines. Their header gives the
+  bets, the first seat listed is the small blind and the second the big blind, and
+  the total pot misses the blinds of players who folded.
 """
 
 import L10n
@@ -86,6 +90,10 @@ class Phenom(PokerStars):
     re_StudGame = re.compile(u'Stud|Razz')
     re_Shows    = re.compile(u'^(?P<PNAME>.+?): shows \\[')
 
+    re_LimitStakes = re.compile(u"^Phenom Poker Hand #\\d+: (Hold'em|([56] Card )?Omaha( Hi/Lo)?) Limit "
+                                u"(?P<STAKES>\\(\\$(?P<SB>[,.0-9]+)/\\$(?P<BB>[,.0-9]+))")
+    re_Stack    = re.compile(u'^Seat \\d+: (?P<PNAME>.+) \\(\\$[,.0-9]+ in chips\\)', re.MULTILINE)
+    re_Posts    = re.compile(u'^.+?: posts ', re.MULTILINE)
     re_Total    = re.compile(u'^Total pot (\$|)(?P<POT>[,.0-9]+)( \| Rake (\$|)(?P<RAKE>[,.0-9]+))?', re.MULTILINE)
     re_ShowdownWinner = re.compile(u'^\*\*\* SHOW DOWN \*\*\*', re.MULTILINE)
 
@@ -98,8 +106,41 @@ class Phenom(PokerStars):
         return PokerStars.processHand(self, self.toStars(handText))
 
     def limitBlinds(self, mg, handText):
-        """Phenom's header has the blinds themselves."""
+        """Phenom's header has the blinds themselves (toStars writes them there when it does not)."""
         return mg['SB'], mg['BB']
+
+    def missingBlinds(self, first, rest):
+        """Write the blinds of a fixed limit cash hand that has no 'posts' lines. The money
+        has to say so: what was collected and the rake are the total pot and the blinds
+        of the players who folded without putting anything else in."""
+        g = self.re_LimitStakes.search(first)
+        seats, total = list(self.re_Stack.finditer(rest)), self.re_Total.search(rest)
+        start = rest.find(u'*** HOLE CARDS ***')
+        if not g or len(seats) < 3 or not total or not total.group('RAKE') or start < 0 or self.re_Posts.search(rest):
+            return first, rest
+        amount = lambda text: Decimal(self.clearMoneyString(text))
+        bet = amount(g.group('SB'))
+        if amount(g.group('BB')) != 2 * bet:
+            return first, rest
+        blinds = [(seats[0].group('PNAME'), bet / 2), (seats[1].group('PNAME'), bet)]
+        play = rest[start:].split(u'*** SUMMARY ***')[0]
+        dead = sum([blind for pname, blind in blinds if not re.search(
+                    u'^%s: (bets|calls|raises) ' % re.escape(pname), play.split(u'*** FLOP ***')[0], re.MULTILINE)
+                    and re.search(u'^%s: folds' % re.escape(pname), play, re.MULTILINE)])
+        missing = sum([amount(m.group('POT')) for m in self.re_CollectPot2.finditer(play)]) \
+                  + amount(total.group('RAKE')) - amount(total.group('POT'))
+        if missing != dead or not dead:
+            return first, rest
+        first = first[:g.start('STAKES')] + u'($%s/$%s' % (bet / 2, bet) + first[g.end('STAKES'):]
+        posts = u''.join([u'%s: posts %s blind $%s\n' % (pname, size, blind)
+                          for size, (pname, blind) in zip((u'small', u'big'), blinds)])
+        # The first raise is written as a bet
+        street, mark, later = rest[start:].partition(u'*** FLOP ***')
+        street = re.sub(u'(?m)^(.+?): bets \\$([,.0-9]+)',
+                        lambda m: u'%s: raises $%s to $%s' % (m.group(1), amount(m.group(2)) - bet, m.group(2)), street, 1)
+        rest = rest[:start] + posts + street + mark + later
+        pot = self.re_Total.search(rest)
+        return first, rest[:pot.start('POT')] + str(amount(pot.group('POT')) + dead) + rest[pot.end('POT'):]
 
     def toStars(self, handText):
         """Rewrite one Phenom hand into the PokerStars layout."""
@@ -113,6 +154,9 @@ class Phenom(PokerStars):
         first = self.re_LimitFirst.sub(u'\\g<GAME> \\g<LIMIT>', first)
         first = first.replace(u'2-7 Triple Draw ', u'Triple Draw 2-7 Lowball ')
         first = first.replace(u'2-7 Single Draw ', u'Single Draw 2-7 Lowball ')
+        first, rest = self.missingBlinds(first, rest)
+        if u'Single Draw' in first:
+            rest = rest.replace(u'*** FIRST DRAW ***', u'*** DRAW ***')
         handText = first + nl + rest
         handText = self.re_ZeroCall.sub(u'\\g<PNAME>: checks', handText)
         if u'*** DEALING HANDS ***' in handText:

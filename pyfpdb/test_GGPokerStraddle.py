@@ -124,6 +124,91 @@ Seat 3: 3a3a3a3a folded on the Flop
 Seat 5: 5a5a5a5a folded before Flop
 """
 
+# Written as 'posts straddle'
+POSTS_STRADDLE = """Poker Hand #OM1000000001: PLO-6 Pot Limit ($5/$10) - 2025/06/01 12:00:00
+Table 'MadeUp Club one' 5-max Seat #3 is the button
+Seat 1: Ann ($1,400 in chips)
+Seat 4: Bob ($1,300.6 in chips)
+Seat 5: Cid ($1,500 in chips)
+Seat 2: Dee ($700.8 in chips)
+Seat 3: Eve ($1,600 in chips)
+Bob: posts the ante $2
+Cid: posts the ante $2
+Ann: posts the ante $2
+Dee: posts the ante $2
+Eve: posts the ante $2
+Bob: posts small blind $5
+Cid: posts big blind $10
+Bob: posts straddle $20
+*** HOLE CARDS ***
+Dealt to Ann
+Dealt to Bob
+Dealt to Cid [2c 3c 4d 5d 9h Tc]
+Dealt to Dee
+Dealt to Eve
+Cid: calls $10
+Ann: folds
+Dee: raises $50 to $70
+Eve: calls $70
+Bob: calls $50
+Cid: folds
+*** FLOP *** [Ah Kh 7c]
+Bob: checks
+Dee: bets $80
+Eve: folds
+Bob: folds
+Uncalled bet ($80) returned to Dee
+*** SHOWDOWN ***
+Dee collected $240 from pot
+*** SUMMARY ***
+Total pot $240
+Board [Ah Kh 7c]
+Seat 1: Ann folded before Flop
+Seat 4: Bob(small blind) folded on the Flop
+Seat 5: Cid(big blind) folded before Flop
+Seat 2: Dee won ($240) with Ace High 
+Seat 3: Eve folded on the Flop
+"""
+
+# Everybody folds to the second straddle
+TWO_STRADDLES = """Poker Hand #OM1000000002: PLO-6 Pot Limit ($5/$10) - 2025/06/01 12:01:00
+Table 'MadeUp Club one' 5-max Seat #2 is the button
+Seat 4: Ann ($1,000 in chips)
+Seat 2: Bob ($12,000.2 in chips)
+Seat 1: Cid ($2,400.3 in chips)
+Seat 5: Dee ($4,000.7 in chips)
+Seat 3: Eve ($5,500.49 in chips)
+Eve: posts the ante $2
+Ann: posts the ante $2
+Dee: posts the ante $2
+Cid: posts the ante $2
+Bob: posts the ante $2
+Eve: posts small blind $5
+Ann: posts big blind $10
+Eve: posts straddle $20
+Bob: posts straddle $40
+*** HOLE CARDS ***
+Dealt to Ann
+Dealt to Bob
+Dealt to Cid
+Dealt to Dee [2c 3c 4d 5d 9h Tc]
+Dealt to Eve
+Eve: folds
+Ann: folds
+Dee: folds
+Cid: folds
+Uncalled bet ($20) returned to Bob
+*** SHOWDOWN ***
+Bob collected $60 from pot
+*** SUMMARY ***
+Total pot $60
+Seat 4: Ann(big blind) folded before Flop
+Seat 2: Bob won ($60) with 
+Seat 1: Cid folded before Flop
+Seat 5: Dee folded before Flop
+Seat 3: Eve(small blind) folded before Flop
+"""
+
 
 @pytest.mark.parametrize('text, pot, rake, hero_left', [
     (FOLDS_FLOP, '0.12', '0', '12.21'),
@@ -138,3 +223,12 @@ def test_straddle_includes_the_blind(text, pot, rake, hero_left):
     hand = GGPokerToFpdb.GGPoker(config, in_path='gg.txt', autostart=False).processHand(text)
     assert (hand.totalpot, hand.rake) == (Decimal(pot), Decimal(rake))
     assert hand.stacks['Hero'] == Decimal(hero_left)
+
+
+@pytest.mark.parametrize('text, pot, winner', [(POSTS_STRADDLE, 240, 'Dee'), (TWO_STRADDLES, 60, 'Bob')])
+def test_posts_straddle(text, pot, winner):
+    config = Configuration.Config(file='HUD_config.test.xml')
+    config.get_site_id = lambda name: 0
+    hand = GGPokerToFpdb.GGPoker(config, in_path='gg.txt', autostart=False).processHand(text)
+    assert (hand.totalpot, hand.rake) == (pot, 0)
+    assert dict(hand.collectees) == {winner: pot}
