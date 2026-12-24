@@ -407,7 +407,8 @@ class DerivedStats():
                     self.handsactions[k]['allIn'] = act[-1]
                     if act[-1]: 
                         self.handsplayers[act[0]]['wentAllIn'] = True
-                        self.handsplayers[act[0]]['street%dAllIn' %(i-1)] = True
+                        # A blind or an ante can be all of a player's chips. That is street 0
+                        self.handsplayers[act[0]]['street%dAllIn' % max(i-1, 0)] = True
     
     def assembleHandsStove(self, hand):
         category = hand.gametype['category']
@@ -525,7 +526,8 @@ class DerivedStats():
                             pid = hand.dbid_pids[p]
                             if street == startstreet:
                                 rake = hand.rake * (Decimal(pot)/Decimal(hand.totalpot))
-                                holecards[p]['eq'] += ((pot - rake) * equities[i])/Decimal(10)
+                                # Each board of a double board game plays for its share of the pot
+                                holecards[p]['eq'] += ((pot - rake) * equities[i])/Decimal(10 * len(board['board']))
                                 holecards[p]['committed'] = 100*hand.pot.committed[p] + 100*hand.pot.common[p]
                             for j in self.handsstove:
                                 if [pid, streetId, boardId] == j[1:4] and len(valid) == len(hand.pot.contenders):
@@ -575,9 +577,10 @@ class DerivedStats():
                         runitcards += hand.board[street_i]
                         sId = len(boardcards + runitcards) - 3
                         boardStreets[sId].append(boardcards + runitcards)
-            for i in range(len([b for b in boardStreets if len(b)>0])):
+            # The flop, turn and river. The ones dealt before the players ran it twice have no boards here
+            for i, street in enumerate(allInStreets[-3:]):
                 if boardStreets[i]:
-                    boards[allInStreets[i+1]]['board'] = boardStreets[i]
+                    boards[street]['board'] = boardStreets[i]
         else:   
             for s in allInStreets:
                 if s in streets:
