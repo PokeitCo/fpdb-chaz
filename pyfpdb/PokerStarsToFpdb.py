@@ -408,8 +408,7 @@ class PokerStars(HandHistoryConverter):
         if info['limitType'] == 'fl' and info['bb'] is not None:
             if info['type'] == 'ring' and info['base'] != 'stud':
                 try:
-                    info['sb'] = self.Lim_Blinds[mg['BB']][0]
-                    info['bb'] = self.Lim_Blinds[mg['BB']][1]
+                    info['sb'], info['bb'] = self.limitBlinds(mg, handText)
                 except KeyError:
                     tmp = handText[0:200]
                     log.error(_("PokerStarsToFpdb.determineGameType: Lim_Blinds has no lookup for '%s' - '%s'") % (mg['BB'], tmp))
@@ -419,6 +418,10 @@ class PokerStars(HandHistoryConverter):
                 info['bb'] = str(Decimal(mg['SB']).quantize(Decimal("0.01")))
 
         return info
+
+    def limitBlinds(self, mg, handText):
+        """The blinds of a fixed limit cash game, whose header gives the bets."""
+        return self.Lim_Blinds[mg['BB']]
 
     def readHandInfo(self, hand):
         #First check if partial
