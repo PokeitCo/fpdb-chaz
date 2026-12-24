@@ -38,6 +38,10 @@ rewrites each hand into the PokerStars layout and lets PokerStarsToFpdb read it:
 - Hands from before May 2026 write the hero's draws as repeated
   'Dealt to X [whole hand]' lines, and leave out the street markers between the
   draws. Those hands keep their betting on one street.
+- 'FLO/DB' and '6 Card PLO/DB' are limit and pot limit Omaha with two boards.
+- Super stud games deal five cards, and everybody throws two away after the first
+  betting round. Only the three kept are stored, or all five if the hero folded first.
+- Dramaha is Omaha with one draw after the flop betting. fpdb keeps that draw on the turn.
 - Single draw hands mark the draw '*** FIRST DRAW ***'.
 - Some fixed limit cash hands leave out the 'posts' lines. Their header gives the
   bets, the first seat listed is the small blind and the second the big blind, and
@@ -68,6 +72,14 @@ class Phenom(PokerStars):
               'A-5 Triple Draw' : ('draw', 'a5_3draw'),
                      '2-7 Razz' : ('stud', '27_razz'),
                       'Badeucy' : ('draw', 'badeucey'),
+                      'Badacey' : ('draw', 'badacey'),
+                  'Dramaha 2-7' : ('draw', 'drawmaha'),
+                 'Dramaha High' : ('draw', 'drawmaha'),
+               'Dramaha Badugi' : ('draw', 'dramadugi'),
+              'Archie 6s Hi/Lo' : ('draw', 'archie'),
+    '7 Card Stud Hi/Lo Regular' : ('stud', 'studhlreg'),
+      'Super 7 Card Stud Hi/Lo' : ('stud', 'sstudhilo'),
+               'Super 2-7 Razz' : ('stud', 's27_razz'),
              })
 
     re_Identify = re.compile(u'Phenom\sPoker\sHand\s\#[0-9a-f]+:')
@@ -76,7 +88,8 @@ class Phenom(PokerStars):
     re_GameInfo = re.compile(
         PokerStars.re_GameInfo.pattern.replace(
             u'(?P<SITE>PokerStars|', u'(?P<SITE>Phenom\\sPoker|PokerStars|', 1).replace(
-            u'(?P<GAME>', u'(?P<GAME>A\\-5\\sTriple\\sDraw|Badeucy|2\\-7\\sRazz|', 1),
+            u'(?P<GAME>', u'(?P<GAME>A\\-5\\sTriple\\sDraw|Badeucy|Badacey|2\\-7\\sRazz|Super\\s2\\-7\\sRazz|Super\\s7\\sCard\\sStud\\sHi/Lo|'
+                          u'7\\sCard\\sStud\\sHi/Lo\\sRegular|Archie\\s6s\\sHi/Lo|Dramaha\\s(?:2\\-7|High|Badugi)|', 1),
         PokerStars.re_GameInfo.flags)
 
     re_Header   = re.compile(u'^Phenom\sPoker\sHand\s\#(?P<HID>[0-9a-f]+):\s+'
@@ -90,6 +103,8 @@ class Phenom(PokerStars):
     re_StudGame = re.compile(u'Stud|Razz')
     re_Shows    = re.compile(u'^(?P<PNAME>.+?): shows \\[')
 
+    re_TwoBoards = re.compile(u'(?P<CARDS>[56] Card )?(?P<LIMIT>FL|PL)O/DB(?= \\()')
+    re_DrawLine = re.compile(u'^.+?: (discards \\d|stands pat)')
     re_LimitStakes = re.compile(u"^Phenom Poker Hand #\\d+: (Hold'em|([56] Card )?Omaha( Hi/Lo)?) Limit "
                                 u"(?P<STAKES>\\(\\$(?P<SB>[,.0-9]+)/\\$(?P<BB>[,.0-9]+))")
     re_Stack    = re.compile(u'^Seat \\d+: (?P<PNAME>.+) \\(\\$[,.0-9]+ in chips\\)', re.MULTILINE)
@@ -154,7 +169,13 @@ class Phenom(PokerStars):
         first = self.re_LimitFirst.sub(u'\\g<GAME> \\g<LIMIT>', first)
         first = first.replace(u'2-7 Triple Draw ', u'Triple Draw 2-7 Lowball ')
         first = first.replace(u'2-7 Single Draw ', u'Single Draw 2-7 Lowball ')
+        first = self.re_TwoBoards.sub(lambda m: u'Split %sOmaha %s' % (
+            m.group('CARDS') or u'', {u'FL': u'Limit', u'PL': u'Pot Limit'}[m.group('LIMIT')]), first)
         first, rest = self.missingBlinds(first, rest)
+        if u' Super ' in first:
+            rest = self.superStud(rest)
+        elif u'Dramaha' in first:
+            rest = self.drawOnTurn(rest)
         if u'Single Draw' in first:
             rest = rest.replace(u'*** FIRST DRAW ***', u'*** DRAW ***')
         handText = first + nl + rest
@@ -179,6 +200,36 @@ class Phenom(PokerStars):
                           if not (self.re_Shows.match(line)
                                   and last[self.re_Shows.match(line).group('PNAME')] != i))
 
+    def superStud(self, handText):
+        """Third street with the three cards the hero kept, without the discards."""
+        lines = handText.split(u'\n')
+        dealt = [i for i, line in enumerate(lines) if self.re_DealtTo.match(line)]
+        if dealt:
+            m = self.re_DealtTo.match(lines[dealt[0]])
+            hero, cards = m.group('PNAME'), m.group('CARDS').split(u' ')
+            later = [self.re_DealtStud.match(line) for line in lines]
+            later = [l.group('DOWN').split(u' ')[:2] + l.group('UP').split(u' ')[:1] for l in later if l]
+            thrown = [self.re_Discard.match(line) for line in lines if line.startswith(hero + u': discards ')]
+            if thrown:
+                kept = [c for c in cards if not thrown[0] or c not in thrown[0].group('CARDS').split(u' ')]
+                # The next street says which of the three is face up
+                if later and set(later[0]) <= set(kept):
+                    kept = later[0]
+                lines[dealt[0]] = u'Dealt to %s [%s]' % (hero, u' '.join(kept))
+        return u'\n'.join(line for line in lines if not self.re_DrawLine.match(line))
+
+    def drawOnTurn(self, handText):
+        """Move the draw from the end of the flop to the start of the turn."""
+        head, mark, turn = handText.partition(u'*** TURN ***')
+        if not mark:
+            return handText
+        flop = head.rfind(u'*** FLOP ***')
+        lines = head[flop:].split(u'\n')
+        draw = [l for l in lines if self.re_DrawLine.match(l) or self.re_DealtTo.match(l)]
+        street, nl, play = turn.partition(u'\n')
+        return (head[:flop] + u'\n'.join(l for l in lines if l not in draw)
+                + mark + street + nl + u''.join(l + u'\n' for l in draw) + play)
+
     def heroStud(self, handText):
         """Phenom lists all the hero's stud cards on every street, down cards
         then up cards: 'Dealt to X [Td Qd] [Th 2d 4s]', and on 7th street
@@ -195,6 +246,8 @@ class Phenom(PokerStars):
                 cards = m.group('DOWN').split(u' ') + m.group('UP').split(u' ')
                 if held is not None:
                     new = [c for c in cards if c not in held]
+                    if not new:   # the hero has folded
+                        continue
                     line = u'Dealt to %s [%s] [%s]' % (m.group('PNAME'), u' '.join(held), u' '.join(new))
                     held = held + new
             else:
