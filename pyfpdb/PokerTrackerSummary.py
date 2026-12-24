@@ -55,12 +55,12 @@ class PokerTrackerSummary(TourneySummary):
                         Tournament\s\#:\s(?P<TOURNO>[0-9]+)\s+
                         Started:\s(?P<DATETIME>.+?)\s+
                         Finished:\s(?P<DATETIME1>.+?)\s+
-                        Buyin:\s(?P<CURRENCY>[%(LS)s]?)(?P<BUYIN>[,.0-9]+)\s+
-                        (Bounty:\s[%(LS)s]?(?P<BOUNTY>[,.0-9]+)\s+)?
-                        Fee:\s[%(LS)s]?(?P<FEE>[,.0-9]+)\s+
-                        (Prize\sPool:\s[%(LS)s]?(?P<PRIZEPOOL>[,.0-9]+)\s+)?
-                        (Rebuy:\s[%(LS)s]?(?P<REBUYAMT>[,.0-9]+)\s+)?
-                        (Addon:\s[%(LS)s]?(?P<ADDON>[,.0-9]+)\s+)?
+                        Buyin:\s(?P<CURRENCY>%(LS)s)(?P<BUYIN>[,.0-9]+)\s+
+                        (Bounty:\s(%(LS)s)(?P<BOUNTY>[,.0-9]+)\s+)?
+                        Fee:\s(%(LS)s)(?P<FEE>[,.0-9]+)\s+
+                        (Prize\sPool:\s(%(LS)s)(?P<PRIZEPOOL>[,.0-9]+)\s+)?
+                        (Rebuy:\s(%(LS)s)(?P<REBUYAMT>[,.0-9]+)\s+)?
+                        (Addon:\s(%(LS)s)(?P<ADDON>[,.0-9]+)\s+)?
                         Table\sType:\s(?P<TYPE>.+?)\s+
                         Tourney\sType:\s(?P<LIMIT>No\sLimit|Limit|LIMIT|Pot\sLimit|N/A)\s+
                         Players:\s(?P<ENTRIES>\d+)\s+
@@ -73,7 +73,7 @@ class PokerTrackerSummary(TourneySummary):
     re_Player = re.compile(u"""
         Place:\s(?P<RANK>[0-9]+),\s
         Player:\s(?P<NAME>.*),\s
-        Won:\s(?P<CUR>[%(LS)s]?)(?P<WINNINGS>[,.0-9]+),
+        Won:\s(?P<CUR>%(LS)s)(?P<WINNINGS>[,.0-9]+),
         (\sBounties:\s(?P<KOS>\d+),)?
         (\sRebuys:\s(?P<REBUYS>\d+),)?
         (\sAddons:\s(?P<ADDONS>\d+),)?
@@ -175,7 +175,7 @@ class PokerTrackerSummary(TourneySummary):
         self.currency = self.buyinCurrency
         
         if self.buyinCurrency not in ('FREE', 'PSFP') and 'ENTRIES' in mg and self.prizepool == 0:
-            self.prizepool = int(Decimal(self.clearMoneyString(mg['BUYIN']))) * int(self.entries)
+            self.prizepool = self.buyin * int(self.entries)
 
         m = self.re_Player.finditer(self.summaryText)
         for a in m:
