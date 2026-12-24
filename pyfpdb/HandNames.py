@@ -44,6 +44,9 @@ HALVES = {
     'drawmaha' : [('h', 'omaha'), ('l', '27')],
     'dramadugi': [('h', 'omaha'), ('l', 'badugi')],
     'sstudhilo': [('h', 'high'), ('l', 'a5or8')],
+    'studhlreg': [('h', 'high'), ('l', 'a5')],
+    's27_razz' : [('l', '27')],
+    'archie'   : [('h', 'high'), ('l', 'a5or8')],
 }
 
 # The game pokereval ranks each low by. It has always known the eight or better

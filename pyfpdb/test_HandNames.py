@@ -76,12 +76,29 @@ def test_same_words_but_one_wins():
     assert names('sstudhilo', {'a': ('Kh Kd 9s 7c 4d 3h Jh', True), 'b': ('Kc Ks Ts 7d 4c 3d 2h', False)})['a'] == 'HI: a pair of Kings - higher kicker'
 
 
+@ranked
+def test_stud_hi_lo_regular_has_no_qualifier():
+    players = {'a': ('Kh Kd 9s 7c 4d 3h Jh', True), 'b': ('Kc Ks Ts Td 6c 5d 2h', True)}
+    assert names('studhlreg', players) == {'a': 'HI: a pair of Kings; A-5: J-9-7-4-3', 'b': 'HI: two pair, Kings and Tens; A-5: K-T-6-5-2'}
+
+
+@ranked
+def test_archie():
+    players = {'a': ('As 2d 3c 8h 6h', True), 'b': ('9s 9d 9c 4h 4d', True)}
+    assert names('archie', players) == {'a': 'HI: high card, Ace; LO: 8-6-3-2-A', 'b': 'HI: a full house, Nines full of Fours'}
+
+
+@ranked
+def test_super_razz():
+    assert names('s27_razz', {'a': ('2c 3c 4d 5d 7h Kh Ks', True), 'b': ('2d 3h 4h 6c 8c Td Th', False)})['a'] == '7-5-4-3-2'
+
+
 class OldPokerEval(object):
     pass
 
 
 def test_an_older_pokereval_leaves_the_sites_words():
-    assert not [c for c in Card.games if c != 'sstudhilo' and HandNames.canRank(OldPokerEval(), c)]
+    assert not [c for c in Card.games if c not in ('sstudhilo', 'archie') and HandNames.canRank(OldPokerEval(), c)]
 
 
 def test_ari_is_left_out():
