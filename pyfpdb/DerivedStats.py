@@ -1001,6 +1001,9 @@ class DerivedStats():
                 p_in = p_in.union(hand.pot.pots[0][1])
                 p_in = p_in.union(hand.pot.common.keys())
 
+        if not p_in and hand.gametype['base'] == 'hold' and hand.actions.get('FLOP'):
+            # A bomb pot has no betting before the flop: everybody who paid the ante sees it
+            p_in = set([player for player, paid in hand.pot.common.items() if paid])
         #
         # discover who folded on each street and remove them from p_in
         #

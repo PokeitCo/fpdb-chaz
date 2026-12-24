@@ -61,17 +61,20 @@ for name in EVENBET.split(u'|'):
 
 re_Header     = re.compile(u'^\\s*(?P<SITE>Winning(?=\\sPoker\\sNetwork)|ClubGG|PPPoker|Pokerrr2|BetRivers(?=\\sPoker)|Poker(?=\\sHand\\s\\#\\d+:\\s+[^\\n(]*\\([\\d.,]+\\s[$\u20ac]/)|'
                            + EVENBET + u')(\\sPoker(\\sNetwork)?)?\\sHand\\s\\#(?P<HID>\\d+):\\s+(Bomb\\sPot\\s+)?(?P<REST>[^\\n]*)')
+# Club apps that PokerStarsToFpdb.re_GameInfo knows by name
+re_ClubHeader = re.compile(u'^(?P<HEAD>\\s*(?:PokerMaster|PokerBros|PokerBROS|SupremaPoker|MPLPoker)\\sHand\\s\\#\\d+:\\s+)(?:Bomb\\sPot\\s+)?')
 re_SignAfter  = re.compile(u'(?<=[ (/])(?P<AMT>\\d[\\d.,]*) (?P<SIGN>[$\u20ac])(?=[\\s)/]|$)', re.MULTILINE)
 re_Comma      = re.compile(u'(?<=\\d),(?=\\d{3})')
 re_FlatBuyIn  = re.compile(u'^(Tournament #\\d+, )([$\u20ac\xa5][\\d.]+)(?= [A-Z]{3} )')
 re_RakeSoFar  = re.compile(u'[ \\t]*\\{Rake:[^}\\n]*\\}')
 re_ShowDown   = re.compile(u'^\\*\\*\\* ((FIRST|SECOND) )?SHOW ?DOWN \\*\\*\\*', re.MULTILINE)
 re_TableNote  = re.compile(u"^(Table '.*'(?:\\(\\d+\\))? \\d+-max )\\((?:Real )?Money(?: \\d+)?\\) ", re.MULTILINE)
-re_Collected  = re.compile(u'^.+ collected [$\u20ac\xa5]?(?P<AMT>[\\d.,]+)(?= from )', re.MULTILINE)
+re_Collected  = re.compile(u'^.+ collected [$\u20ac\xa5\u20b9]?(?P<AMT>[\\d.,]+)(?= from )', re.MULTILINE)
 re_Blind      = re.compile(u'^.+: posts (?:small|big) blind [$\u20ac\xa5]?(?P<AMT>[\\d.,]+)', re.MULTILINE)
+re_Post       = re.compile(u'^(?P<PNAME>.+): posts (?P<WHAT>the ante|small blind|big blind) (?P<SIGN>[^\\d\\s]?)(?P<AMT>[\\d.,]+)[ \\t]*\\n', re.MULTILINE)
 re_BetOrBack  = re.compile(u'^(?:.+: (?:bets|calls|raises) |Uncalled bet )', re.MULTILINE)
 re_Total      = re.compile(u'^Total pot [$\u20ac\xa5]?(?P<POT>[\\d.,]+) \\| Rake [$\u20ac\xa5]?(?P<AMT>[\\d.,]*[1-9][\\d.,]*)', re.MULTILINE)
-re_SeatWon    = re.compile(u'^(?P<HEAD>Seat \\d+: .+?) (?:and won|collected) \\([$\u20ac\xa5]?(?P<AMT>[\\d.,]+)\\)', re.MULTILINE)
+re_SeatWon    = re.compile(u'^(?P<HEAD>Seat \\d+: .+?) (?:and won|collected) \\([$\u20ac\xa5\u20b9]?(?P<AMT>[\\d.,]+)\\)', re.MULTILINE)
 
 re_RiversHeader = re.compile(u"""
     ^(Tournament\\s\\#(?P<TOURNO>\\d+),\\s[$][\\d.]+\\s\\((?P<BUYIN>[^)]+)\\),\\s)?
@@ -87,6 +90,9 @@ re_RiversWon    = re.compile(u'^(Seat \\d+: .+ and won) ([$]?[\\d.,]+)', re.MULT
 
 def toStars(handText):
     """One hand in the PokerStars layout, or the text itself when it is not one of these rooms'."""
+    m = re_ClubHeader.match(handText)
+    if m:
+        return m.group('HEAD') + _mucked(_bombPot(re_RakeSoFar.sub(u'', handText[m.end():])))
     m = re_Header.match(handText)
     if not m:
         return handText
@@ -127,12 +133,46 @@ def _summary(body):
         left = [amount(rake), collected]
         def payRake(m):
             won = amount(m)
+            if not won:
+                return m.group(0)
             share = (left[0] * won / left[1]).quantize(Decimal('0.01'))
             left[0], left[1] = left[0] - share, left[1] - won
             return m.group(0)[:-len(m.group('AMT'))] + str(won - share)
         play = re_Collected.sub(payRake, play)
         summary = re_SeatWon.sub(u'\\g<HEAD>', summary)
     elif collected and collected != sum([amount(m) for m in re_SeatWon.finditer(summary)]):
+        summary = re_SeatWon.sub(u'\\g<HEAD>', summary)
+    return play + mark + summary
+
+
+def _bombPot(body):
+    """PokerMaster takes the blinds out of the antes of a bomb pot: antes of $70, $60 and
+    $80 beside blinds of $10 and $20. Everybody paid the same, so all of it is ante."""
+    posts, mark, play = body.partition(u'*** HOLE CARDS ***')
+    if re.search(u': (?:folds|checks|calls|bets|raises)', play.partition(u'FLOP ***')[0]):
+        return body
+    antes, blinds = {}, {}
+    for m in re_Post.finditer(posts):
+        paid = antes if m.group('WHAT') == u'the ante' else blinds
+        paid[m.group('PNAME')] = paid.get(m.group('PNAME'), 0) + amount(m)
+    each = set([ante + blinds.get(pname, 0) for pname, ante in antes.items()])
+    if not blinds or set(blinds) - set(antes) or len(each) != 1:
+        return body
+    each = each.pop()
+    def allAnte(m):
+        if m.group('WHAT') != u'the ante':
+            return u''
+        return u'%s: posts the ante %s%s\n' % (m.group('PNAME'), m.group('SIGN'), each)
+    return re_Post.sub(allAnte, posts) + mark + play
+
+
+def _mucked(body):
+    """The summary without its winnings, when they are not all of what was collected: it
+    can leave out a winner who mucked. A summary with no winnings is left as it is."""
+    play, mark, summary = body.partition(u'*** SUMMARY ***')
+    collected = sum([amount(m) for m in re_Collected.finditer(play)])
+    won = sum([amount(m) for m in re_SeatWon.finditer(summary)])
+    if won and collected > won:
         summary = re_SeatWon.sub(u'\\g<HEAD>', summary)
     return play + mark + summary
 
