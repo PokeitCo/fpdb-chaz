@@ -339,6 +339,258 @@ Seat 7: Gus (big blind) showed [Ad Kd Qs Jc 5h]
 """
 
 
+# The straddler also posts a missed big blind, which is dead: the summary names them (straddle)
+STRADDLE_AND_BIG_BLIND = """PokerBros Hand #1000000000000011:  5 Card Omaha Pot Limit (₹10/₹20 - Ante ₹6 INR) - 2025/04/01 12:00:00 UTC
+Table 'made:up,Table:one two' 6-max Seat #6 is the button
+Seat 1: Ann (₹3000 in chips)
+Seat 2: Bob (₹14000 in chips)
+Seat 3: Cid (₹8000 in chips)
+Seat 4: Dee (₹7000.5 in chips)
+Seat 5: Eve (₹4000 in chips)
+Seat 6: Fay (₹40000.4 in chips)
+Ann: posts small blind ₹10
+Bob: posts big blind ₹20
+Eve: posts straddle ₹40
+Eve: posts big blind ₹20
+Ann: posts the ante ₹6
+Bob: posts the ante ₹6
+Cid: posts the ante ₹6
+Dee: posts the ante ₹6
+Eve: posts the ante ₹6
+Fay: posts the ante ₹6
+*** HOLE CARDS ***
+Dealt to Cid [2c 3c 4d 5d 9h]
+Fay: folds
+Ann: calls ₹30
+Bob: folds
+Cid: folds
+Dee: folds
+Eve: checks
+*** FLOP *** [Ah Kh 7c]
+Ann: checks
+Eve: bets ₹120
+Ann: folds
+Uncalled bet (₹120) returned to Eve
+Eve collected ₹156 from pot
+*** SUMMARY ***
+Total pot ₹156 | Rake ₹0
+Board [Ah Kh 7c]
+Seat 1: Ann (small blind) folded on the Flop
+Seat 2: Bob (big blind) folded before Flop
+Seat 3: Cid folded before Flop (didn't bet)
+Seat 4: Dee folded before Flop (didn't bet)
+Seat 5: Eve (straddle) collected (₹156)
+Seat 6: Fay (button) folded before Flop (didn't bet)
+Hand 1000000000000011 at 2025/04/01 12:00:00
+"""
+
+# Everybody folds to the straddle
+STRADDLE_WALK = """PokerBros Hand #1000000000000012:  5 Card Omaha Pot Limit (₹10/₹20 - Ante ₹10 INR) - 2025/04/01 12:01:00 UTC
+Table 'made:up,Table:one two' 6-max Seat #2 is the button
+Seat 1: Ann (₹3000 in chips)
+Seat 2: Bob (₹14000 in chips)
+Seat 3: Cid (₹8000 in chips)
+Seat 4: Dee (₹7000.5 in chips)
+Seat 5: Eve (₹4000 in chips)
+Cid: posts small blind ₹10
+Dee: posts big blind ₹20
+Bob: posts straddle ₹40
+Ann: posts the ante ₹10
+Bob: posts the ante ₹10
+Cid: posts the ante ₹10
+Dee: posts the ante ₹10
+Eve: posts the ante ₹10
+*** HOLE CARDS ***
+Cid: folds
+Dee: folds
+Eve: folds
+Ann: folds
+Uncalled bet (₹20) returned to Bob
+Bob collected ₹100 from pot
+*** SUMMARY ***
+Total pot ₹100 | Rake ₹0
+Seat 1: Ann folded before Flop (didn't bet)
+Seat 2: Bob (straddle) collected (₹100)
+Seat 3: Cid (small blind) folded before Flop
+Seat 4: Dee (big blind) folded before Flop
+Seat 5: Eve folded before Flop (didn't bet)
+Hand 1000000000000012 at 2025/04/01 12:01:00
+"""
+
+# The straddler wins at the showdown
+STRADDLE_SHOWN = """PokerBros Hand #1000000000000013:  5 Card Omaha No Limit ($1/$2 - Ante $1 USD) - 2025/04/01 12:02:00 UTC
+Table 'made:up,Table:one two' 6-max Seat #2 is the button
+Seat 1: Ann ($300 in chips)
+Seat 2: Bob ($400 in chips)
+Seat 3: Cid ($500 in chips)
+Seat 4: Dee ($600 in chips)
+Seat 5: Eve ($700 in chips)
+Cid: posts small blind $1
+Dee: posts big blind $2
+Eve: posts straddle $4
+Ann: posts the ante $1
+Bob: posts the ante $1
+Cid: posts the ante $1
+Dee: posts the ante $1
+Eve: posts the ante $1
+*** HOLE CARDS ***
+Ann: folds
+Bob: folds
+Cid: folds
+Dee: calls $2
+Eve: checks
+*** FLOP *** [Ah Kh 7c]
+Dee: checks
+Eve: checks
+*** TURN *** [Ah Kh 7c] [2d]
+Dee: checks
+Eve: checks
+*** RIVER *** [Ah Kh 7c 2d] [3s]
+Dee: bets $6
+Eve: calls $6
+*** SHOW DOWN ***
+Dee: shows [Qs Qd 9c 8c 4h] (a pair of Queens)
+Eve: shows [As Ks 9d 8d 4s] (two pair, Aces and Kings)
+Eve collected $26 from pot
+*** SUMMARY ***
+Total pot $26 | Rake $0
+Board [Ah Kh 7c 2d 3s]
+Seat 1: Ann folded before Flop (didn't bet)
+Seat 2: Bob (button) folded before Flop (didn't bet)
+Seat 3: Cid (small blind) folded before Flop
+Seat 4: Dee (big blind) showed [Qs Qd 9c 8c 4h] and lost with a pair of Queens
+Seat 5: Eve (straddle) showed [As Ks 9d 8d 4s] and won ($26) with two pair, Aces and Kings
+Hand 1000000000000013 at 2025/04/01 12:02:00
+"""
+
+# All-in before the cards, written as 'small & big blinds'; the big blind straddles too
+ALL_IN_BLIND = """PokerMaster Hand #1000000000000022: Omaha Pot Limit ($10/$20 USD) - 2020/04/01 12:03:00 UTC
+Table 'made up one two' 6-max Seat #3 is the button
+Seat 1: Ann ($5000 in chips)
+Seat 2: Bob ($3006 in chips)
+Seat 3: Cid ($3606 in chips)
+Seat 4: Dee ($1100.2 in chips)
+Seat 5: Eve ($1000 in chips)
+Dee: posts the ante $6
+Eve: posts the ante $6
+Ann: posts the ante $6
+Bob: posts the ante $6
+Cid: posts the ante $6
+Dee: posts small blind $10
+Eve: posts big blind $20
+Eve: posts straddle $20
+Bob: posts small & big blinds $3000 and is all-in
+*** HOLE CARDS ***
+Dealt to Cid [2c 3c 4d 5d]
+Cid: raises $610 to $3600 and is all-in
+Dee: folds
+Eve: folds
+Ann: folds
+Uncalled bet ($600) returned to Cid
+*** FIRST FLOP *** [Ah Kh 7c]
+*** FIRST TURN *** [Ah Kh 7c] [8d]
+*** FIRST RIVER *** [Ah Kh 7c 8d] [2s]
+*** SECOND FLOP *** [Jh Th 6c]
+*** SECOND TURN *** [Jh Th 6c] [9d]
+*** SECOND RIVER *** [Jh Th 6c 9d] [2h]
+*** SHOW DOWN ***
+Bob: shows [Qd 6d Qs Jc] (a straight, Eight to Queen)
+Cid: shows [2c 3c 4d 5d] (a pair of Deuces)
+Cid collected $3010 from pot
+Bob collected $3010 from pot
+*** SUMMARY ***
+Total pot $6080 | Rake $60.00
+Hand was run twice
+FIRST Board [Ah Kh 7c 8d 2s]
+SECOND Board [Jh Th 6c 9d 2h]
+Seat 1: Ann folded before Flop (didn't bet)
+Seat 2: Bob showed [Qd 6d Qs Jc] and won ($3010)
+Seat 3: Cid (button) showed [2c 3c 4d 5d] and won ($3010)
+Seat 4: Dee (small blind) folded before Flop
+Seat 5: Eve (big blind) folded before Flop
+"""
+
+# A bomb pot checked down to the river, then dealt a second time
+CHECKED_DOWN = """PokerMaster Hand #1000000000000021: Omaha Pot Limit ($10/$20 USD) - 2020/04/01 12:00:00 UTC
+Table 'made up one two' 6-max Seat #1 is the button
+Seat 1: Ann ($2000 in chips)
+Seat 2: Bob ($1500.4 in chips)
+Seat 3: Cid ($2000 in chips)
+Seat 4: Dee ($1700 in chips)
+Seat 5: Eve ($5000.17 in chips)
+Bob: posts the ante $50
+Cid: posts the ante $40
+Dee: posts the ante $60
+Eve: posts the ante $60
+Ann: posts the ante $60
+Bob: posts small blind $10
+Cid: posts big blind $20
+*** HOLE CARDS ***
+Dealt to Cid [2c 3c 4d 5d]
+*** FIRST FLOP *** [Ah Kh 7c]
+Bob: checks
+Cid: checks
+Dee: checks
+Eve: checks
+Ann: checks
+*** FIRST TURN *** [Ah Kh 7c] [8d]
+Bob: checks
+Cid: checks
+Dee: checks
+Eve: checks
+Ann: checks
+*** FIRST RIVER *** [Ah Kh 7c 8d] [2s]
+Bob: checks
+Cid: checks
+Dee: checks
+Eve: checks
+Ann: checks
+*** SECOND FLOP *** [Jh Th 6c]
+*** SECOND TURN *** [Jh Th 6c] [9d]
+*** SECOND RIVER *** [Jh Th 6c 9d] [2h]
+*** SHOW DOWN ***
+Ann: shows [4s 6s 9s 9c] (high card Ace)
+Bob: shows [Qd 6d Qs Jc] (a pair of Queens)
+Cid: shows [2c 3c 4d 5d] (a pair of Deuces)
+Dee: shows [Ad Kd 3s 4c] (two pair, Aces and Kings)
+Eve: shows [Ac Tc 3h 5s] (two pair, Aces and Tens)
+Cid collected $140 from pot
+Dee collected $140 from pot
+*** SUMMARY ***
+Total pot $300 | Rake $20
+Hand was run twice
+FIRST Board [Ah Kh 7c 8d 2s]
+SECOND Board [Jh Th 6c 9d 2h]
+Seat 1: Ann (button) showed [4s 6s 9s 9c] and lost
+Seat 2: Bob (small blind) showed [Qd 6d Qs Jc] and lost
+Seat 3: Cid (big blind) showed [2c 3c 4d 5d] and won ($140)
+Seat 4: Dee showed [Ad Kd 3s 4c] and won ($140)
+Seat 5: Eve showed [Ac Tc 3h 5s] and lost
+"""
+
+# The blinds fold too, to a button who put in only the ante
+FOLDED_TO_THE_BUTTON = """PokerMaster Hand #1000000000000023: Omaha Pot Limit ($5/$10 USD) - 2020/04/01 12:04:00 UTC
+Table 'made up one' 6-max Seat #1 is the button
+Seat 1: Ann ($3000.75 in chips)
+Seat 4: Bob ($7000.70 in chips)
+Seat 5: Cid ($1300.23 in chips)
+# {"a":"b","c":{"0":"d","3":12345}}
+Bob: posts the ante $2
+Cid: posts the ante $2
+Ann: posts the ante $2
+Bob: posts big blind $10
+*** HOLE CARDS ***
+Dealt to Ann [2c 3c 4d 5d]
+Cid: folds
+Bob: folds
+Ann collected $16 from pot
+*** SUMMARY ***
+Total pot $16 | Rake $0
+Seat 1: Ann (button) collected ($16)
+Seat 4: Bob (big blind) (small blind) folded before Flop
+Seat 5: Cid folded before Flop (didn't bet)
+"""
+
 
 @pytest.fixture(scope='module')
 def read():
@@ -365,11 +617,39 @@ def won(hand):
     (BOMB_POT, '160', '8', {'Dee': '76', 'Bob': '76'}),
     (MUCKED_WINNER, '58', '4', {'Gus': '27', 'Cid': '27'}),
     (WON_NOTHING, '58', '4', {'Gus': '54', 'Cid': '0'}),
-], ids=['twice, bomb pot', 'twice, folded', 'twice, raised', 'no small blind', 'walk', 'bomb pot', 'mucked winner', 'won nothing'])
+    (STRADDLE_AND_BIG_BLIND, '156', '0', {'Eve': '156'}),
+    (STRADDLE_WALK, '100', '0', {'Bob': '100'}),
+    (STRADDLE_SHOWN, '26', '0', {'Eve': '26'}),
+    (ALL_IN_BLIND, '6080', '60', {'Bob': '3010', 'Cid': '3010'}),
+    (CHECKED_DOWN, '300', '20', {'Cid': '140', 'Dee': '140'}),
+    (FOLDED_TO_THE_BUTTON, '16', '0', {'Ann': '16'}),
+], ids=['twice, bomb pot', 'twice, folded', 'twice, raised', 'no small blind', 'walk', 'bomb pot', 'mucked winner', 'won nothing',
+        'straddle and big blind', 'straddle walk', 'straddle shown', 'all-in blind', 'checked down', 'folded to the button'])
 def test_pot_rake_and_winners(read, text, pot, rake, winners):
     hand = read(text)
     assert (hand.totalpot, hand.rake) == (Decimal(pot), Decimal(rake))
     assert won(hand) == dict((player, Decimal(amount)) for player, amount in winners.items())
+
+
+@pytest.mark.parametrize('name', ['RedDragon', 'Pokerrr2', 'ClubGG'])
+@pytest.mark.parametrize('text, pot', [(ALL_IN_BLIND, 6080), (CHECKED_DOWN, 300), (FOLDED_TO_THE_BUTTON, 16)])
+def test_other_club_apps_and_a_byte_order_mark(read, text, pot, name):
+    hand = read('\ufeff' + text.replace('PokerMaster', name))
+    assert (hand.sitename, hand.totalpot) == (name, pot)
+
+
+def test_the_cards_a_straddler_shows_are_kept(read):
+    assert read(STRADDLE_SHOWN).join_holecards('Eve').split(' ') == ['As', 'Ks', '9d', '8d', '4s']
+
+
+@pytest.mark.parametrize('text, winner, net', [
+    (STRADDLE_AND_BIG_BLIND, 'Eve', 9000), (STRADDLE_WALK, 'Bob', 7000), (FOLDED_TO_THE_BUTTON, 'Ann', 1400)])
+def test_what_the_winner_put_in(read, text, winner, net):
+    hand = read(text)
+    hand.dbid_pids = dict((player[1], player[0]) for player in hand.players)
+    stats = DerivedStats.DerivedStats()
+    stats.getStats(hand)
+    assert stats.getHandsPlayers()[winner]['totalProfit'] == net
 
 
 def test_both_boards_and_the_bets_are_kept(read):

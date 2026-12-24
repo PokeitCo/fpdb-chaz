@@ -722,6 +722,16 @@ class Hand(object):
             self.posted = self.posted + [[player,blindtype]]
 
 
+    def addDeadBlind(self, player, blindtype, amount):
+        """A blind that goes in the pot but counts toward no bet."""
+        self.checkPlayerExists(player, 'addDeadBlind')
+        amount = Decimal(amount.replace(u',', u''))
+        self.stacks[player] -= amount
+        self.actions['BLINDSANTES'].append((player, blindtype, amount, self.stacks[player]==0))
+        self.bets['BLINDSANTES'][player].append(amount)
+        self.pot.addCommonMoney(player, amount)
+        self.posted = self.posted + [[player, blindtype]]
+
     def addCall(self, street, player=None, amount=None):
         if amount is not None:
             amount = amount.replace(u',', u'') #some sites have commas
@@ -894,6 +904,9 @@ class Hand(object):
 
         # This gives us the total amount put in the pot
         if self.totalpot is None:
+            if not self.pot.contenders and len(self.collectees) == 1:
+                # Everybody else folded, the blinds too, to a player who had put in only an ante
+                self.pot.walk = list(self.collectees)[0]
             self.pot.end()
             self.totalpot = self.pot.total
         
@@ -1814,6 +1827,7 @@ class Pot(object):
         self.pots         = []
         self.handid       = 0
         self.stp          = 0
+        self.walk         = None
 
     def setSym(self, sym):
         self.sym = sym
@@ -1870,6 +1884,10 @@ class Pot(object):
                 log.error(_("Pot.end(): '%s': Major failure while calculating pot: '%s'"), self.handid, e)
                 raise FpdbParseError
         
+        if self.walk and sum(self.committed.values()) > 0:
+            self.pots = [(sum(self.committed.values()), set([self.walk]))]
+            return
+
         committed = sorted([ (v,k) for (k,v) in self.committed.items()])
         # ERROR below. lastbet is correct in most cases, but wrong when
         #              additional money is committed to the pot in cash games

@@ -47,7 +47,7 @@ class PokerStars(HandHistoryConverter):
                             'LS' : u"\$|\xe2\x82\xac|\u20ac|\£|\u20b9|\¥|Rs\.\s|", # legal currency symbols - Euro(cp1252, utf-8)
                            'PLYR': r'\s?(?P<PNAME>.+?)',
                             'CUR': u"(\$|\xe2\x82\xac|\u20ac||\£|\u20b9|\¥|Rs\.\s|)",
-                          'BRKTS': r'(?:\((?:button|small blind|big blind|button blind|small blind/button)\) )*',
+                          'BRKTS': r'(?:\((?:button|small blind|big blind|button blind|small blind/button|straddle)\) )*',
                     }
 
     # translations from captured groups to fpdb info strings
@@ -253,7 +253,7 @@ class PokerStars(HandHistoryConverter):
             player_re = "(?P<PNAME>" + "|".join(map(re.escape, players)) + ")"
             subst = {
                 'PLYR': player_re,
-                'BRKTS': r'(?:\((?:button|small blind|big blind|button blind|small blind/button)\) )*',
+                'BRKTS': r'(?:\((?:button|small blind|big blind|button blind|small blind/button|straddle)\) )*',
                 'CUR': u"(\$|\xe2\x82\xac|\u20ac||\£|)"
             }
             if self.siteId == 26:
@@ -584,7 +584,7 @@ class PokerStars(HandHistoryConverter):
         #  in consequence the mucked-display is incorrect.
         # Attempt to fix by inserting a DRAW marker into the hand text attribute
 
-        if hand.gametype['category'] in ('27_1draw', 'fivedraw'):
+        if hand.gametype['category'] in ('27_1draw', 'fivedraw') and '*** DRAW ***' not in hand.handText:
             # isolate the first discard/stand pat line (thanks Carl for the regex)
             discard_split = re.split(r"(?:(.+(?: stands pat|: discards).+))", hand.handText,re.DOTALL)
             if len(hand.handText) == len(discard_split[0]):
@@ -696,8 +696,14 @@ class PokerStars(HandHistoryConverter):
                 else:
                     # Post dead blinds as ante
                     hand.addBlind(a.group('PNAME'), 'secondsb', self.clearMoneyString(a.group('SB')))
+        straddlers, first = [a.group('PNAME') for a in self.re_PostStraddle.finditer(hand.handText)], None
         for a in self.re_PostBB.finditer(hand.handText):
-            hand.addBlind(a.group('PNAME'), 'big blind', self.clearMoneyString(a.group('BB')))
+            if first is not None and a.group('PNAME') != first and a.group('PNAME') in straddlers:
+                # A missed big blind beside a straddle is dead: a call is only up to the straddle
+                hand.addDeadBlind(a.group('PNAME'), 'big blind', self.clearMoneyString(a.group('BB')))
+            else:
+                hand.addBlind(a.group('PNAME'), 'big blind', self.clearMoneyString(a.group('BB')))
+            first = first or a.group('PNAME')
         for a in self.re_PostBoth.finditer(hand.handText):
             hand.addBlind(a.group('PNAME'), 'both', self.clearMoneyString(a.group('SBBB')))
         for a in self.re_PostStraddle.finditer(hand.handText):
