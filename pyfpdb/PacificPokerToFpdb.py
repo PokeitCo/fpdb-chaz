@@ -371,8 +371,11 @@ class PacificPoker(HandHistoryConverter):
                         hand.buyinCurrency="USD"
                     elif info['BUYIN'].find(u"€")!=-1:
                         hand.buyinCurrency="EUR"
-                    elif 'PLAY' in info and info['PLAY'] != "Practice Play" and info['PLAY'] != "Play Money":
+                    elif 'PLAY' in info and info['PLAY'] is None:
                         hand.buyinCurrency="FREE"
+                    elif 'PLAY' in info:
+                        # (Practice Play) or (Play Money)
+                        hand.buyinCurrency="play"
                     else:
                         #FIXME: handle other currencies, FPP, play money
                         log.error(_("PacificPokerToFpdb.readHandInfo: Failed to detect currency.") + " Hand ID: %s: '%s'" % (hand.handid, info[key]))
