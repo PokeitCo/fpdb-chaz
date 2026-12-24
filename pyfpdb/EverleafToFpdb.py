@@ -51,7 +51,7 @@ class Everleaf(HandHistoryConverter):
     re_SplitHands  = re.compile(r"\n\n\n+")
     re_TailSplitHands  = re.compile(r"(\n\n\n+)")
     re_HID         = re.compile(ur"(Game\s\#|partie\s)(?P<HID>[0-9]+)")
-    re_GameInfo    = re.compile(ur"^(Blinds )? ?(?P<CURRENCY>[%(LS)s]?)(?P<SB>[%(NUM)s]+) ?/ ? ?[%(LS)s]?(?P<BB>[%(NUM)s]+) (?P<LIMIT>NL|PL|) ?(?P<GAME>(Hold\'em|Omaha|7\sCard\sStud))" % substitutions, re.MULTILINE)
+    re_GameInfo    = re.compile(ur"^(Blinds )? ?(?P<CURRENCY>[%(LS)s]?)(?P<SB>[%(NUM)s]+) ?/ ? ?[%(LS)s]?(?P<BB>[%(NUM)s]+) (?P<LIMIT>NL|PL|) ?(?P<GAME>(Hold\'em|Omaha(\sHi/Lo)?|7\sCard\sStud(\sHi/Lo)?|Razz))" % substitutions, re.MULTILINE)
     re_HandInfo    = re.compile(ur".*\n(.*#|.* partie )[0-9]+.*(\n|\n\n)(Blinds )? ?(?P<CURRENCY>[%(LS)s])?(?P<SB>[%(NUM)s]+) ?/ ?(?:[%(LS)s])?(?P<BB>[%(NUM)s]+) (?P<GAMETYPE>.+?)(\s-\s(?P<MAX>\d+)\sMax)? - (?P<DATETIME>\d\d\d\d/\d\d/\d\d - \d\d:\d\d:\d\d)\nTable (?P<TABLE>.+$)" % substitutions, re.MULTILINE) 
     re_Button      = re.compile(ur"^Seat (?P<BUTTON>\d+) is the button$", re.MULTILINE)
     re_PlayerInfo  = re.compile(ur"""^Seat\s(?P<SEAT>[0-9]+):\s(?P<PNAME>.*)\s+
@@ -131,8 +131,10 @@ or None if we fail to get the info """
         games = {              # base, category
                   "Hold'em" : ('hold','holdem'),
                     'Omaha' : ('hold','omahahi'),
+              'Omaha Hi/Lo' : ('hold','omahahilo'),
                      'Razz' : ('stud','razz'),
-              '7 Card Stud' : ('stud','studhi')
+              '7 Card Stud' : ('stud','studhi'),
+        '7 Card Stud Hi/Lo' : ('stud','studhilo')
                }
         currencies = { u'ˆ':'EUR', u'€':'EUR', '$':'USD', '':'T$'}
         if 'LIMIT' in mg:
@@ -222,12 +224,13 @@ or None if we fail to get the info """
                        r"(\*\* Dealing Turn \*\*(?P<TURN> \[ \S\S \].+(?=\*\* Dealing River \*\*)|.+))?"
                        r"(\*\* Dealing River \*\*(?P<RIVER> \[ \S\S \].+))?", hand.handText,re.DOTALL)
         elif hand.gametype['base'] == 'stud':
+            # "**** dealing 4th street ****" until 2011, "** Dealing 4th Street **" since
             m =     re.search(r"(?P<ANTES>.+(?=\*\* Dealing down cards \*\*)|.+)"
-                           r"(\*\* Dealing down cards \*\*(?P<THIRD>.+(?=\*\*\*\* dealing 4th street \*\*\*\*)|.+))?"
-                           r"(\*\*\*\* dealing 4th street \*\*\*\*(?P<FOURTH>.+(?=\*\*\*\* dealing 5th street \*\*\*\*)|.+))?"
-                           r"(\*\*\*\* dealing 5th street \*\*\*\*(?P<FIFTH>.+(?=\*\*\*\* dealing 6th street \*\*\*\*)|.+))?"
-                           r"(\*\*\*\* dealing 6th street \*\*\*\*(?P<SIXTH>.+(?=\*\*\*\* dealing river \*\*\*\*)|.+))?"
-                           r"(\*\*\*\* dealing river \*\*\*\*(?P<SEVENTH>.+))?", hand.handText,re.DOTALL)
+                           r"(\*\* Dealing down cards \*\*(?P<THIRD>.+?(?=\*\*(\*\*)? [Dd]ealing 4th [Ss]treet \*\*)|.+))?"
+                           r"(\*\*(\*\*)? [Dd]ealing 4th [Ss]treet \*\*(\*\*)?(?P<FOURTH>.+?(?=\*\*(\*\*)? [Dd]ealing 5th [Ss]treet \*\*)|.+))?"
+                           r"(\*\*(\*\*)? [Dd]ealing 5th [Ss]treet \*\*(\*\*)?(?P<FIFTH>.+?(?=\*\*(\*\*)? [Dd]ealing 6th [Ss]treet \*\*)|.+))?"
+                           r"(\*\*(\*\*)? [Dd]ealing 6th [Ss]treet \*\*(\*\*)?(?P<SIXTH>.+?(?=\*\*(\*\*)? [Dd]ealing [Rr]iver \*\*)|.+))?"
+                           r"(\*\*(\*\*)? [Dd]ealing [Rr]iver \*\*(\*\*)?(?P<SEVENTH>.+))?", hand.handText,re.DOTALL)
         hand.addStreets(m)
 
     def readCommunityCards(self, hand, street): # street has been matched by markStreets, so exists in this hand
