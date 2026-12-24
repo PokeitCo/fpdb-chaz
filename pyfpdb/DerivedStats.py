@@ -23,6 +23,7 @@ import HandNames
 from decimal_wrapper import Decimal, ROUND_DOWN
 
 import sys
+import itertools
 import logging
 # logging has been set up in fpdb.py or HUD_main.py, use their settings:
 log = logging.getLogger("parser")
@@ -706,14 +707,11 @@ class DerivedStats():
             ):
             #print 'DEBUG hand.collected', hand.collected
             #print 'DEBUG hand.collectees', hand.collectees
-            if not hand.cashedOut:
-                for p in hand.players:
-                    self.handsplayers[p[1]]['rake'] = 0
-                hand.rake = 0
-            rakes, totrake, potId = {}, 0, 0
+            rakes, totrake, potId, pots = {}, 0, 0, []
             for pot, players in hand.pot.pots:
                 if potId ==0: pot += (sum(hand.pot.common.values()) + hand.pot.stp)
                 potId+=1
+                pots.append((pot, players))
                 boards, boardId, sumpot = self.getBoardsList(hand), 0, 0
                 for b in boards:
                     boardId += (hand.runItTimes>=2)
@@ -762,7 +760,28 @@ class DerivedStats():
                                     potFound[pname][0] += ppot
                                     data = {'potId': potId, 'boardId': boardId, 'hiLo': hl,'ppot':ppot, 'winners': [m for m in pnames if pname!=n], 'mod': ppot>potSplit}
                                     playersPots[pname][1].append(data)
-        
+
+            if not hand.cashedOut:
+                if not self.potsMatchCollected(hand, pots, playersPots, factor):
+                    # Some cards aren't known, so the cards can't say who won each pot
+                    winners = None
+                    if hilo!='s' and hand.runItTimes<2 and not hand.gametype['split']:
+                        winners = self.winnersFromCollected(hand, pots, factor)
+                    if winners is None:
+                        return # no pots is better than wrong ones: the winnings are still right
+                    for p in playersPots:
+                        playersPots[p], potFound[p] = [0,[]], [0,0]
+                    for potId, ((pot, players), names) in enumerate(zip(pots, winners), 1):
+                        shares = self.splitPot(pot, [positionDict[n] for n in positions if positionDict[n] in names], factor)
+                        for pname, ppot in shares.iteritems():
+                            playersPots[pname][0] += ppot
+                            potFound[pname][0] += ppot
+                            data = {'potId': potId, 'boardId': 0, 'hiLo': hiLoKey[hilo][0], 'ppot': ppot, 'winners': names, 'mod': ppot>min(shares.values())}
+                            playersPots[pname][1].append(data)
+                for p in hand.players:
+                    self.handsplayers[p[1]]['rake'] = 0
+                hand.rake = 0
+
             for p, (total, info) in playersPots.iteritems():
                 #log.error((p, (total, info)))
                 if hand.collectees.get(p) and info:
@@ -793,6 +812,61 @@ class DerivedStats():
                         if not hand.cashedOut:
                             self.handsplayers[p]['rake'] += int(rake*100)
                             hand.rake += rake
+
+    def splitPot(self, pot, names, factor):
+        """What each of names gets of a pot they share. Odd cents (or chips) go to the first ones."""
+        unit = Decimal(1)/factor
+        share = Decimal(int(pot/len(names)*factor))/factor
+        odd = pot - share*len(names)
+        shares = {}
+        for name in names:
+            shares[name] = share
+            if odd>0:
+                shares[name] += min(unit, odd)
+                odd -= unit
+        return shares
+
+    def potsMatchCollected(self, hand, pots, playersPots, factor):
+        """Whether the pots were given out once, to the players who collected, and to nobody less than they collected."""
+        if sum([total for total, info in playersPots.values()]) - sum([pot for pot, players in pots]) > Decimal(len(playersPots))/factor:
+            return False # with no cards to go by, everyone in a pot was given all of it
+        for pname, (total, info) in playersPots.iteritems():
+            collected = hand.collectees.get(pname) or 0
+            if (len(info)>0) != (collected>0) or collected - total > Decimal(2)/factor:
+                return False
+        return True
+
+    def winnersFromCollected(self, hand, pots, factor):
+        """Who won each pot, worked out from what each player collected in all.
+
+        Tries every way the collectors can have won the pots and keeps the one that leaves each
+        of them with the same share of rake. Returns a list of names for each pot, or None if
+        nothing fits or a second way fits about as well."""
+        collected = dict((p, Decimal(a)) for p, a in hand.collectees.iteritems() if a>0)
+        total = sum([pot for pot, players in pots])
+        rake = total - sum(collected.values())
+        unit = Decimal(1)/factor
+        if total<=0 or rake < -unit*len(collected): return None
+        choices, ways = [], 1
+        for pot, players in pots:
+            names = sorted(p for p in collected if p in players)
+            choices.append([c for n in range(1, len(names)+1) for c in itertools.combinations(names, n)])
+            ways *= len(choices[-1])
+        if ways==0 or ways>5000: return None
+        fits = []
+        for way in itertools.product(*choices):
+            won = dict.fromkeys(collected, Decimal(0))
+            for (pot, players), names in zip(pots, way):
+                for pname, share in self.splitPot(pot, names, factor).iteritems():
+                    won[pname] += share
+            if [p for p in won if collected[p] - won[p] > 2*unit]: continue # collected more than the pots held
+            fits.append((sum([abs(won[p]*(1 - rake/total) - collected[p]) for p in won]), way))
+        fits.sort()
+        # Sites round and cap the rake in their own ways, so it is never exact
+        close = max(rake, 0) + len(collected)*2*unit
+        if not fits or fits[0][0] > close or (len(fits)>1 and fits[1][0] <= fits[0][0] + close):
+            return None
+        return fits[0][1]
 
     def setPositions(self, hand):
         """Sets the position for each player in HandsPlayers

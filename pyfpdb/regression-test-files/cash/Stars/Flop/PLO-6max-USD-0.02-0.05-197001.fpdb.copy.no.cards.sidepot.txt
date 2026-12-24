@@ -1,0 +1,29 @@
+PokerStars Game #100000000001:  Omaha Pot Limit ($0.02/$0.05) - 1970/01/01 12:00:00 ET
+Table 'Example II' 10-max Seat #1 is the button
+Seat 1: ButtonBob ($6.00 in chips) 
+Seat 2: SmallSue ($7.00 in chips) 
+Seat 3: BigBen ($3.00 in chips) 
+Seat 4: UtgUma ($5.00 in chips) 
+Seat 5: MidMax ($9.00 in chips) 
+Seat 6: CutCat ($5.50 in chips) 
+SmallSue: posts small blind $0.02
+BigBen: posts big blind $0.05
+*** HOLE CARDS ***
+UtgUma: calls $0.05
+MidMax: raises $0.15 to $0.20
+CutCat: calls $0.20
+ButtonBob: raises $0.70 to $0.90
+SmallSue: folds 
+BigBen: raises $2.10 to $3.00 and is all-in
+UtgUma: folds 
+MidMax: raises $6.00 to $9.00 and is all-in
+CutCat: folds 
+ButtonBob: calls $5.10 and is all-in
+*** FLOP *** [2c 7d 8h]
+*** TURN *** [2c 7d 8h] [Js]
+*** RIVER *** [2c 7d 8h Js] [Qd]
+Uncalled bet ($3.00) returned to MidMax
+ButtonBob collected $5.76 from pot
+BigBen collected $8.90 from pot
+*** SUMMARY ***
+Total pot $15.27 Main pot $9.27 Side pot $6.00. | Rake $0.61
