@@ -9374,6 +9374,10 @@ class Sql:
         elif db_server == 'sqlite':
             self.query['placeholder'] = u'?'
 
+        # A tournament type can have an unknown buy-in. NULL = NULL is not true, so with a plain = that
+        # type was never found and was added again for every tournament
+        null_safe = {'mysql': '<=>', 'postgresql': 'IS NOT DISTINCT FROM', 'sqlite': 'IS'}.get(db_server, '=')
+        self.query['getTourneyTypeId'] = re.sub(r'AND (\w+)=%s', r'AND \1 ' + null_safe + ' %s', self.query['getTourneyTypeId'])
 
         # If using sqlite, use the ? placeholder instead of %s
         if db_server == 'sqlite':
