@@ -158,10 +158,12 @@ class iPoker(HandHistoryConverter):
             <currency>(?P<CURRENCY>.+)?</currency>\s+?
             <nickname>(?P<HERO>.+)?</nickname>
             """ % substitutions, re.MULTILINE|re.VERBOSE)
-    # Newer files leave out <duration> and put gamecount and startdate after the nickname
+    # Newer files leave out <duration> and put gamecount and startdate after the nickname. Any of the
+    # three can be missing: every hand has its own time
     re_GameInfo2 = re.compile(re_GameInfo.pattern.split('</tablename>')[0] + ur"""</tablename>\s+?
             (<(?!tablecurrency|tournamentcurrency|currency)\w+>.*</\w+>\s+?)*?
             (<(tablecurrency|tournamentcurrency)>(?P<TABLECURRENCY>.*)</(tablecurrency|tournamentcurrency)>\s+?)?
+            (<(?!tablecurrency|tournamentcurrency|currency)\w+>.*</\w+>\s+?)*?
             <currency>(?P<CURRENCY>.+)?</currency>\s+?
             <nickname>(?P<HERO>.+)?</nickname>
             """, re.MULTILINE|re.VERBOSE)
