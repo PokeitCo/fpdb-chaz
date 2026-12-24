@@ -430,29 +430,23 @@ class Bovada(HandHistoryConverter):
         if not hand.streets.get(firststreet):
             hand.streets[firststreet] = hand.handText
         if hand.gametype['base'] == "hold":
-            if True: #hand.gametype['fast']:
-                for street in ('FLOP', 'TURN', 'RIVER'):
-                    m1 = self.re_Board2[street].search(hand.handText)
-                    if m1 and m1.group('CARDS') and not hand.streets.get(street):
-                        hand.streets[street] = m1.group('CARDS')
-            else:
-                m1 = self.re_Board1.search(hand.handText)
-                for street in ('FLOP', 'TURN', 'RIVER'):
-                    if m1 and m1.group(street) and not hand.streets.get(street):
-                        hand.streets[street] = m1.group(street)
-            
+            for street in ('FLOP', 'TURN', 'RIVER'):
+                cards = self.boardCards(hand, street)
+                if cards and not hand.streets.get(street):
+                    hand.streets[street] = cards
+
+    def boardCards(self, hand, street):
+        """The cards of a street, from its own line. Hands from 2012 only have the board in the summary"""
+        m = self.re_Board2[street].search(hand.handText)
+        if not m and not self.re_Board2['FLOP'].search(hand.handText):
+            m = self.re_Board1.search(hand.handText)
+            return m.group(street) if m else None
+        return m.group('CARDS') if m else None
 
     def readCommunityCards(self, hand, street): # street has been matched by markStreets, so exists in this hand
-        if True: #hand.gametype['fast']:
-            m = self.re_Board2[street].search(hand.handText)
-            if m and m.group('CARDS'):
-                hand.setCommunityCards(street, m.group('CARDS').split(' '))
-        else:
-            if street in ('FLOP','TURN','RIVER'):   # a list of streets which get dealt community cards (i.e. all but PREFLOP)
-                m = self.re_Board1.search(hand.handText)
-                if m and m.group(street):
-                    cards = m.group(street).split(' ')
-                    hand.setCommunityCards(street, cards)
+        cards = self.boardCards(hand, street)
+        if cards:
+            hand.setCommunityCards(street, cards.split(' '))
 
     def readAntes(self, hand):
         antes = None
@@ -560,14 +554,17 @@ class Bovada(HandHistoryConverter):
                         newcards = found.group('NEWCARDS').split(' ')
                         hand.addHoleCards(street, hand.hero, closed=newcards, shown=False, mucked=False, dealt=True)
                     
-        for street, text in hand.streets.iteritems():
-            if not text or street in ('PREFLOP', 'DEAL'): continue  # already done these
-            m = self.re_ShowdownAction.finditer(hand.streets[street])
-            foundDict = None
-            for found in m:
-                if foundDict!=found.groupdict():
-                    foundDict = found.groupdict()
-                    player = self.playerSeatFromPosition('BovadaToFpdb.readHoleCards', hand.handid, found.group('PNAME'))
+        if hand.gametype['base'] == 'stud':
+            # A street's cards come before its betting, and after an all-in the rest come in one go.
+            # So count what each player was dealt: three cards, then one for each street
+            dealt = {}
+            for found in self.re_ShowdownAction.finditer(hand.handText):
+                player = self.playerSeatFromPosition('BovadaToFpdb.readHoleCards', hand.handid, found.group('PNAME'))
+                lines = dealt.setdefault(player, [])
+                # Some files have every line twice
+                if found.group('CARDS') not in lines and len(lines) < 5:
+                    lines.append(found.group('CARDS'))
+                    street = ('THIRD', 'FOURTH', 'FIFTH', 'SIXTH', 'SEVENTH')[len(lines) - 1]
                     if street != 'SEVENTH' or found.group('HERO'):
                         newcards = found.group('CARDS').split(' ')
                         oldcards = []
