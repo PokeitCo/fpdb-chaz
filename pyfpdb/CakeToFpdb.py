@@ -190,8 +190,12 @@ class Cake(HandHistoryConverter):
                     log.error(_("CakeToFpdb.determineGameType: Lim_Blinds has no lookup for '%s' - '%s'") % (mg['BB'], tmp))
                     raise FpdbParseError
             else:
-                info['sb'] = str((Decimal(info['sb'])/2).quantize(Decimal("0.01")))
-                info['bb'] = str(Decimal(info['sb']).quantize(Decimal("0.01")))
+                # The header gives the bets, unless a player posts its second number as the big blind
+                m1 = self.re_PostBB.search(handText)
+                if not m1 or Decimal(self.clearMoneyString(m1.group('BB'))) != Decimal(info['bb']):
+                    bet = Decimal(info['sb'])
+                    info['sb'] = str((bet/2).quantize(Decimal("0.01")))
+                    info['bb'] = str(bet.quantize(Decimal("0.01")))
                 
         return info
 

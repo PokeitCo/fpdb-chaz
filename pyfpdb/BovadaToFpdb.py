@@ -249,8 +249,11 @@ class Bovada(HandHistoryConverter):
                     log.error(_("BovadaToFpdb.determineGameType: Lim_Blinds has no lookup for '%s' - '%s'") % (mg['BB'], tmp))
                     raise FpdbParseError
             else:
-                info['sb'] = str((Decimal(info['sb'])/2).quantize(Decimal("0.01")))
-                info['bb'] = str(Decimal(info['sb']).quantize(Decimal("0.01")))   
+                # The header gives the blinds, unless its first number is the big blind that was posted
+                m1 = self.re_PostBB.search(handText)
+                if m1 and Decimal(self.clearMoneyString(m1.group('BB'))) == Decimal(info['sb']):
+                    info['bb'] = info['sb']
+                    info['sb'] = str((Decimal(info['bb'])/2).quantize(Decimal("0.01")))
 
         return info
 
@@ -529,12 +532,13 @@ class Bovada(HandHistoryConverter):
         
     def fixBlinds(self, hand):
         if hand.gametype['sb'] == None and hand.gametype['bb'] != None:
-            BB = str(Decimal(hand.gametype['bb']) * 2)
-            if self.Lim_Blinds.get(BB) != None:
-                hand.gametype['sb'] = self.Lim_Blinds.get(BB)[0]
+            # The hand can say 0.5 where the table says 0.50
+            for k, v in self.Lim_Blinds.iteritems():
+                if Decimal(hand.gametype['bb']) == Decimal(v[1]):
+                    hand.gametype['sb'] = v[0]
         elif hand.gametype['bb'] == None and hand.gametype['sb'] != None:
             for k, v in self.Lim_Blinds.iteritems():
-                if hand.gametype['sb'] == v[0]:
+                if Decimal(hand.gametype['sb']) == Decimal(v[0]):
                     hand.gametype['bb'] = v[1]
         if hand.gametype['sb'] == None or hand.gametype['bb'] == None:
             log.error(_("BovadaToFpdb.fixBlinds: Failed to fix blinds") + " Hand ID: %s" % (hand.handid, ))
