@@ -1,0 +1,111 @@
+PokerStars Hand #200000000101:  Hold'em No Limit ($0.50/$1.00 USD) - 2026/12/01 12:00:00 ET
+Table 'Example III' 6-max Seat #1 is the button
+Seat 1: ButtonBob ($50 in chips)
+Seat 2: SmallSue ($50 in chips)
+Seat 3: BigBen ($50 in chips)
+SmallSue: posts small blind $0.50
+BigBen: posts big blind $1
+*** HOLE CARDS ***
+Dealt to ButtonBob [Ah Ad]
+ButtonBob: raises $49 to $50 and is all-in
+SmallSue: calls $49.50 and is all-in
+BigBen: folds
+*** FIRST FLOP *** [2c 7d 8h]
+*** FIRST TURN *** [2c 7d 8h] [Js]
+*** FIRST RIVER *** [2c 7d 8h Js] [3c]
+*** SECOND FLOP *** [2d 7h 9s]
+*** SECOND TURN *** [2d 7h 9s] [Kc]
+*** SECOND RIVER *** [2d 7h 9s Kc] [4c]
+*** FIRST SHOW DOWN ***
+SmallSue: shows [Kh Kd] (a pair of Kings)
+ButtonBob: shows [Ah Ad] (a pair of Aces)
+ButtonBob collected $49.50 from pot
+*** SECOND SHOW DOWN ***
+SmallSue: shows [Kh Kd] (three of a kind, Kings)
+ButtonBob: shows [Ah Ad] (a pair of Aces)
+SmallSue collected $49.50 from pot
+*** SUMMARY ***
+Total pot $101 | Rake $2 
+Hand was run twice
+FIRST Board [2c 7d 8h Js 3c]
+SECOND Board [2d 7h 9s Kc 4c]
+Seat 1: ButtonBob (button) showed [Ah Ad] and won ($49.50) with a pair of Aces, and lost with a pair of Aces
+Seat 2: SmallSue (small blind) showed [Kh Kd] and lost with a pair of Kings, and won ($49.50) with three of a kind, Kings
+Seat 3: BigBen (big blind) folded before Flop
+
+
+PokerStars Hand #200000000102:  Hold'em No Limit ($0.50/$1.00 USD) - 2026/12/01 12:00:00 ET
+Table 'Example III' 6-max Seat #1 is the button
+Seat 1: ButtonBob ($50 in chips)
+Seat 2: SmallSue ($50 in chips)
+Seat 3: BigBen ($50 in chips)
+SmallSue: posts small blind $0.50
+BigBen: posts big blind $1
+*** HOLE CARDS ***
+Dealt to ButtonBob [Ah Ad]
+ButtonBob: raises $2 to $3
+SmallSue: calls $2.50
+BigBen: folds
+*** FLOP *** [2c 7d 8h]
+SmallSue: checks
+ButtonBob: bets $47 and is all-in
+SmallSue: calls $47 and is all-in
+*** FIRST TURN *** [2c 7d 8h] [Js]
+*** FIRST RIVER *** [2c 7d 8h Js] [3c]
+*** SECOND TURN *** [2c 7d 8h] [Kc]
+*** SECOND RIVER *** [2c 7d 8h Kc] [4c]
+*** FIRST SHOW DOWN ***
+SmallSue: shows [Kh Kd] (a pair of Kings)
+ButtonBob: shows [Ah Ad] (a pair of Aces)
+ButtonBob collected $49.50 from pot
+*** SECOND SHOW DOWN ***
+SmallSue: shows [Kh Kd] (three of a kind, Kings)
+ButtonBob: shows [Ah Ad] (a pair of Aces)
+SmallSue collected $49.50 from pot
+*** SUMMARY ***
+Total pot $101 | Rake $2 
+Hand was run twice
+FIRST Board [2c 7d 8h Js 3c]
+SECOND Board [2c 7d 8h Kc 4c]
+Seat 1: ButtonBob (button) showed [Ah Ad] and won ($49.50) with a pair of Aces, and lost with a pair of Aces
+Seat 2: SmallSue (small blind) showed [Kh Kd] and lost with a pair of Kings, and won ($49.50) with three of a kind, Kings
+Seat 3: BigBen (big blind) folded before Flop
+
+
+PokerStars Hand #200000000103:  Hold'em No Limit ($0.50/$1.00 USD) - 2026/12/01 12:00:00 ET
+Table 'Example III' 6-max Seat #1 is the button
+Seat 1: ButtonBob ($50 in chips)
+Seat 2: SmallSue ($50 in chips)
+Seat 3: BigBen ($50 in chips)
+SmallSue: posts small blind $0.50
+BigBen: posts big blind $1
+*** HOLE CARDS ***
+Dealt to ButtonBob [Ah Ad]
+ButtonBob: raises $2 to $3
+SmallSue: calls $2.50
+BigBen: folds
+*** FLOP *** [2c 7d 8h]
+SmallSue: checks
+ButtonBob: checks
+*** TURN *** [2c 7d 8h] [Js]
+SmallSue: checks
+ButtonBob: bets $47 and is all-in
+SmallSue: calls $47 and is all-in
+*** FIRST RIVER *** [2c 7d 8h Js] [3c]
+*** SECOND RIVER *** [2c 7d 8h Js] [Kc]
+*** FIRST SHOW DOWN ***
+SmallSue: shows [Kh Kd] (a pair of Kings)
+ButtonBob: shows [Ah Ad] (a pair of Aces)
+ButtonBob collected $49.50 from pot
+*** SECOND SHOW DOWN ***
+SmallSue: shows [Kh Kd] (three of a kind, Kings)
+ButtonBob: shows [Ah Ad] (a pair of Aces)
+SmallSue collected $49.50 from pot
+*** SUMMARY ***
+Total pot $101 | Rake $2 
+Hand was run twice
+FIRST Board [2c 7d 8h Js 3c]
+SECOND Board [2c 7d 8h Js Kc]
+Seat 1: ButtonBob (button) showed [Ah Ad] and won ($49.50) with a pair of Aces, and lost with a pair of Aces
+Seat 2: SmallSue (small blind) showed [Kh Kd] and lost with a pair of Kings, and won ($49.50) with three of a kind, Kings
+Seat 3: BigBen (big blind) folded before Flop

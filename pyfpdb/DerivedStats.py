@@ -576,9 +576,9 @@ class DerivedStats():
                         runitcards += hand.board[street_i]
                         sId = len(boardcards + runitcards) - 3
                         boardStreets[sId].append(boardcards + runitcards)
-            for i in range(len([b for b in boardStreets if len(b)>0])):
-                if boardStreets[i]:
-                    boards[allInStreets[i+1]]['board'] = boardStreets[i]
+            for street, streetBoards in zip(('FLOP', 'TURN', 'RIVER'), boardStreets):
+                if streetBoards:
+                    boards[street]['board'] = streetBoards
         else:   
             for s in allInStreets:
                 if s in streets:
