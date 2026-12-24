@@ -2656,7 +2656,7 @@ class Database:
                     if not merged.get('sessionEnd') or merged.get('sessionEnd') < h['sessionEnd']:
                         merged['sessionEnd'] = h['sessionEnd']
                     merged['ids'] += h['ids']
-                    merged['tourneys'].union(h['tourneys'])
+                    merged['tourneys'] |= h['tourneys']
                     self.s['bk'][n]['delete'] = True
                     
                 self.s['bk'] = [item for item in self.s['bk'] if not item.get('delete')]
