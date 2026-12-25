@@ -1,0 +1,149 @@
+PokerStars Hand #230000000001:  6 Card Omaha Pot Limit ($0.25/$0.50 USD) - 2022/07/14 23:03:43 EET [2022/07/14 16:03:43 ET]
+Table 'Table 1' 6-max Seat #4 is the button
+Seat 1: Player1 ($50 in chips) 
+Seat 2: Player2 ($49 in chips) 
+Seat 3: Hero ($164.58 in chips) 
+Seat 4: Player4 ($107.01 in chips) 
+Seat 5: Player5 ($50 in chips) 
+Seat 6: Player6 ($79.12 in chips) 
+Player5: posts small blind $0.25
+Player6: posts big blind $0.50
+*** HOLE CARDS ***
+Dealt to Hero [5c 7c Qd 7h 4s 8h]
+Player4 is disconnected 
+Player1: raises $0.75 to $1.25
+Player2: calls $1.25
+Hero: folds 
+Player5: posts small blind $0.25
+Player6: posts big blind $0.50
+Dealt to Hero [5c 7c Qd 7h 4s 8h] [5c 7c Qd 7h 4s 8h]
+Player4 is disconnected 
+Player1: raises $0 to $1.25
+Player2: calls $1.25
+Hero: folds 
+Player4 has timed out while disconnected
+Player4: folds 
+Player5: folds 
+Player6: calls $0.75
+*** FLOP *** [8d Ah Qh]
+Player6: checks 
+Player5 leaves the table
+Player1: checks 
+Player2: bets $3.80
+Player6: folds 
+Player1: folds 
+Uncalled bet ($3.80) returned to Player2
+Player2 collected $3.80 from pot
+*** SUMMARY ***
+Total pot $4 | Rake $0.20 
+Board [8d Ah Qh]
+Seat 1: Player1 folded on the Flop
+Seat 2: Player2 collected ($3.80)
+Seat 3: Hero folded before Flop (didn't bet)
+Seat 4: Player4 (button) folded before Flop (didn't bet)
+Seat 5: Player5 (small blind) folded before Flop
+Seat 6: Player6 (big blind) folded on the Flop
+
+
+PokerStars Hand #230000000002:  6 Card Omaha Pot Limit ($0.10/$0.25 USD) - 2022/07/25 1:20:20 EET [2022/07/24 18:20:20 ET]
+Table 'Table 2' 6-max Seat #6 is the button
+Seat 2: Player1 ($25 in chips) 
+Seat 3: Player2 ($51.90 in chips) 
+Seat 6: Hero ($68.90 in chips) 
+Player1: posts small blind $0.10
+Player2: posts big blind $0.25
+*** HOLE CARDS ***
+Dealt to Hero [7d 9s 9d 7c Ah Qd]
+Hero: raises $0.60 to $0.85
+Player1: calls $0.75
+Player2: calls $0.60
+*** FLOP *** [3s 6d Tc]
+Player1: checks 
+Player2: checks 
+Player1: posts small blind $0.10
+Player2: posts big blind $0.25
+*** HOLE CARDS ***
+Dealt to Hero [7d 9s 9d 7c Ah Qd] [7d 9s 9d 7c Ah Qd]
+Hero: raises $0.60 to $0.85
+Player1: calls $0.75
+Player2: calls $0.60
+*** FLOP *** [3s 6d Tc] [3s 6d Tc]
+Player1: checks 
+Player2: checks 
+Hero is disconnected 
+Hero has timed out while disconnected
+Hero: checks 
+*** TURN *** [3s 6d Tc 3s 6d Tc] [5h]
+Player1: checks 
+Player2: bets $1.22
+Hero is connected 
+Hero has timed out
+Hero: folds 
+Player1: folds 
+Uncalled bet ($1.22) returned to Player2
+Player2 collected $2.44 from pot
+*** SUMMARY ***
+Total pot $2.55 | Rake $0.11 
+Board [3s 6d Tc 3s 6d Tc 5h]
+Seat 2: Player1 (small blind) folded on the Turn
+Seat 3: Player2 (big blind) collected ($2.44)
+Seat 6: Hero (button) folded on the Turn
+
+
+PokerStars Hand #230000000003:  6 Card Omaha Pot Limit ($0.50/$1.00 USD) - 2022/06/24 20:00:57 WET [2022/06/24 15:00:57 ET]
+Table 'Table 3' 6-max Seat #2 is the button
+Seat 1: Player1 ($257.52 in chips) 
+Seat 2: Player2 ($79.56 in chips) 
+Seat 3: Player3 ($100 in chips) 
+Seat 4: Hero ($414.36 in chips) 
+Player3: posts small blind $0.50
+Hero: posts big blind $1
+*** HOLE CARDS ***
+Dealt to Hero [Jh 6h 5d 7c 8c 8h]
+Player1: folds 
+Player5 leaves the table
+Player2: raises $2.50 to $3.50
+Player3: calls $3
+Player6 joins the table at seat #6 
+Hero: calls $2.50
+*** FLOP *** [Js 2c Qs]
+Player3: checks 
+Hero: checks 
+Player2: checks 
+*** TURN *** [Js 2c Qs] [Kc]
+Player3: bets $8
+Hero: folds 
+Player3: posts small blind $0.50
+Hero: posts big blind $1
+*** HOLE CARDS ***
+Dealt to Hero [Jh 6h 5d 7c 8c 8h] [Jh 6h 5d 7c 8c 8h]
+Player1: folds 
+Player5 leaves the table
+Player2: raises $42949667.96 to $3.50
+Player3: calls $3
+Player6 joins the table at seat #6 
+Hero: calls $2.50
+*** FLOP *** [Js 2c Qs Kc] [Js 2c Qs]
+Player3: checks 
+Hero: checks 
+Player2: checks 
+*** TURN *** [Js 2c Qs Kc Js 2c Qs] [Kc]
+Player3: bets $8
+Hero: folds 
+Hero leaves the table
+Player2: calls $8
+*** RIVER *** [Js 2c Qs Kc Js 2c Qs Kc] [3c]
+Player3: checks 
+Player2: checks 
+*** SHOW DOWN ***
+Player3: shows [6d Kh Ah 3d Tc As] (a straight, Ten to Ace)
+Player2: shows [2d Ts 5s Qd Ad Th] (a straight, Ten to Ace)
+Player3 collected $12.75 from pot
+Player2 collected $12.75 from pot
+*** SUMMARY ***
+Total pot $26.50 | Rake $1 
+Board [Js 2c Qs Kc Js 2c Qs Kc 3c]
+Seat 1: Player1 folded before Flop (didn't bet)
+Seat 2: Player2 (button) showed [2d Ts 5s Qd Ad Th] and won ($12.75) with a straight, Ten to Ace
+Seat 3: Player3 (small blind) showed [6d Kh Ah 3d Tc As] and won ($12.75) with a straight, Ten to Ace
+Seat 4: Hero (big blind) folded on the Turn

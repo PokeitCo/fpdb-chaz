@@ -218,6 +218,11 @@ class PokerStars(HandHistoryConverter):
                         (\s\[(?P<CARDS>.+?)\])?\s*$"""
                          %  substitutions, re.MULTILINE|re.VERBOSE)
     re_NoGame           = re.compile(r"^\W*(?P<ID>PokerStars (Zoom )?Hand #\d+:)\s+(?P<LIMIT>Pot Limit \()", re.UNICODE)
+    # What a player did, without how much a raise added: told again after a lost connection, that part can be wrong
+    re_Told             = re.compile(r"^(?P<WHO>.+): (?P<WHAT>posts .+?|folds|checks|bets .+?|calls .+?|raises \S+ to .+?)[ \t]*$", re.MULTILINE)
+    re_StreetCards      = re.compile(r"^(?P<NAME>\*\*\* (?:FLOP|TURN|RIVER) \*\*\*|Board) (?P<CARDS>\[.+\])[ \t]*$", re.MULTILINE)
+    re_TwoBoards        = re.compile(r"^\*\*\* (FIRST|SECOND|THIRD) ", re.MULTILINE)
+    re_DealtAgain       = re.compile(r"^(?P<DEALT>Dealt to .+ (?P<CARDS>\[[^\[\]]+\])) (?P=CARDS)[ \t]*$", re.MULTILINE)
     re_TwoCards         = re.compile(r"^\*\*\* HOLE CARDS \*\*\*\s*^Dealt to .+ \[\S\S \S\S\]\s*$", re.MULTILINE)
     re_ShowdownAction   = re.compile(r"^%s: shows \[(?P<CARDS>.*)\]" % substitutions['PLYR'], re.MULTILINE)
     re_sitsOut          = re.compile("^%s sits out" %  substitutions['PLYR'], re.MULTILINE)
@@ -312,7 +317,55 @@ class PokerStars(HandHistoryConverter):
         except PokerStarsPlain.NotUnderstood, e:
             log.error(_("PokerStarsToFpdb.processHand: plain layout: %s") % e)
             raise FpdbParseError
-        return HandHistoryConverter.processHand(self, self.nameFusion(PokerStarsSkins.toStars(handText)))
+        return HandHistoryConverter.processHand(self, self.nameFusion(self.toldOnce(PokerStarsSkins.toStars(handText))))
+
+    def toldOnce(self, handText):
+        """When the player's connection was lost, PokerStars can write what happened so far, and then the whole hand from the
+        blinds on. The cards are added up: '*** TURN *** [3s 6d Tc 3s 6d Tc] [5h]'. This leaves the second telling, or the
+        text as it was when the two don't tell the same."""
+        told = list(self.re_Told.finditer(handText))
+        if not told or not told[0].group('WHAT').startswith('posts '):
+            return handText
+        again = [i for i, m in enumerate(told) if m.group() == told[0].group()][-1]
+        if again == 0:
+            return handText
+        def acts(ms):
+            return [(m.group('WHO'), re.sub(r'^raises \S+ ', 'raises ', m.group('WHAT'))) for m in ms]
+        before, rest = handText[told[0].start():told[again].start()], handText[told[again].start():]
+        if '*** HOLE CARDS ***' not in before or acts(told[:again]) != acts(told[again:])[:again]:
+            return handText
+        if self.re_TwoBoards.search(handText):
+            return handText
+        if '*** HOLE CARDS ***' not in rest:
+            rest = re.sub(r'(?m)^Dealt to ', '*** HOLE CARDS ***\nDealt to ', rest, 1)
+        rest = self.re_DealtAgain.sub(r'\g<DEALT>', rest)
+        dealt = [[l.strip() for l in part.split('\n') if l.startswith('Dealt to ')][:1] for part in (before, rest)]
+        if dealt[0] != dealt[1]:
+            return handText
+
+        # The cards of each street are the last ones on its line, after those of the first telling and the streets before it
+        def streets(text):
+            return [(m.group('NAME'), re.findall(r'\[([^\[\]]+)\]', m.group('CARDS'))[-1].split())
+                    for m in self.re_StreetCards.finditer(text) if m.group('NAME') != 'Board']
+        first, second = streets(before), streets(rest)
+        if second[:len(first)] != first or [s[0][4:-4] for s in second] != ['FLOP', 'TURN', 'RIVER'][:len(second)]:
+            return handText
+        shown, board = sum([s[1] for s in first], []), []
+        def cards(m):
+            groups = [g.split() for g in re.findall(r'\[([^\[\]]+)\]', m.group('CARDS'))]
+            if m.group('NAME') == 'Board':
+                if groups[-1][-len(board):] != board:
+                    raise ValueError
+                return 'Board [%s]' % ' '.join(board)
+            if set(sum(groups[:-1], [])) - set(shown + board):
+                raise ValueError
+            known = ' [%s]' % ' '.join(board) if board else ''
+            board.extend(groups[-1])
+            return '%s%s [%s]' % (m.group('NAME'), known, ' '.join(groups[-1]))
+        try:
+            return handText[:told[0].start()] + self.re_StreetCards.sub(cards, rest)
+        except ValueError:
+            return handText
 
     def nameFusion(self, handText):
         # Fusion's cash hands of 2018 don't name the game: '#1:   Pot Limit ($2.50/$5.00 USD)'. Two cards dealt give it
