@@ -28,6 +28,7 @@ from HandHistoryConverter import *
 from decimal_wrapper import Decimal
 import ForumText
 import GeneratedIds
+import PokerStarsPlain
 import PokerStarsSkins
 import PokerStarsTranslate
 
@@ -112,6 +113,7 @@ class PokerStars(HandHistoryConverter):
                      'Courchevel Hi/Lo' : ('hold', 'cour_hilo'),
                                  'Razz' : ('stud','razz'),
                                  'RAZZ' : ('stud','razz'),
+                             '2-7 Razz' : ('stud','27_razz'),
                           '7 Card Stud' : ('stud','studhi'),
                           '7 CARD STUD' : ('stud','studhi'),
                     '7 Card Stud Hi/Lo' : ('stud','studhilo'),
@@ -148,7 +150,7 @@ class PokerStars(HandHistoryConverter):
           (?P<MIXED>HORSE|8\-Game|8\-GAME|HOSE|Mixed\sOmaha\sH/L|Mixed\sHold\'em|Mixed\sPLH/PLO|Mixed\sNLH/PLO|Mixed\sOmaha|Triple\sStud)?\s?\(?
           (?P<SPLIT>Split)?\s?
           ((Tempest|Showtime)\s)?       # Hold'em with a third blind and a cap; Hold'em where folded cards are shown
-          (?P<GAME>All\-[Ii]n\sPoker|Hold\'em|HOLD\'EM|Hold\'em|6\+\sHold\'em|Razz|RAZZ|7\sCard\sStud|7\sCARD\sSTUD|7\sCard\sStud\sHi/Lo|7\sCARD\sSTUD\sHI/LO|Omaha|OMAHA|Omaha\sHi/Lo|OMAHA\sHI/LO|Badugi|Triple\sDraw\s2\-7\sLowball|Single\sDraw\s2\-7\sLowball|5\sCard\sDraw|(5|6)\sCard\sOmaha(\sHi/Lo)?|Omaha\s(5|6)\sCards|Courchevel(\sHi/Lo)?)\s
+          (?P<GAME>All\-[Ii]n\sPoker|Hold\'em|HOLD\'EM|Hold\'em|6\+\sHold\'em|2\-7\sRazz|Razz|RAZZ|7\sCard\sStud|7\sCARD\sSTUD|7\sCard\sStud\sHi/Lo|7\sCARD\sSTUD\sHI/LO|Omaha|OMAHA|Omaha\sHi/Lo|OMAHA\sHI/LO|Badugi|Triple\sDraw\s2\-7\sLowball|Single\sDraw\s2\-7\sLowball|5\sCard\sDraw|(5|6)\sCard\sOmaha(\sHi/Lo)?|Omaha\s(5|6)\sCards|Courchevel(\sHi/Lo)?)\s
           (?P<LIMIT>No\sLimit|NO\sLIMIT|Fixed\sLimit|Limit|LIMIT|Pot\sLimit|POT\sLIMIT|Pot\sLimit\sPre\-Flop,\sNo\sLimit\sPost\-Flop)\)?,?\s
           (Anonymous\s)?                # IgnitionCasino anonymous tables
           (-\s)?
@@ -302,6 +304,11 @@ class PokerStars(HandHistoryConverter):
         except PokerStarsTranslate.UnknownPhrase, e:
             log.error(_("PokerStarsToFpdb.processHand: line not translated: '%s'") % e)
             raise FpdbParseError
+        try:
+            handText = PokerStarsPlain.toStars(handText)
+        except PokerStarsPlain.NotUnderstood, e:
+            log.error(_("PokerStarsToFpdb.processHand: plain layout: %s") % e)
+            raise FpdbParseError
         return HandHistoryConverter.processHand(self, PokerStarsSkins.toStars(handText))
 
     def determineGameType(self, handText):
@@ -427,6 +434,8 @@ class PokerStars(HandHistoryConverter):
 
     def limitBlinds(self, mg, handText):
         """The blinds of a fixed limit cash game, whose header gives the bets."""
+        if mg['BB'] not in self.Lim_Blinds and not mg.get('CURRENCY') and Decimal(mg['BB']) == 2 * Decimal(mg['SB']):
+            return str(Decimal(mg['SB']) / 2), mg['SB']    # chips
         return self.Lim_Blinds[mg['BB']]
 
     def readHandInfo(self, hand):

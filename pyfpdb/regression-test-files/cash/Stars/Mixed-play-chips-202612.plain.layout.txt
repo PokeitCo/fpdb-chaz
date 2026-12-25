@@ -1,0 +1,233 @@
+PokerStars Hand #9000001: No Limit Holdem - 1,250/2,500 - 2026-12-01 10:00:00 UTC
+Table 'Made Up' 2-max Seat #1 is the button
+Seat 1: Rosa T (250,000 in chips)
+Seat 6: Pebble (250,000 in chips)
+Rosa T: posts small blind 1250
+Pebble: posts big blind 2500
+*** HOLE CARDS ***
+Dealt to Rosa T [Th Jh]
+Dealt to Pebble [X X]
+Rosa T raises to 6250
+Pebble calls 6250
+*** FLOP *** [3s Qc Jc]
+Pebble checks
+Rosa T bets 7500
+Pebble folds
+*** SUMMARY ***
+Seat 1: Rosa T (256248) +6248
+Seat 6: Pebble (243750) -6250
+Rake 2
+Rosa T wins pot (12498)
+
+PokerStars Hand #9000002: Pot Limit Omaha 5 Card - 1,000/2,000 - 2026-12-01 10:01:00 UTC
+Table 'Made Up' 2-max Seat #1 is the button
+Seat 1: Rosa T (200,000 in chips)
+Seat 6: Pebble (200,000 in chips)
+Rosa T: posts small blind 1000
+Pebble: posts big blind 2000
+Dealt to Rosa T [Qh Kc 6s 6h 3s]
+Dealt to Pebble [X X X X X]
+Rosa T calls 2000
+Pebble bets 6000
+Rosa T calls 6000
+*** FLOP *** [4d 5d Qs]
+Pebble checks
+Rosa T checks
+*** TURN *** [4d 5d Qs] [4h]
+Pebble checks
+Rosa T bets 7920
+Pebble calls 7920
+*** RIVER *** [4d 5d Qs 4h] [8s]
+Pebble checks
+Rosa T checks
+Pebble shows [Td Js Qc 6d Jh]
+Rosa T shows [Qh Kc 6s 6h 3s]
+*** SUMMARY ***
+Seat 1: Rosa T (213918) +13918
+Seat 6: Pebble (186080) -13920
+Rake 2
+Rosa T wins pot (27838)
+
+PokerStars Hand #9000003: Limit Omaha Hi-Lo - 5,000/10,000 - 2026-12-01 10:02:00 UTC
+Table 'Made Up' 2-max Seat #5 is the button
+Seat 2: Walnut (1,311,876.535 in chips)
+Seat 5: Rosa T (45,623.97 in chips)
+Rosa T: posts small blind 2500
+Walnut: posts big blind 5000
+*** HOLE CARDS ***
+Dealt to Walnut [X X X X]
+Dealt to Rosa T [7d 5s 9d 2s]
+Rosa T raises to 10000
+Walnut raises to 15000
+Rosa T calls 15000
+*** FLOP *** [9s 8c Qd]
+Walnut checks
+Rosa T bets 5000
+Walnut calls 5000
+*** TURN *** [9s 8c Qd] [6d]
+Walnut checks
+Rosa T bets 10000
+Walnut calls 10000
+*** RIVER *** [9s 8c Qd 6d] [Jd]
+Walnut checks
+Rosa T bets 10000
+Walnut folds
+*** SUMMARY ***
+Seat 2: Walnut (1281876.535) -30000
+Seat 5: Rosa T (75621.97) +29998
+Rake 2
+Rosa T wins pot (59998)
+
+PokerStars Hand #9000004: Limit Seven Card Stud Hi-Lo - 500/1,000 - 2026-12-02 10:03:00 UTC
+Table 'Unknown' 2-max Seat #? is the button
+Seat 1: Rosa T (109,342 in chips)
+Seat 4: B Quill (90,464.50 in chips)
+Rosa T: posts ante 125
+B Quill: posts ante 125
+*** 3RD STREET ***
+Dealt to Rosa T [5h 6d 2d]
+Dealt to B Quill [X X 6s]
+Rosa T brings in for 125
+B Quill bets 500
+Rosa T calls 500
+*** 4TH STREET ***
+Dealt to Rosa T [9d]
+Dealt to B Quill [3d]
+Rosa T checks
+B Quill bets 500
+Rosa T calls 500
+*** 5TH STREET ***
+Dealt to Rosa T [9h]
+Dealt to B Quill [Tc]
+Rosa T bets 1000
+B Quill calls 1000
+*** 6TH STREET ***
+Dealt to Rosa T [9c]
+Dealt to B Quill [Ac]
+Rosa T bets 1000
+B Quill calls 1000
+*** 7TH STREET ***
+Dealt to Rosa T [3c]
+Dealt to B Quill [X]
+Rosa T checks
+B Quill checks
+Rosa T shows [3c 5h 2d 9d 9h 9c 6d]
+B Quill shows [4c 7c 6s 3d Tc Ac 9s]
+*** SUMMARY ***
+Seat 1: Rosa T (109339.75) -2.25
+Seat 4: B Quill (90462.25) -2.25
+Rake 4.50
+Rosa T wins (3122.75) from pot
+B Quill wins (3122.75) from pot
+
+PokerStars Hand #9000005: Limit Razz - 5,000/10,000 - 2026-12-02 10:04:00 UTC
+Table 'Unknown' 2-max Seat #? is the button
+Seat 2: Walnut (1,293,130.535 in chips)
+Seat 5: Rosa T (64,381.97 in chips)
+Walnut: posts ante 1250
+Rosa T: posts ante 1250
+*** 3RD STREET ***
+Dealt to Walnut [X X Js]
+Dealt to Rosa T [Qc 2c 6d]
+Walnut brings in for 1250
+Rosa T bets 5000
+Walnut calls 5000
+*** 4TH STREET ***
+Dealt to Walnut [4d]
+Dealt to Rosa T [5d]
+Rosa T bets 5000
+Walnut folds
+*** SUMMARY ***
+Seat 2: Walnut (1286880.535) -6250
+Seat 5: Rosa T (70629.97) +6248
+Rake 2
+Rosa T wins pot (12498)
+
+PokerStars Hand #9000006: Limit 2-7 Razz - 2,000/4,000 - 2026-12-02 10:05:00 UTC
+Table 'Unknown' 2-max Seat #? is the button
+Seat 2: Walnut (254,147.49 in chips)
+Seat 5: Rosa T (145,610.51 in chips)
+Walnut: posts ante 500
+Rosa T: posts ante 500
+*** 3RD STREET ***
+Dealt to Walnut [X X 8c]
+Dealt to Rosa T [3d 8d 3h]
+Walnut brings in for 500
+Rosa T bets 2000
+Walnut calls 2000
+*** 4TH STREET ***
+Dealt to Walnut [Qc]
+Dealt to Rosa T [Kh]
+Walnut bets 2000
+Rosa T folds
+*** SUMMARY ***
+Seat 2: Walnut (256645.49) +2498
+Seat 5: Rosa T (143110.51) -2500
+Rake 2
+Walnut wins pot (4998)
+
+PokerStars Hand #9000007: Limit Badugi - 5,000/10,000 - 2026-12-03 10:06:00 UTC
+Table 'Made Up' 2-max Seat #5 is the button
+Seat 2: Walnut (1,175,066.56 in chips)
+Seat 5: Rosa T (182,475.945 in chips)
+*** PRE-DRAW ***
+Rosa T: posts small blind 2500
+Walnut: posts big blind 5000
+Dealt to Walnut [X X X X]
+Dealt to Rosa T [Td 2h 4c Js]
+Rosa T raises to 10000
+Walnut calls 10000
+*** FIRST DRAW ***
+Walnut draws 2
+Rosa T stands pat
+*** 2ND BETTING ROUND ***
+Walnut checks
+Rosa T bets 5000
+Walnut folds
+*** SUMMARY ***
+Seat 2: Walnut (1165066.56) -10000
+Seat 5: Rosa T (192473.945) +9998
+Rake 2
+Rosa T wins pot (19998)
+
+PokerStars Hand #9000008: No Limit 2-7 Single Draw - 1,250/2,500 - 2026-12-03 10:07:00 UTC
+Table 'Made Up' 2-max Seat #5 is the button
+Seat 2: Walnut (150,000 in chips)
+Seat 5: Rosa T (78,121.97 in chips)
+*** PRE-DRAW ***
+Walnut: posts ante 1250
+Rosa T: posts ante 1250
+Rosa T: posts small blind 1250
+Walnut: posts big blind 2500
+Dealt to Walnut [X X X X X]
+Dealt to Rosa T [9c Js 7s 6c 4h]
+Rosa T raises to 5000
+Walnut calls 5000
+*** FIRST DRAW ***
+Walnut draws 2
+Rosa T stands pat
+*** 2ND BETTING ROUND ***
+Walnut checks
+Rosa T checks
+Walnut shows [2s 3c 2h 3s 5h]
+Rosa T shows [9c Js 7s 6c 4h]
+*** SUMMARY ***
+Seat 2: Walnut (143750) -6250
+Seat 5: Rosa T (84369.97) +6248
+Rake 2
+Rosa T wins pot (12498)
+
+PokerStars Hand #9000009: Limit 2-7 Triple Draw - 5,000/10,000 - 2026-12-03 10:08:00 UTC
+Table 'Made Up' 2-max Seat #1 is the button
+Seat 1: Rosa T (1,855,155.80 in chips)
+Seat 6: Pebble (2,144,268.20 in chips)
+*** PRE-DRAW ***
+Rosa T: posts small blind 2500
+Pebble: posts big blind 5000
+Dealt to Rosa T [Js Tc 9d Ts 7d]
+Dealt to Pebble [X X X X X]
+Rosa T folds
+*** SUMMARY ***
+Seat 1: Rosa T (1852655.80) -2500
+Seat 6: Pebble (2146768.20) +2500
+Pebble wins pot (5000)
