@@ -47,7 +47,7 @@ class PokerStars(HandHistoryConverter):
                             'LS' : u"\$|\xe2\x82\xac|\u20ac|\£|\u20b9|\¥|Rs\.\s|", # legal currency symbols - Euro(cp1252, utf-8)
                            'PLYR': r'\s?(?P<PNAME>.+?)',
                             'CUR': u"(\$|\xe2\x82\xac|\u20ac||\£|\u20b9|\¥|Rs\.\s|)",
-                          'BRKTS': r'(?:\((?:button|small blind|big blind|button blind|small blind/button|straddle)\) )*',
+                          'BRKTS': r'(?:\((?:button|small blind|big blind|button blind|small blind/button|straddle|giant blind)\) )*',
                     }
 
     # translations from captured groups to fpdb info strings
@@ -147,6 +147,7 @@ class PokerStars(HandHistoryConverter):
           # close paren of tournament info
           (?P<MIXED>HORSE|8\-Game|8\-GAME|HOSE|Mixed\sOmaha\sH/L|Mixed\sHold\'em|Mixed\sPLH/PLO|Mixed\sNLH/PLO|Mixed\sOmaha|Triple\sStud)?\s?\(?
           (?P<SPLIT>Split)?\s?
+          ((Tempest|Showtime)\s)?       # Hold'em with a third blind and a cap; Hold'em where folded cards are shown
           (?P<GAME>All\-[Ii]n\sPoker|Hold\'em|HOLD\'EM|Hold\'em|6\+\sHold\'em|Razz|RAZZ|7\sCard\sStud|7\sCARD\sSTUD|7\sCard\sStud\sHi/Lo|7\sCARD\sSTUD\sHI/LO|Omaha|OMAHA|Omaha\sHi/Lo|OMAHA\sHI/LO|Badugi|Triple\sDraw\s2\-7\sLowball|Single\sDraw\s2\-7\sLowball|5\sCard\sDraw|(5|6)\sCard\sOmaha(\sHi/Lo)?|Omaha\s(5|6)\sCards|Courchevel(\sHi/Lo)?)\s
           (?P<LIMIT>No\sLimit|NO\sLIMIT|Fixed\sLimit|Limit|LIMIT|Pot\sLimit|POT\sLIMIT|Pot\sLimit\sPre\-Flop,\sNo\sLimit\sPost\-Flop)\)?,?\s
           (Anonymous\s)?                # IgnitionCasino anonymous tables
@@ -156,7 +157,7 @@ class PokerStars(HandHistoryConverter):
           \(?                            # open paren of the stakes
           (?P<CURRENCY>%(LS)s|)?
           (ante\s\d+,\s)?
-          ((?P<SB>[.0-9]+)/(%(LS)s)?(?P<BB>[.0-9]+)(\s-\sAnte\s(%(LS)s)?[.0-9]+)?|Button\sBlind(\s|\xc2\s|\ufffd)(?P<CURRENCY1>%(LS)s|)(?P<BUB>[.0-9]+)\s\-\sAnte(\s|\xc2\s|\ufffd)(%(LS)s)?[.0-9]+\s)   # a no-break space can be damaged
+          ((?P<SB>[.0-9]+)/(%(LS)s)?(?P<BB>[.0-9]+)(/(%(LS)s)?[.0-9]+(?=\s-\s[^)]*Cap))?(\s-\sAnte\s(%(LS)s)?[.0-9]+)?|Button\sBlind(\s|\xc2\s|\ufffd)(?P<CURRENCY1>%(LS)s|)(?P<BUB>[.0-9]+)\s\-\sAnte(\s|\xc2\s|\ufffd)(%(LS)s)?[.0-9]+\s)   # a no-break space can be damaged
           (?P<CAP>\s-\s[%(LS)s]?(?P<CAPAMT>[.0-9]+)\sCap\s-\s)?        # Optional Cap part
           \s?(?P<ISO>%(LEGAL_ISO)s)?
           \)                        # close paren of the stakes
@@ -203,7 +204,7 @@ class PokerStars(HandHistoryConverter):
     re_Antes            = re.compile(r"^%(PLYR)s: posts the ante %(CUR)s(?P<ANTE>[,.0-9]+)" % substitutions, re.MULTILINE)
     re_BringIn          = re.compile(r"^%(PLYR)s: brings[- ]in( low|) for %(CUR)s(?P<BRINGIN>[,.0-9]+)" % substitutions, re.MULTILINE)
     re_PostBoth         = re.compile(r"^%(PLYR)s: posts small \& big blinds %(CUR)s(?P<SBBB>[,.0-9]+)" %  substitutions, re.MULTILINE)
-    re_PostStraddle     = re.compile(r"^%(PLYR)s: posts straddle %(CUR)s(?P<STRADDLE>[,.0-9]+)" %  substitutions, re.MULTILINE)
+    re_PostStraddle     = re.compile(r"^%(PLYR)s: posts (?:straddle|giant blind) %(CUR)s(?P<STRADDLE>[,.0-9]+)" %  substitutions, re.MULTILINE)
     re_Action           = re.compile(r"""
                         ^%(PLYR)s:(?P<ATYPE>\sbets|\schecks|\sraises|\scalls|\sfolds|\sdiscards|\sstands\spat)
                         (\s%(CUR)s(?P<BET>[,.\d]+))?(\sto\s%(CUR)s(?P<BETTO>[,.\d]+))?  # the number discarded goes in <BET>
@@ -253,7 +254,7 @@ class PokerStars(HandHistoryConverter):
             player_re = "(?P<PNAME>" + "|".join(map(re.escape, players)) + ")"
             subst = {
                 'PLYR': player_re,
-                'BRKTS': r'(?:\((?:button|small blind|big blind|button blind|small blind/button|straddle)\) )*',
+                'BRKTS': r'(?:\((?:button|small blind|big blind|button blind|small blind/button|straddle|giant blind)\) )*',
                 'CUR': u"(\$|\xe2\x82\xac|\u20ac||\£|)"
             }
             if self.siteId == 26:

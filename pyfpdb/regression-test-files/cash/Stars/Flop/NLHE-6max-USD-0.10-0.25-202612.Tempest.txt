@@ -1,0 +1,54 @@
+PokerStars Hand #900000000401:  Tempest Hold'em No Limit ($0.10/$0.25/$0.50 - $5 Cap -  USD) - 2026/12/01 13:52:14 EET [2026/12/01 6:52:14 ET]
+Table 'Made Up VI' 6-max Seat #3 is the button
+Seat 1: Bertram ($5.55 in chips) 
+Seat 3: Annabelle ($5 in chips) 
+No showdown in previous hand escalates ante to $0.10
+Annabelle: posts big blind $0.25
+Bertram: posts giant blind $0.50
+Bertram: posts the ante $0.10
+Annabelle: posts the ante $0.10
+*** HOLE CARDS ***
+Dealt to Annabelle [Jc 8h]
+Annabelle: raises $4.40 to $4.90 and is all-in
+Bertram: calls $4.40 and has reached the $5 cap
+*** FLOP *** [3s 6c 2c]
+*** TURN *** [3s 6c 2c] [9d]
+*** RIVER *** [3s 6c 2c 9d] [Kh]
+*** SHOW DOWN ***
+Bertram: shows [5c Ad] (high card Ace)
+Annabelle: shows [Jc 8h] (high card King)
+Bertram collected $9.50 from pot
+*** SUMMARY ***
+Total pot $10 | Rake $0.50 
+Board [3s 6c 2c 9d Kh]
+Seat 1: Bertram (giant blind) showed [5c Ad] and won ($9.50) with high card Ace
+Seat 3: Annabelle (button) (big blind) showed [Jc 8h] and lost with high card King
+
+
+PokerStars Hand #900000000402:  Tempest Hold'em No Limit ($2.50/$5.00/$10 - $100 Cap -  USD) - 2026/12/02 1:17:16 WET [2026/12/01 20:17:16 ET]
+Table 'Made Up IV' 6-max Seat #1 is the button
+Seat 1: Clementine ($100 in chips) 
+Seat 2: Zoë D ($481.25 in chips) 
+Seat 3: Fitzgerald ($320 in chips) 
+No showdown in previous hand escalates ante to $4
+Zoë D: posts small blind $2.50
+Fitzgerald: posts big blind $5
+Clementine is connected 
+Clementine: posts giant blind $10
+Clementine: posts the ante $4
+Zoë D: posts the ante $4
+Fitzgerald: posts the ante $4
+*** HOLE CARDS ***
+Dealt to Clementine [Qh 5c]
+Zoë D: raises $86 to $96 and has reached the $100 cap
+Fitzgerald: folds 
+Clementine: folds 
+Uncalled bet ($86) returned to Zoë D
+Zoë D collected $37 from pot
+*** SUMMARY ***
+Total pot $37 | Rake $0 
+Seat 1: Clementine (button) (giant blind) folded before Flop
+Seat 2: Zoë D (small blind) collected ($37)
+Seat 3: Fitzgerald (big blind) folded before Flop
+
+
