@@ -1,0 +1,38 @@
+Game Hand #1000000001 - Tournament #20000001 - Holdem (Survivor)  - 2026/12/03 10:06:00 UTC
+Table '2' 9-max
+Seat 1: Rosa T
+Seat 2: Walnut
+Seat 3: Pebble
+Seat 4: B Quill
+Seat 5: discard duck
+Seat 6: Lantern8
+Seat 7: Otter
+*** HOLE CARDS ***
+Dealt to Rosa T [Kc Ks 8s]
+Walnut discard 7s
+discard duck discard 3h
+Rosa T discard 8s
+Otter discard 5h
+Lantern8 discard Ts
+B Quill discard 8c
+Pebble discard 8h
+*** FLOP *** [6h 8d Td]
+*** TURN *** [6h 8d Td] [As]
+*** RIVER *** [6h 8d Td As] [Qs]
+*** SHOW DOWN ***
+Rosa T shows [Kc Ks] (a pair of Kings [Kc Ks As Qs Td])
+Walnut shows [4c 4h] (a pair of Fours [4c 4h As Qs Td])
+Pebble shows [2s 2h] (a pair of Deuces [2s 2h As Qs Td])
+B Quill shows [Jh 9d] (a straight, Queen high [Qs Jh Td 9d 8d])
+discard duck shows [Kd 9s] (a high card, Ace high [As Kd Qs Td 9s])
+Lantern8 shows [Ac Kh] (a pair of Aces [Ac As Kh Qs Td])
+Otter shows [3c Jc] (a high card, Ace high [As Qs Jc Td 8d])
+*** SUMMARY ***
+Board [6h 8d Td As Qs]
+Seat 1: Rosa T showed [Kc Ks] and won with a pair of Kings [Kc Ks As Qs Td]
+Seat 2: Walnut showed [4c 4h] and won with a pair of Fours [4c 4h As Qs Td]
+Seat 3: Pebble showed [2s 2h] and won with a pair of Deuces [2s 2h As Qs Td]
+Seat 4: B Quill showed [Jh 9d] and won with a straight, Queen high [Qs Jh Td 9d 8d]
+Seat 5: discard duck showed [Kd 9s] and won with a high card, Ace high [As Kd Qs Td 9s]
+Seat 6: Lantern8 showed [Ac Kh] and won with a pair of Aces [Ac As Kh Qs Td]
+Seat 7: Otter showed [3c Jc] and lost with a high card, Ace high [As Qs Jc Td 8d]

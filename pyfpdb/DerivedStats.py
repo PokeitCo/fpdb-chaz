@@ -448,12 +448,15 @@ class DerivedStats():
                         for n in range(len(board['board'])):
                             streetIdx = -1 if base=='hold' else streetId
                             cards = hcs[hrange[streetIdx][0]:hrange[streetIdx][1]]
+                            if category == 'fusion': cards = cards[:streetId + 2]   # two, three on the flop, then four
                             boardId   = (n + 1) if (len(board['board']) > 1) else n
                             cards    += board['board'][n] if (board['board'][n] and 'omaha' not in evalgame) else []
                             bcards    = board['board'][n] if (board['board'][n] and 'omaha' in evalgame) else []
                             cards     = [str(c) if Card.encodeCardList.get(c) else '0x' for c in cards]
                             bcards    = [str(b) if Card.encodeCardList.get(b) else '0x' for b in bcards]
                             holecards[pname]['hole'] = cards[hrange[streetIdx][0]:hrange[streetIdx][1]]
+                            if category == 'fusion':
+                                holecards[pname]['hole'] = [str(c) for c in hcs[:4]]
                             holecards[pname]['cards'] += [cards]
                             notnull  = ('0x' not in cards) and ('0x' not in bcards)
                             postflop = (base=='hold' and len(board['board'][n])>=3)
@@ -461,7 +464,11 @@ class DerivedStats():
                             if notnull and (postflop or maxcards):
                                 for hl, side in hiLoKey[hilo]:
                                     try:
-                                        value, rank = pokereval.best(side, cards, bcards, **rankBy)
+                                        if len(cards) == 3 and category == 'fusion':
+                                            # Omaha needs four cards: with three, it is the best of the three pairs
+                                            value, rank = max(pokereval.best(side, cards[:i] + cards[i+1:] + bcards, []) for i in range(3))
+                                        else:
+                                            value, rank = pokereval.best(side, cards, bcards, **rankBy)
                                         rankId = Card.hands[rank[0]][0]
                                         if rank!=None and rank[0] != 'Nothing':
                                             _cards = ''.join([pokereval.card2string(i)[0] for i in rank[1:]])
@@ -485,6 +492,10 @@ class DerivedStats():
                 
     def getAllInEV(self, hand, evalgame, holeplayers, boards, streets, holecards):
         startstreet, potId, allInStreets, allplayers = None, 0, hand.allStreets[1:], []
+        if hand.gametype['category'] == 'fusion':
+            # Before the turn there are cards to come for the players too, which pokereval can't do. The result stands then
+            if boards['FLOP']['allin'] or boards['PREFLOP']['allin']: return
+            allInStreets = ['TURN', 'RIVER']
         for pot, players in hand.pot.pots:
             if potId ==0: pot += (sum(hand.pot.common.values()) + hand.pot.stp)
             potId+=1
