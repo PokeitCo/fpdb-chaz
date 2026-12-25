@@ -18,7 +18,8 @@
 
 """A plain layout under PokerStars' name: 'PokerStars Hand #N: Limit Badugi - 5,000/10,000 - 2026-12-03 10:06:00 UTC'.
 
-PokerStars doesn't write this itself. It plays in chips without a currency, and differs from PokerStars' layout:
+PokerStars doesn't write this itself. It is real money, but the text doesn't say in which currency (CURRENCY).
+It differs from PokerStars' layout:
 
 - The game and the limit are the other way round, and fixed limit gives the bets.
 - 'calls 20000' is what the player has in on that street, as in 'raises to 20000', not what was added.
@@ -44,6 +45,11 @@ GAMES = {u'Holdem'              : u"Hold'em",
          u'Badugi'              : u'Badugi',
          u'2-7 Triple Draw'     : u'Triple Draw 2-7 Lowball',
          u'2-7 Single Draw'     : u'Single Draw 2-7 Lowball'}
+
+# What these hands were played in: 'USD', 'EUR' or 'GBP'. Not known yet, and without it no hand is read:
+# PokerStars' layout takes amounts without a currency for play money.
+CURRENCY = None
+SYMBOLS = {'USD': u'$', 'EUR': u'\u20ac', 'GBP': u'\xa3'}
 
 NUM = u'[\\d,]+(?:\\.\\d+)?'
 re_Header  = re.compile(u'^[\ufeff\\s]*PokerStars Hand #(?P<HID>\\d+): (?P<LIMIT>(?:No |Pot |)Limit) (?P<GAME>[^\\n]+?) - '
@@ -91,6 +97,8 @@ class Hand(object):
 
     def __init__(self, header, body):
         self.header = header
+        if CURRENCY not in SYMBOLS:
+            raise NotUnderstood(u'the currency is not known')
         if header.group('GAME') not in GAMES:
             raise NotUnderstood(u'game %s' % header.group('GAME'))
         self.lines = [line.rstrip() for line in body.split(u'\n') if line.strip()]
@@ -121,8 +129,9 @@ class Hand(object):
         self.check(net)
         pot, rake = sum(self.paid.values()), sum(self.paid.values()) - sum(self.won.values())
         h = self.header
-        out = [u'PokerStars Hand #%s: %s %s (%s/%s) - %s/%s/%s %s UTC' % (h.group('HID'), GAMES[h.group('GAME')], h.group('LIMIT'),
-                   plain(number(h.group('SB'))), plain(number(h.group('BB'))), h.group('Y'), h.group('M'), h.group('D'), h.group('TIME')),
+        out = [u'PokerStars Hand #%s: %s %s (%s%s/%s%s %s) - %s/%s/%s %s UTC' % (h.group('HID'), GAMES[h.group('GAME')], h.group('LIMIT'),
+                   SYMBOLS[CURRENCY], plain(number(h.group('SB'))), SYMBOLS[CURRENCY], plain(number(h.group('BB'))), CURRENCY,
+                   h.group('Y'), h.group('M'), h.group('D'), h.group('TIME')),
                table.group('TABLE')]
         if table.group('BUTTON') not in (None, u'?'):
             out[-1] += u' Seat #%s is the button' % table.group('BUTTON')

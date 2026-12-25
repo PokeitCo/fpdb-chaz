@@ -434,8 +434,8 @@ class PokerStars(HandHistoryConverter):
 
     def limitBlinds(self, mg, handText):
         """The blinds of a fixed limit cash game, whose header gives the bets."""
-        if mg['BB'] not in self.Lim_Blinds and not mg.get('CURRENCY') and Decimal(mg['BB']) == 2 * Decimal(mg['SB']):
-            return str(Decimal(mg['SB']) / 2), mg['SB']    # chips
+        if mg['BB'] not in self.Lim_Blinds and Decimal(mg['BB']) == 2 * Decimal(mg['SB']):
+            return str(Decimal(mg['SB']) / 2), mg['SB']
         return self.Lim_Blinds[mg['BB']]
 
     def readHandInfo(self, hand):

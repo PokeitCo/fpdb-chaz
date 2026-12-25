@@ -15,7 +15,8 @@ from Exceptions import FpdbParseError
 
 config = Configuration.Config(file="HUD_config.test.xml")
 config.get_site_id = lambda name: 0
-FILE = "regression-test-files/cash/Stars/Mixed-play-chips-202612.plain.layout.txt"
+PokerStarsPlain.CURRENCY = 'USD'    # for these tests, whatever it is set to
+FILE = "regression-test-files/cash/Stars/Mixed-202612.plain.layout.txt"
 HANDS = [h + u'\n' for h in codecs.open(FILE, 'r', 'utf-8').read().strip().split(u'\n\n')]
 
 # category, limit, blinds, rake, what was collected
@@ -38,12 +39,25 @@ def read(text):
     return hhc.processHand(text)
 
 
+def test_currency():
+    """Real money, in the currency that is set. Without one no hand is read, so none is taken for play money."""
+    try:
+        for currency in ('EUR', 'GBP'):
+            PokerStarsPlain.CURRENCY = currency
+            assert set(read(text).gametype['currency'] for text in HANDS) == set([currency])
+        PokerStarsPlain.CURRENCY = None
+        for text in HANDS:
+            refused(text)
+    finally:
+        PokerStarsPlain.CURRENCY = 'USD'
+
+
 def test_every_game():
     assert len(HANDS) == len(EXPECTED)
     for text, (category, limit, sb, bb, rake, collected) in zip(HANDS, EXPECTED):
         hand = read(text)
         got = hand.gametype
-        assert (got['category'], got['limitType'], got['type'], got['currency']) == (category, limit, 'ring', 'play')
+        assert (got['category'], got['limitType'], got['type'], got['currency']) == (category, limit, 'ring', 'USD')
         assert (Decimal(got['sb']), Decimal(got['bb'])) == (sb, bb), category
         assert hand.rake == Decimal(rake), category
         assert dict((p, Decimal(a)) for p, a in hand.collected) == dict((p, Decimal(a)) for p, a in collected.items())
