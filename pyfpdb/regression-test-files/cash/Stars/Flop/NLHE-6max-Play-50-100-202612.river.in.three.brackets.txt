@@ -1,0 +1,46 @@
+PokerStars Hand #900000301: Hold'em No Limit (50/100) - 2026/12/01 20:20:20 ET
+Table 'Made Up III' 6-max (Play Money) Seat #6 is the button
+Seat 1: Bertram (10000 in chips)
+Seat 2: Fitzgerald (10000 in chips)
+Seat 3: Annabelle (10000 in chips)
+Seat 4: Clementine (10000 in chips)
+Seat 5: Desmond (10000 in chips)
+Seat 6: Eleonora (10000 in chips)
+Bertram: posts small blind 50
+Fitzgerald: posts big blind 100
+*** HOLE CARDS ***
+Dealt to Bertram [Qc 4h]
+Dealt to Fitzgerald [Tc 9c]
+Dealt to Annabelle [8s As]
+Dealt to Clementine [Qh 7c]
+Dealt to Desmond [Jc Qd]
+Dealt to Eleonora [5h 5d]
+Annabelle: raises 100 to 200
+Clementine: folds
+Desmond: folds
+Eleonora: calls 200
+Bertram: folds
+Fitzgerald: calls 100
+*** FLOP *** [3h 7s 5c]
+Fitzgerald: checks
+Annabelle: bets 650
+Eleonora: calls 650
+Fitzgerald: folds
+*** TURN *** [3h 7s 5c] [Qs]
+Annabelle: checks
+Eleonora: bets 975
+Annabelle: raises 1950 to 2925
+Eleonora: calls 1950
+*** RIVER *** [3h 7s 5c] [Qs] [6c]
+Annabelle: bets 6225 and is all-in
+Eleonora: calls 6225 and is all-in
+*** SHOWDOWN ***
+Eleonora: shows [5h 5d]
+Eleonora collected 20250.0 from pot
+*** SUMMARY ***
+Total pot 20250 | Rake 0
+Board [3h 7s 5c Qs 6c]
+Seat 3: Annabelle showed [8s As] and lost
+Seat 6: Eleonora showed [5h 5d] and won (20250.0)
+
+
