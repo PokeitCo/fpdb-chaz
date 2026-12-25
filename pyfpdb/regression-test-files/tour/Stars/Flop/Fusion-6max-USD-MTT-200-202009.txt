@@ -1,0 +1,48 @@
+PokerStars Hand #200000000001: Tournament #2000000001, $200+$15 USD Fusion Pot Limit - Level I (300/600) - 2020/09/04 19:08:23 WET [2020/09/04 14:08:23 ET]
+Table '2000000001 2' 6-max Seat #1 is the button
+Seat 1: Player0 (94868 in chips) 
+Seat 3: Player1 (91062 in chips) 
+Seat 4: Player2 (104182 in chips) 
+Seat 5: Player3 (109888 in chips) 
+Seat 6: Hero (100000 in chips) 
+Player1: posts small blind 300
+Player2: posts big blind 600
+*** HOLE CARDS ***
+Dealt to Hero [9s Kh]
+Player3: calls 600
+Hero: calls 600
+Player0: calls 600
+Player1: calls 300
+Player2: checks 
+*** FLOP *** [Tc 3c 9c]
+Dealt to Hero [9s Kh] [2d]
+Player1: checks 
+Player2: checks 
+Player3: checks 
+Hero: checks 
+Player0: checks 
+*** TURN *** [Tc 3c 9c] [Qc]
+Dealt to Hero [9s Kh 2d] [Ac]
+Player1: checks 
+Player2: checks 
+Player3: bets 1800
+Hero: raises 6600 to 8400
+Player0: folds 
+Player1: folds 
+Player2: folds 
+Player3: calls 6600
+*** RIVER *** [Tc 3c 9c Qc] [2c]
+Player3: checks 
+Hero: checks 
+*** SHOW DOWN ***
+Player3: shows [3d 4d 5c 4c] (a flush, Queen high)
+Hero: mucks hand 
+Player3 collected 19800 from pot
+*** SUMMARY ***
+Total pot 19800 | Rake 0 
+Board [Tc 3c 9c Qc 2c]
+Seat 1: Player0 (button) folded on the Turn
+Seat 3: Player1 (small blind) folded on the Turn
+Seat 4: Player2 (big blind) folded on the Turn
+Seat 5: Player3 showed [3d 4d 5c 4c] and won (19800) with a flush, Queen high
+Seat 6: Hero mucked [9s Kh 2d Ac]
