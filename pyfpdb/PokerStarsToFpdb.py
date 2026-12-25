@@ -338,7 +338,12 @@ class PokerStars(HandHistoryConverter):
             info['homeGame'] = True
         else:
             info['homeGame'] = False
-        if 'CAP' in mg and mg['CAP'] is not None:
+        # Stored as Hold'em, so the buy-in type is what tells these two apart in a report.
+        # Not a named group: readHandInfo goes through the groups in dict order, and one more changes that order.
+        variant = re.search(r"(Tempest|Showtime)\s(?=Hold'em)", m.group(0))
+        if variant:
+            info['buyinType'] = variant.group(1).lower()
+        elif 'CAP' in mg and mg['CAP'] is not None:
             info['buyinType'] = 'cap'
         else:
             info['buyinType'] = 'regular'

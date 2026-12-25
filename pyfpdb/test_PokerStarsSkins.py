@@ -134,6 +134,19 @@ def test_plain_pokerstars_still_pokerstars():
            'PokerStars', 2)
 
 
+def test_tempest_and_showtime_have_their_own_buyin_type():
+    # They are stored as Hold'em, so the buy-in type is what tells them apart in a report.
+    table = u"\nTable 'Test' 6-max Seat #1 is the button"
+    for game, kind in ((u"Tempest Hold'em No Limit ($0.10/$0.25/$0.50 - $5 Cap -  USD)", 'tempest'),
+                       (u"Showtime Hold'em No Limit ($2.50/$5.00 USD)", 'showtime'),
+                       (u"Hold'em No Limit ($0.25/$0.50 - $10 Cap -  USD)", 'cap'),
+                       (u"Hold'em No Limit ($0.25/$0.50 USD)", 'regular')):
+        _check(u"PokerStars Hand #100000000032:  %s - 2024/01/01 12:00:00 ET%s" % (game, table),
+               {'type': 'ring', 'category': 'holdem', 'limitType': 'nl', 'buyinType': kind}, 'PokerStars', 2)
+    _check(u"PokerStars Hand #100000000033: Tournament #100000034, $4.80+$5.00+$1.20 USD Showtime Hold'em No Limit - Level III (50/100) - 2024/01/01 12:00:00 ET%s" % table,
+           {'type': 'tour', 'category': 'holdem', 'limitType': 'nl', 'buyinType': 'showtime'}, 'PokerStars', 2)
+
+
 # Rooms whose hands PokerStarsSkins.toStars() rewrites first
 SKINS = (
     (u"ClubGG Hand #2000000003:  Bomb Pot Hold'em No Limit (\xa52.50/\xa55 - Ante \xa525 CNY) - 2026/02/10 21:39:09 UTC",
