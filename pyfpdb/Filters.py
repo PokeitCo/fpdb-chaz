@@ -68,6 +68,7 @@ class Filters(QWidget):
                         ,"cour_hilo" : _("Courchevel Hi/Lo")
                         ,"2_holdem"  : _("Double hold'em")
                         ,"irish"     : _("Irish")
+                        ,"survivor"  : _("Survivor Flip")
                         ,"6_omahahi" : _("6 Card Omaha")
                         }
 

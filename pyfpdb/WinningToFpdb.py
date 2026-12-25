@@ -177,6 +177,19 @@ class Winning(HandHistoryConverter):
           (?P<DATETIME>.*$)
         """ % substitutions, re.MULTILINE|re.VERBOSE)
     
+    # Survivor Flip: everybody gets three cards and throws one away, the board is dealt, and the worst hand is out.
+    # There are no chips, blinds, button or bets.
+    #Game Hand #2895011954 - Tournament #36751958 - Holdem (Survivor)  - 2026/12/24 21:44:10 UTC
+    re_GameInfoSurvivor = re.compile(u"""
+          Game\sHand\s\#(?P<HID>[0-9]+)\s\-\s
+          ([^\n]+?\s)?Tournament\s\#(?P<TOURNO>\d+)\s\-\s
+          Holdem\s?\(Survivor\)\s*\-\s
+          (?P<DATETIME>.*$)
+        """, re.MULTILINE|re.VERBOSE)
+    re_PlayerInfoSurvivor = re.compile(r"^Seat (?P<SEAT>[0-9]+): (?P<PNAME>.+?)\s*$", re.MULTILINE)
+    re_DiscardSurvivor    = re.compile(r"^(?P<PNAME>.+) discard (?P<CARD>\S\S)\s*$", re.MULTILINE)
+    re_ShownSurvivor      = re.compile(r"^Seat (?P<SEAT>[0-9]+): .+ showed \[(?P<CARDS>\S\S \S\S)\] and (?P<RESULT>won|lost) with (?P<STRING>.+?)( \[[^\]]+\])?\s*$", re.MULTILINE)
+
     #Seat 6: puccini (5.34).
     re_PlayerInfo1 = re.compile(u"""
         ^Seat\s(?P<SEAT>[0-9]+):\s
@@ -435,6 +448,10 @@ class Winning(HandHistoryConverter):
     
     def _determineGameType2(self, handText):
         info = {}            
+        if self.re_GameInfoSurvivor.search(handText):
+            # Without chips there are no stakes. 1/1, because reports divide by the big blind
+            return {'type': 'tour', 'base': 'hold', 'category': 'survivor', 'limitType': 'nl', 'currency': 'T$',
+                    'sb': '1', 'bb': '1', 'fast': False}
         m = self.re_GameInfo2.search(handText)
         if not m:
             tmp = handText[0:200]
@@ -587,7 +604,8 @@ class Winning(HandHistoryConverter):
             raise FpdbHandPartial(_("Hand is not cleanly split into pre and post Summary"))
         
         info = {}
-        m  = self.re_GameInfo2.search(hand.handText)
+        hand.pointsGame = hand.gametype['category'] == 'survivor'  # no actions: everyone plays to the end
+        m  = (self.re_GameInfoSurvivor if hand.pointsGame else self.re_GameInfo2).search(hand.handText)
         m1 = self.re_HandInfo.search(hand.handText)
         if m is None or m1 is None:
             tmp = hand.handText[0:200]
@@ -707,6 +725,10 @@ class Winning(HandHistoryConverter):
     
     def _readPlayerStacks2(self, hand):
         pre, post = hand.handText.split('*** SUMMARY ***')
+        if hand.gametype['category'] == 'survivor':
+            for a in self.re_PlayerInfoSurvivor.finditer(pre):
+                hand.addPlayer(int(a.group('SEAT')), a.group('PNAME'), '1')  # one life
+            return
         m = self.re_PlayerInfo2.finditer(pre)
         for a in m:
             hand.addPlayer(int(a.group('SEAT')), a.group('PNAME'), self.clearMoneyString(a.group('CASH')))
@@ -903,7 +925,30 @@ class Winning(HandHistoryConverter):
                 else:
                     hand.addHoleCards(street, player, open=cards, closed=[], shown=False, mucked=False, dealt=False)
                     
+    def _readHoleCardsSurvivor(self, hand):
+        """Three cards for everybody: the two that were kept, then the one thrown away."""
+        pre, post = hand.handText.split('*** SUMMARY ***')
+        seats = dict((p[0], p[1]) for p in hand.players)
+        for found in self.re_HeroCards2.finditer(pre):
+            hand.hero = found.group('PNAME')
+        discards = [(a.group('PNAME'), a.group('CARD')) for a in self.re_DiscardSurvivor.finditer(pre)]
+        thrown = dict(discards)
+        for shows in self.re_ShownSurvivor.finditer(post):
+            player = seats.get(int(shows.group('SEAT')))
+            if player not in thrown:
+                break
+            hand.addHoleCards('PREFLOP', player, closed=shows.group('CARDS').split(' ') + [thrown[player]],
+                              shown=True, mucked=False, dealt=(player == hand.hero))
+            hand.dealt.add(player)
+            hand.showdownStrings[player] = shows.group('STRING')
+        if len(hand.players) < 2 or sorted(hand.holecards['PREFLOP']) != sorted(p[1] for p in hand.players):
+            raise FpdbHandPartial(_("Not every player's cards are in hand '%s'") % hand.handid)
+        for (player, card) in discards:
+            hand.addDiscard('PREFLOP', player, '1', card)
+
     def _readHoleCards2(self, hand):
+        if hand.gametype['category'] == 'survivor':
+            return self._readHoleCardsSurvivor(hand)
 #    streets PREFLOP, PREDRAW, and THIRD are special cases beacause
 #    we need to grab hero's cards
         for street in ('PREFLOP', 'DEAL'):
@@ -1003,6 +1048,8 @@ class Winning(HandHistoryConverter):
                 log.debug(_("DEBUG:") + " " + _("Unimplemented %s: '%s' '%s'") % ("readAction", action.group('PNAME'), action.group('ATYPE')))
 
     def readCollectPot(self,hand):
+        if hand.gametype['category'] == 'survivor':
+            return
         if self.version == 1:
             self._readCollectPot1(hand)
         elif hand.runItTimes == 2:
@@ -1051,11 +1098,21 @@ class Winning(HandHistoryConverter):
         for m in self.re_CollectPot3.finditer(hand.handText):
             hand.addCollectPot(player=m.group('PNAME'),pot=m.group('POT'))
             
+    def readTourneyResults(self, hand):
+        """Who is still in after a Survivor Flip hand won it, without winning any chips."""
+        if hand.gametype['category'] == 'survivor':
+            seats = dict((p[0], p[1]) for p in hand.players)
+            for shows in self.re_ShownSurvivor.finditer(hand.handText):
+                if shows.group('RESULT') == 'won':
+                    hand.collectees[seats[int(shows.group('SEAT'))]] = Decimal(0)
+
     def readShowdownActions(self, hand):
         # TODO: pick up mucks also??
         pass
 
     def readShownCards(self,hand):
+        if hand.gametype['category'] == 'survivor':
+            return  # read with the hole cards
         if self.version == 1:
             self._readShownCards1(hand)
         else:
