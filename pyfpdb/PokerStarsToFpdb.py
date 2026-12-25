@@ -932,6 +932,10 @@ class PokerStars(HandHistoryConverter):
                     has_sb = len([a[2] for a in hand.actions.get('BLINDSANTES') if a[1] == 'small blind']) > 0
                     adjustment = (Decimal(hand.bb) - Decimal(hand.sb)) if has_sb else Decimal(hand.bb)
                     blindsantes = sum([a[2] for a in hand.actions.get('BLINDSANTES')])
+        def winner(m):
+            # 'Seat 5: Player5  (big blind) showed': converted hands can have a space too many after the name
+            name = m.group('PNAME')
+            return name.rstrip() if name not in names and name.rstrip() in names else name
         i=0
         pre, post = hand.handText.split('*** SUMMARY ***')
         hand.cashedOut = self.re_CashedOut.search(pre) != None
@@ -939,21 +943,21 @@ class PokerStars(HandHistoryConverter):
             for m in self.re_CollectPot.finditer(post):
                 pot = self.clearMoneyString(m.group('POT'))
                 if bovadaUncalled_v1 and Decimal(pot) == (blindsantes + hand.pot.stp):
-                    hand.addCollectPot(player=m.group('PNAME'),pot=str(Decimal(pot) - adjustment))
+                    hand.addCollectPot(player=winner(m),pot=str(Decimal(pot) - adjustment))
                 elif bovadaUncalled_v2:
-                    hand.addCollectPot(player=m.group('PNAME'),pot=str(Decimal(pot)*2))
+                    hand.addCollectPot(player=winner(m),pot=str(Decimal(pot)*2))
                 else:
-                    hand.addCollectPot(player=m.group('PNAME'),pot=pot)
+                    hand.addCollectPot(player=winner(m),pot=pot)
                 i+=1
         if i==0:
             for m in self.re_CollectPot2.finditer(pre):
                 pot = self.clearMoneyString(m.group('POT'))
                 if bovadaUncalled_v1 and Decimal(pot) == (blindsantes + hand.pot.stp):
-                    hand.addCollectPot(player=m.group('PNAME'),pot=str(Decimal(pot) - adjustment))
+                    hand.addCollectPot(player=winner(m),pot=str(Decimal(pot) - adjustment))
                 elif bovadaUncalled_v2:
-                    hand.addCollectPot(player=m.group('PNAME'),pot=str(Decimal(pot)*2))
+                    hand.addCollectPot(player=winner(m),pot=str(Decimal(pot)*2))
                 else:
-                    hand.addCollectPot(player=m.group('PNAME'),pot=pot)
+                    hand.addCollectPot(player=winner(m),pot=pot)
         if hand.cashedOut:
             m = self.re_Rake.search(post)
             if m:
