@@ -1,0 +1,29 @@
+PokerStars Hand #900000000501:  Showtime Hold'em No Limit ($2.50/$5.00 USD) - 2026/12/01 14:17:18 CET [2026/12/01 8:17:18 ET]
+Table 'Made Up V' 6-max Seat #5 is the button
+Seat 3: Annabelle ($500 in chips) 
+Seat 5: Bertram ($515.77 in chips) 
+Bertram: posts small blind $2.50
+Annabelle: posts big blind $5
+*** HOLE CARDS ***
+Dealt to Annabelle [Jd 4d]
+Bertram: raises $6.25 to $11.25
+Annabelle: calls $6.25
+*** FLOP *** [Qh Jh 3s]
+Annabelle: checks 
+Bertram: checks 
+*** TURN *** [Qh Jh 3s] [9h]
+Annabelle: checks 
+Bertram: checks 
+*** RIVER *** [Qh Jh 3s 9h] [6c]
+Annabelle: bets $16.04
+Bertram: folds [3d 4s]
+Uncalled bet ($16.04) returned to Annabelle
+Annabelle collected $21.38 from pot
+Annabelle: doesn't show hand 
+*** SUMMARY ***
+Total pot $22.50 | Rake $1.12 
+Board [Qh Jh 3s 9h 6c]
+Seat 3: Annabelle (big blind) collected ($21.38)
+Seat 5: Bertram (button) (small blind) folded on the River
+
+

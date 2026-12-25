@@ -1,0 +1,43 @@
+PokerStars Hand #900000000502: Tournament #900000055, $4.80+$5.00+$1.20 USD Showtime Hold'em No Limit - Level III (50/100) - 2026/12/01 20:13:17 CET [2026/12/01 14:13:17 ET]
+Table '900000055 41' 6-max Seat #5 is the button
+Seat 1: Clementine (11129 in chips, $5 bounty) 
+Seat 2: Desmond (9161 in chips, $5 bounty) 
+Seat 3: Annabelle (9988 in chips, $5 bounty) 
+Seat 4: Eleonora (8096 in chips, $5 bounty) 
+Seat 5: Fitzgerald (9383 in chips, $5 bounty) 
+Seat 6: Bertram (11394 in chips, $5 bounty) 
+Clementine: posts the ante 12
+Desmond: posts the ante 12
+Annabelle: posts the ante 12
+Eleonora: posts the ante 12
+Fitzgerald: posts the ante 12
+Bertram: posts the ante 12
+Bertram: posts small blind 50
+Clementine: posts big blind 100
+*** HOLE CARDS ***
+Dealt to Annabelle [9c 9h]
+Desmond: calls 100
+Annabelle: raises 300 to 400
+Eleonora: folds [8d Kh]
+Fitzgerald: folds [8h 6c]
+Bertram: folds [9d 8s]
+Clementine: folds [Ad 7h]
+Desmond: calls 300
+*** FLOP *** [Ah 5d 7d]
+Desmond: checks 
+Annabelle: bets 501
+Desmond: folds [Th Jd]
+Uncalled bet (501) returned to Annabelle
+Annabelle collected 1022 from pot
+Annabelle: doesn't show hand 
+*** SUMMARY ***
+Total pot 1022 | Rake 0 
+Board [Ah 5d 7d]
+Seat 1: Clementine (big blind) folded before Flop
+Seat 2: Desmond folded on the Flop
+Seat 3: Annabelle collected (1022)
+Seat 4: Eleonora folded before Flop (didn't bet)
+Seat 5: Fitzgerald (button) folded before Flop (didn't bet)
+Seat 6: Bertram (small blind) folded before Flop
+
+
