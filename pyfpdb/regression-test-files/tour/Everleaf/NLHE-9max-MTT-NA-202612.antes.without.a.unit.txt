@@ -1,0 +1,39 @@
+- - Grand Poker - Game #90000182
+***** Hand history for game #90000182 *****
+Tournament #9000690 - Level 18
+Blinds 500/1000 NL Hold'em - 9 Max - 2026/12/01 - 20:30:14
+Table 4
+Seat 9 is the button
+Total number of players: 8
+Seat 1: Annabelle ( 6505 )
+Seat 2: Bertram ( 16517 )
+Seat 3: Clementine ( 10931 )
+Seat 4: Desmond ( 9041 )
+Seat 5: Eleonora ( 11495 )
+Seat 6: Fitzgerald ( 9564 )
+Seat 7: Georgina ( 6751 )
+Seat 9: Humphrey ( 22970 )
+Annabelle: posts ante [125]
+Bertram: posts ante [125]
+Clementine: posts ante [125]
+Desmond: posts ante [125]
+Eleonora: posts ante [125]
+Fitzgerald: posts ante [125]
+Georgina: posts ante [125]
+Humphrey: posts ante [125]
+Annabelle: posts small blind [500]
+Bertram: posts big blind [1000]
+** Dealing down cards **
+Dealt to Desmond [ 6d, 9h ]
+Clementine raises [10806]
+Desmond folds
+Eleonora folds
+Fitzgerald folds
+Georgina folds
+Humphrey folds
+Annabelle folds
+Bertram folds
+Clementine does not show cards
+Clementine wins 3500 from main pot
+
+
