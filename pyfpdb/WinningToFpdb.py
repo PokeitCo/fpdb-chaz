@@ -200,6 +200,9 @@ class Winning(HandHistoryConverter):
         re.MULTILINE|re.VERBOSE
     )
     
+    re_Nameless1   = re.compile(r"^(?P<START>\*?Player )[ ](?=\S)", re.MULTILINE)
+    re_Result1     = re.compile(r"^\*?Player(?P<NAMELESS>[ ]{1,2}).*Bets: ", re.MULTILINE)
+    
     re_PlayerInfo2 = re.compile(u"""
         ^\s?Seat\s(?P<SEAT>[0-9]+):\s
         (?P<PNAME>.*)\s
@@ -272,6 +275,7 @@ class Winning(HandHistoryConverter):
     
     re_PostSB1       = re.compile(r"^Player %(PLYR)s has small blind \((?P<SB>[%(NUM)s]+)\)" %  substitutions, re.MULTILINE)
     re_PostBB1       = re.compile(r"^Player %(PLYR)s has big blind \((?P<BB>[%(NUM)s]+)\)" %  substitutions, re.MULTILINE)
+    re_AnyBB1        = re.compile(r"^Player .*has big blind \((?P<BB>[%(NUM)s]+)\)" %  substitutions, re.MULTILINE)  # also from somebody without a name
     re_Posts1        = re.compile(r"^Player %(PLYR)s posts \((?P<SBBB>[%(NUM)s]+)\)" %  substitutions, re.MULTILINE)
     re_Antes1        = re.compile(r"^Player %(PLYR)s (posts )?ante \((?P<ANTE>[%(NUM)s]+)\)" % substitutions, re.MULTILINE)
     re_BringIn1      = re.compile(r"^Player %(PLYR)s bring in \((?P<BRINGIN>[%(NUM)s]+)\)" % substitutions, re.MULTILINE)
@@ -406,7 +410,7 @@ class Winning(HandHistoryConverter):
         if info['base'] == 'stud':
             info['limitType'] = 'fl'
         else:
-            m2 = self.re_PostBB1.search(handText)
+            m2 = self.re_AnyBB1.search(handText)
             if m2:
                 bb = self.clearMoneyString(m2.group('BB'))
                 if Decimal(self.clearMoneyString(info['sb'])) == Decimal(bb):
@@ -722,6 +726,19 @@ class Winning(HandHistoryConverter):
         m = self.re_PlayerInfo1.finditer(pre)
         for a in m:
             hand.addPlayer(int(a.group('SEAT')), a.group('PNAME'), self.clearMoneyString(a.group('CASH')))
+        self._nameTheNameless1(hand)
+    
+    def _nameTheNameless1(self, hand):
+        """Somebody who has just sat down has a name in the list of seats, and none in the lines after it:
+        'Player  has big blind (50)'. It is the one player at the table no other line is about."""
+        names = [p[1] for p in hand.players]
+        results = self.re_Result1.findall(hand.handText)
+        # Everybody has one line in the summary, also who sits out: one more, and the nameless one isn't at the table
+        if results.count('  ') != 1 or len(results) != len(names) or [n for n in names if n.startswith(' ')]:
+            return
+        silent = [n for n in names if not re.search(r'^\*?Player %s ' % re.escape(n), hand.handText, re.MULTILINE)]
+        if len(silent) == 1:
+            hand.handText = self.re_Nameless1.sub(lambda m: m.group('START') + silent[0] + ' ', hand.handText)
     
     def _readPlayerStacks2(self, hand):
         pre, post = hand.handText.split('*** SUMMARY ***')
