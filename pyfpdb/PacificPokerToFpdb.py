@@ -610,11 +610,28 @@ class PacificPoker(HandHistoryConverter):
             hand.addShownCards(cards, shows.group('PNAME'))
 
     def readCollectPot(self,hand):
+        returned = self._uncalledAnte(hand)
         for m in self.re_CollectPot.finditer(hand.handText):
+            if returned == (m.group('PNAME'), Decimal(self.clearMoneyString(m.group('POT')))):
+                returned = None
+                continue
             #print "DEBUG: hand.addCollectPot(player=", m.group('PNAME'), ", pot=", m.group('POT'), ")"
             hand.addCollectPot(player=m.group('PNAME'),pot=self.clearMoneyString(m.group('POT')))
         if self._isWalkWithoutUncalled(hand):
             hand.setUncalledBets(False)
+
+    def _uncalledAnte(self, hand):
+        """Everybody is all in with the ante, and the part of the largest one that nobody could call is
+        listed as a win of its own: the player and that amount"""
+        antes = sorted((amount, name) for (name, amount) in hand.pot.antes.items())
+        if (len(antes) < 2 or sum(hand.pot.committed.values()) != 0
+                or sum(hand.pot.common.values()) != sum(hand.pot.antes.values())):
+            return None
+        won = sum(Decimal(self.clearMoneyString(m.group('POT'))) for m in self.re_CollectPot.finditer(hand.handText))
+        uncalled = antes[-1][0] - antes[-2][0]
+        if uncalled > 0 and won == sum(hand.pot.antes.values()):
+            return (antes[-1][1], uncalled)
+        return None
 
     def _isWalkWithoutUncalled(self, hand):
         """Everybody folded to the big blind, who collected the antes and twice the small blind"""
