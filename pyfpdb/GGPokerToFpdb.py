@@ -358,11 +358,13 @@ class GGPoker(HandHistoryConverter):
             return None
         if not times: return None
         first = min(times)
-        # The server cuts long files into pieces of 100 hands. A file can have the newest hand on
-        # top, so only a piece that surely has the first hand of the session can be used.
+        # The server cuts long files into numbered pieces. A file can have the newest hand on top,
+        # so only a piece that surely has the first hand of the session can be used.
         piece = self.re_FilePiece.search(name)
-        if piece and (int(piece.group('NO')) != 1 or (len(times) == 100 and times[0] != first)):
-            return None
+        if piece:
+            following = self.in_path[:-len(name)] + name[:piece.start('NO')] + '000002' + name[piece.end('NO'):]
+            if int(piece.group('NO')) != 1 or (times[0] != first and os.path.exists(following)):
+                return None
         gap = (first - named).total_seconds() / 60.0
         # The first hand comes up to a few minutes after the time in the name
         near = int(round(gap / 15.0)) * 15

@@ -77,7 +77,8 @@ def many(count):
 
 def test_newest_hand_on_top(tmpdir):
     name = SPLIT % ('GG20200613-1014', 1)
-    assert first_time(tmpdir, name, many(99)[::-1]) == at(10, 14)
-    assert first_time(tmpdir, name, many(100)) == at(10, 14)
-    # A full piece with the newest hand on top may miss the first hands of the session
+    assert first_time(tmpdir, name, many(100)[::-1]) == at(10, 14)
+    # With a second piece beside it, this one may miss the first hands of the session
+    tmpdir.join(SPLIT % ('GG20200613-1014', 2)).write('')
     assert first_time(tmpdir, name, many(100)[::-1]) == EASTERN
+    assert first_time(tmpdir, name, many(100)) == at(10, 14)
