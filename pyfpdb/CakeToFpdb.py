@@ -39,7 +39,8 @@ class Cake(HandHistoryConverter):
                             'LS' : u"\$|\xe2\x82\xac|\u20ac|", # legal currency symbols - Euro(cp1252, utf-8)
                            'PLYR': r'(?P<PNAME>.+?)',
                             'CUR': u"(\$|\xe2\x82\xac|\u20ac|)",
-                            'NUM' :u".,\d\xa0",
+                            # $1 768,91: the importer turns a no-break space into a space
+                            'NUM' :u"(?:[.,\d\xa0]|[ ](?=\d{3}(?!\d)))+",
                     }
                     
     # translations from captured groups to fpdb info strings
@@ -77,13 +78,13 @@ class Cake(HandHistoryConverter):
     # Static regexes
     re_GameInfo     = re.compile(u"""
           Hand\#(?P<HID>[A-Z0-9]+)\s+\-\s+
-          (?P<TABLE>(?P<BUYIN1>(?P<BIAMT1>(%(LS)s)[%(NUM)s]+)\sNLH\s(?P<MAX1>\d+)\smax)?.+?)\s(\((Turbo,\s)?(?P<MAX>\d+)\-[Mm]ax\)\s)?((?P<TOURNO>T\d+)|\d+)\s
-          (\-\-\s(TICKET|CASH|TICKETCASH)\s\-\-\s(?P<BUYIN>(?P<BIAMT>(%(LS)s)[%(NUM)s]+)\s\+\s(?P<BIRAKE>(%(LS)s)[%(NUM)s]+))\s\-\-\s(?P<TMAX>\d+)\sMax\s)?
+          (?P<TABLE>(?P<BUYIN1>(?P<BIAMT1>(%(LS)s)%(NUM)s)\sNLH\s(?P<MAX1>\d+)\smax)?.+?)\s(\((Turbo,\s)?(?P<MAX>\d+)\-[Mm]ax\)\s)?((?P<TOURNO>T\d+)|\d+)\s
+          (\-\-\s(TICKET|CASH|TICKETCASH)\s\-\-\s(?P<BUYIN>(?P<BIAMT>(%(LS)s)%(NUM)s)\s\+\s(?P<BIRAKE>(%(LS)s)%(NUM)s))\s\-\-\s(?P<TMAX>\d+)\sMax\s)?
           (\-\-\sTable\s(?P<TABLENO>\d+)\s)?\-\-\s
           (?P<CURRENCY>%(LS)s|)?
-          (?P<ANTESB>(\-)?[%(NUM)s]+)/(%(LS)s)?
-          (?P<SBBB>[%(NUM)s]+)
-          (/(%(LS)s)?(?P<BB>[%(NUM)s]+))?\s
+          (?P<ANTESB>(\-)?%(NUM)s)/(%(LS)s)?
+          (?P<SBBB>%(NUM)s)
+          (/(%(LS)s)?(?P<BB>%(NUM)s))?\s
           (?P<LIMIT>NL|FL||PL)\s
           (?P<GAME>Hold\'em|Omaha|Omaha\sHi/Lo|OmahaHiLo)\s--\s
           (?P<DATETIME>.*$)
@@ -92,8 +93,8 @@ class Cake(HandHistoryConverter):
     re_PlayerInfo   = re.compile(u"""
           ^Seat\s(?P<SEAT>[0-9]+):\s
           (?P<PNAME>.+?)\s
-          \((%(LS)s)?(?P<CASH>[%(NUM)s]+)\sin\schips\)
-          (\s\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>[%(NUM)s]+)\))?""" % substitutions, 
+          \((%(LS)s)?(?P<CASH>%(NUM)s)\sin\schips\)
+          (\s\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>%(NUM)s)\))?""" % substitutions, 
           re.MULTILINE|re.VERBOSE)
 
     re_Trim         = re.compile("(Hand\#)")
@@ -103,20 +104,20 @@ class Cake(HandHistoryConverter):
     re_Board        = re.compile(r"\[(?P<CARDS>.+)\]")
 
     re_DateTime     = re.compile("""(?P<Y>[0-9]{4})[\/\-\.](?P<M>[0-9]{2})[\/\-\.](?P<D>[0-9]{2})[\- ]+(?P<H>[0-9]+):(?P<MIN>[0-9]+):(?P<S>[0-9]+)""", re.MULTILINE)
-    re_PostSB       = re.compile(r"^%(PLYR)s: posts small blind %(CUR)s(?P<SB>[%(NUM)s]+)(\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>[%(NUM)s]+)\))?$" %  substitutions, re.MULTILINE)
-    re_PostBB       = re.compile(r"^%(PLYR)s: posts big blind %(CUR)s(?P<BB>[%(NUM)s]+)(\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>[%(NUM)s]+)\))?$" %  substitutions, re.MULTILINE)
-    re_Antes        = re.compile(r"^%(PLYR)s: posts ante of %(CUR)s(?P<ANTE>[%(NUM)s]+)(\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>[%(NUM)s]+)\))?" % substitutions, re.MULTILINE)
-    re_BringIn      = re.compile(r"^%(PLYR)s: brings[- ]in( low|) for %(CUR)s(?P<BRINGIN>[%(NUM)s]+)(\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>[%(NUM)s]+)\))?" % substitutions, re.MULTILINE)
-    re_PostBoth     = re.compile(r"^%(PLYR)s:posts dead blind %(CUR)s(\-)?(?P<SB>[%(NUM)s]+) and big blind %(CUR)s(?P<BB>[%(NUM)s]+)" %  substitutions, re.MULTILINE)
+    re_PostSB       = re.compile(r"^%(PLYR)s: posts small blind %(CUR)s(?P<SB>%(NUM)s)(\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>%(NUM)s)\))?$" %  substitutions, re.MULTILINE)
+    re_PostBB       = re.compile(r"^%(PLYR)s: posts big blind %(CUR)s(?P<BB>%(NUM)s)(\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>%(NUM)s)\))?$" %  substitutions, re.MULTILINE)
+    re_Antes        = re.compile(r"^%(PLYR)s: posts ante of %(CUR)s(?P<ANTE>%(NUM)s)(\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>%(NUM)s)\))?" % substitutions, re.MULTILINE)
+    re_BringIn      = re.compile(r"^%(PLYR)s: brings[- ]in( low|) for %(CUR)s(?P<BRINGIN>%(NUM)s)(\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>%(NUM)s)\))?" % substitutions, re.MULTILINE)
+    re_PostBoth     = re.compile(r"^%(PLYR)s:posts dead blind %(CUR)s(\-)?(?P<SB>%(NUM)s) and big blind %(CUR)s(?P<BB>%(NUM)s)" %  substitutions, re.MULTILINE)
     re_HeroCards    = re.compile(r"^Dealt to %(PLYR)s(?: \[(?P<OLDCARDS>.+?)\])?( \[(?P<NEWCARDS>.+?)\])" % substitutions, re.MULTILINE)
     re_Action       = re.compile(r"""
                         ^%(PLYR)s:(?P<ATYPE>\sbets|\schecks|\sraises|\scalls|\sfolds|\sis\sall\sin)
-                        (\s(to\s)?(%(CUR)s)?(?P<BET>[%(NUM)s]+))?(\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>[%(NUM)s]+)\))?$
+                        (\s(to\s)?(%(CUR)s)?(?P<BET>%(NUM)s))?(\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>%(NUM)s)\))?$
                         """
                          %  substitutions, re.MULTILINE|re.VERBOSE)
     re_sitsOut          = re.compile("^%s sits out" %  substitutions['PLYR'], re.MULTILINE)
     re_ShownCards       = re.compile(r"^%s: (?P<SHOWED>shows|mucks) \[(?P<CARDS>.*)\] ?(\((?P<STRING>.*)\))?" % substitutions['PLYR'], re.MULTILINE)
-    re_CollectPot       = re.compile(r"^%(PLYR)s:? wins (low pot |high pot )?%(CUR)s(?P<POT>[%(NUM)s]+)((\swith.+?)?\s+\(EUR\s(%(CUR)s)?(?P<EUROVALUE>[%(NUM)s]+)\))?" %  substitutions, re.MULTILINE)
+    re_CollectPot       = re.compile(r"^%(PLYR)s:? wins (low pot |high pot )?%(CUR)s(?P<POT>%(NUM)s)((\swith.+?)?\s+\(EUR\s(%(CUR)s)?(?P<EUROVALUE>%(NUM)s)\))?" %  substitutions, re.MULTILINE)
     re_Finished         = re.compile(r"%(PLYR)s:? finished \d+ out of \d+ players" %  substitutions, re.MULTILINE)
     re_Dealer           = re.compile(r"Dealer:") #Some Cake hands just omit the game line so we can just discard them as partial
     re_CoinFlip         = re.compile(r"Coin\sFlip\sT\d+", re.MULTILINE)
@@ -400,6 +401,11 @@ class Cake(HandHistoryConverter):
                     player = m.group('PNAME').replace('_', ' ')
                 hand.addShownCards(cards=cards, player=player, shown=shown, mucked=mucked, string=string)
                 
+    @staticmethod
+    def clearMoneyString(money):
+        # A comma is also the decimal sign when one digit follows: "$2 + $0,2"
+        return HandHistoryConverter.clearMoneyString(re.sub(r',(\d)$', r'.\1', money) if money else money)
+
     def convertMoneyString(self, type, match):
         if match.group('EUROVALUE'):
             value = self.clearMoneyString(match.group('EUROVALUE'))

@@ -551,6 +551,9 @@ class PokerTracker(HandHistoryConverter):
                 if not hand.gametype['bb']:
                     hand.gametype['bb'] = sb
                     hand.addBlind(a.group('PNAME'), 'big blind', sb)
+            elif self.sitename == 'iPoker' and not re.search(r'^%s: Post BB' % re.escape(a.group('PNAME')), hand.handText, re.MULTILINE):
+                # A new player who posts only a small blind: it counts towards the call, unlike a dead one next to a big blind
+                hand.addBlind(a.group('PNAME'), 'small blind', sb)
             else:
                 # Post dead blinds as ante
                 self.adjustMergeTourneyStack(hand, a.group('PNAME'), a.group('SB'))

@@ -502,6 +502,22 @@ class PokerStars(HandHistoryConverter):
             return str(Decimal(mg['SB']) / 2), mg['SB']
         return self.Lim_Blinds[mg['BB']]
 
+    def dayBeforeMonth(self, handid, text):
+        """The time (UTC) of a hand dated year/day/month, "2018/15/12", or None.
+
+        Some converted hands are dated like that. Their hand number is the table number followed by
+        the time in milliseconds since 1970, which has to say the same time.
+        """
+        if len(handid) < 14:
+            return None
+        try:
+            time = datetime.datetime.strptime(text, "%Y/%d/%m %H:%M:%S")
+        except ValueError:
+            return None
+        if time != datetime.datetime.utcfromtimestamp(int(handid[-13:-3])):
+            return None
+        return HandHistoryConverter.changeTimezone(time, "UTC", "UTC")
+
     def readHandInfo(self, hand):
         #First check if partial
         if hand.handText.count('*** SUMMARY ***')!=1:
@@ -539,6 +555,10 @@ class PokerStars(HandHistoryConverter):
                         datetimestr = "%s/%s/%s %s:%s:%s" % (a.group('Y'), a.group('M'),a.group('D'),a.group('H'),a.group('MIN'),a.group('S'))
                         tz = a.group('TZ') or "ET"
                         #print "   tz = ", tz, " datetime =", datetimestr
+                    dayFirst = self.dayBeforeMonth(info['HID'], datetimestr)
+                    if dayFirst:
+                        hand.startTime = dayFirst
+                        continue
                     hand.startTime = datetime.datetime.strptime(datetimestr, "%Y/%m/%d %H:%M:%S") # also timezone at end, e.g. " ET"
                     hand.startTime = HandHistoryConverter.changeTimezone(hand.startTime, tz, "UTC")
 
@@ -807,7 +827,7 @@ class PokerStars(HandHistoryConverter):
 #                    else:
                     hand.hero = found.group('PNAME')
                     if 'cards' not in found.group('NEWCARDS'):
-                        newcards = found.group('NEWCARDS').split(' ')
+                        newcards = re.split('[ ,]+', found.group('NEWCARDS'))
                         hand.addHoleCards(street, hand.hero, closed=newcards, shown=False, mucked=False, dealt=True)
 
         for street, text in hand.streets.iteritems():
