@@ -71,3 +71,9 @@ def test_an_unknown_player_or_text_is_still_refused():
         except FpdbParseError:
             continue
         assert False, name
+
+
+def test_a_notice_between_the_two_lines_of_the_header():
+    plain = told(read(HAND))
+    noticed = HAND.replace(' *****\n', ' *****\nPlease start the game play or in 3 minutes the table will close.\n', 1)
+    assert noticed != HAND and told(read(noticed)) == plain
