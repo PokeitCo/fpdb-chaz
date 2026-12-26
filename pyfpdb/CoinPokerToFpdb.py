@@ -407,8 +407,9 @@ class CoinPoker(PokerStars):
                 hand.addCollectPot(player=pname, pot=str(amount))
 
         # The older client leaves out 'Uncalled bet' when everyone folds before the
-        # flop, and has the bet in the collected amount
-        hand.uncalledbets = not self.re_Uncalled.search(pre)
+        # flop, and has the bet in the collected amount. An ante that nobody else posted
+        # is returned before the cards, and says nothing about the bets
+        hand.uncalledbets = not self.re_Uncalled.search(pre.split(u'*** HOLE CARDS ***')[-1])
         hand.roundPenny = True
         if total is not None and self.re_AllInLine.search(pre) and u'*** SHOW DOWN ***' in pre.replace(u'FIRST ', u''):
             if abs(total - rake - collected) > self.rounding(total) * (len(boards) + 1):

@@ -214,3 +214,33 @@ def test_dead_small_blind_and_byte_order_mark():
         hand = converter().processHand(text)
         assert (str(hand.totalpot), str(hand.rake)) == ('15.00', '0.60')
         assert str(hand.collectees['Dee']) == '14.40'
+
+
+# The button's ante is returned, as nobody else posted one, and the raise is in the collected amount
+RETURNED_ANTE = u"""Hand #70000001: 5 Card Omaha Pot Limit (5.00/10.00 ante 2.00 ) 2023/04/18 10:10:10 GMT
+Table '5PLO \u20ae1,000 I' 7-max Seat #7 is the button
+Seat 4: Ann (1000.00 in chips)
+Seat 7: Bob (1000.00 in chips)
+Bob: posts the ante 2.00
+Uncalled bet (2.00) returned to Bob
+Ann: posts big blind 10.00
+Bob: posts small blind 5.00
+*** HOLE CARDS ***
+Bob: raises 20.00 to 30.00
+Ann: folds
+Bob collected 40.00 from pot
+Bob: doesn't show hand
+*** SUMMARY ***
+Total pot 40.00 | Rake 0.00
+Board [ ]
+Game ended: 2023/04/18 10:10:20 GMT
+Seat 4: Ann (big blind) folded before Flop
+Seat 7: Bob (button) collected (40.00)
+"""
+
+
+def test_a_returned_ante_is_not_the_uncalled_bet():
+    config.get_site_id = lambda name: 0
+    hand = converter().processHand(RETURNED_ANTE)
+    assert (str(hand.totalpot), str(hand.rake)) == ('20.00', '0.00')
+    assert str(hand.collectees['Bob']) == '20.00'
