@@ -1,0 +1,50 @@
+Game started at: 2018/6/24 21:18:31
+Game ID: 1000000001 25/50 (PRR) Table A (Omaha)
+Seat 3 is the button
+Seat 1: Player1 (9119.50).
+Seat 2: Player2 (2295.50).
+Seat 3: Player3 (2000).
+Seat 4: Player4 (2020.50).
+Seat 5: Player5 (2198.25).
+Seat 6: Player6 (2000).
+Player Player4 has small blind (25)
+Player Player5 sitting out
+Player  has big blind (50)
+Player Player4 received a card.
+Player Player4 received a card.
+Player Player4 received a card.
+Player Player4 received a card.
+Player Player1 received card: [2s]
+Player Player1 received card: [9d]
+Player Player1 received card: [3s]
+Player Player1 received card: [4d]
+Player Player2 received a card.
+Player Player2 received a card.
+Player Player2 received a card.
+Player Player2 received a card.
+Player Player3 received a card.
+Player Player3 received a card.
+Player Player3 received a card.
+Player Player3 received a card.
+Player Player1 folds
+Player Player2 raises (175)
+Player Player3 calls (175)
+Player Player4 raises (725)
+Player  folds
+Player Player2 folds
+Player Player3 calls (575)
+*** FLOP ***: [4h Jd 5c]
+Player Player4 allin (1270.50)
+Player Player3 folds
+Uncalled bet (1270.50) returned to Player4
+Player Player4 mucks cards
+------ Summary ------
+Pot: 1722. Rake 2.76. JP fee 0.24
+Board: [4h Jd 5c]
+Player Player1 does not show cards.Bets: 0. Collects: 0. Wins: 0.
+Player Player2 does not show cards.Bets: 175. Collects: 0. Loses: 175.
+Player Player3 does not show cards.Bets: 750. Collects: 0. Loses: 750.
+*Player Player4 mucks (does not show cards). Bets: 750. Collects: 1722. Wins: 972.
+Player Player5 does not show cards.Bets: 0. Collects: 0. Wins: 0.
+Player  does not show cards.Bets: 50. Collects: 0. Loses: 50.
+Game ended at: 2018/6/24 21:19:3

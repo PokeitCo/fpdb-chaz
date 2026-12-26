@@ -1,0 +1,49 @@
+Hand #10000004 - Omaha(Pot Limit) - $50.00/$100.00 - 2019/08/03 10:42:45 UTC
+7 Day No Rathole 50/100 PLO 9-max Seat #5 is the button
+Seat 1: Player1 ($75064.01)
+Seat 2: Player2 ($1347.00)
+Seat 3: Player3 ($0.00) is sitting out
+Seat 4: Player4 ($1150.00)
+Seat 5: Player5 ($10685.37)
+Seat 6: Player6 ($1000.00)
+Seat 7: Player7 ($1197.00)
+Seat 8: Player8 ($173921.61)
+Seat 9: Player9 ($14910.20)
+Player6 posts the small blind $50.00
+Player7 posts the big blind $100.00
+Player4 posts dead $150.00
+*** HOLE CARDS ***
+Dealt to Player2 [7h 4c 5h 7c]
+Player8 folds
+Player9 folds
+Player1 folds
+Player2 raises $600.00 to $600.00
+Player4 calls $450.00
+Player5 folds
+Player6 folds
+Player7 folds
+*** FLOP *** [Ah Qh 9c]
+Main pot $1347.00 | Rake $3.00
+Player2 bets $747.00 and is all-in
+Player4 calls $550.00 and is all-in
+Uncalled bet ($197.00) returned to Player2
+*** TURN *** [Ah Qh 9c] [Ks]
+Main pot $2447.00 | Rake $3.00
+*** RIVER *** [Ah Qh 9c Ks] [5d]
+Main pot $2447.00 | Rake $3.00
+*** SHOW DOWN ***
+Main pot $2447.00 | Rake $3.00
+Player2 shows [7h 4c 5h 7c] (a pair of Sevens [7h 7c Ah Ks Qh])
+Player4 shows [2c 4s Qd Kh] (two pair, Kings and Queens [Ks Kh Qh Qd Ah])
+Player4 collected $2447.00 from main pot
+*** SUMMARY ***
+Total pot $2447.00 | Rake $2.76 | JP Fee $0.24
+Board [Ah Qh 9c Ks 5d]
+Seat 1: Player1 folded on the Pre-Flop and did not bet
+Seat 2: Player2 showed [7h 4c 5h 7c] and lost with a pair of Sevens [7h 7c Ah Ks Qh]
+Seat 4: Player4 showed [2c 4s Qd Kh] and won $2447.00 with two pair, Kings and Queens [Ks Kh Qh Qd Ah]
+Seat 5: Player5 (button) folded on the Pre-Flop
+Seat 6: Player6 (small blind) folded on the Pre-Flop
+Seat 7: Player7 (big blind) folded on the Pre-Flop
+Seat 8: Player8 folded on the Pre-Flop and did not bet
+Seat 9: Player9 folded on the Pre-Flop and did not bet
