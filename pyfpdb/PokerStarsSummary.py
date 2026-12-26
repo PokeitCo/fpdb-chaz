@@ -83,7 +83,7 @@ class PokerStarsSummary(TourneySummary):
                             'LS' : u"\$|\xe2\x82\xac|\u20AC||\£|\u20b9|\¥|Rs\.\s|" # legal currency symbols - Euro(cp1252, utf-8)
                     }
     
-    re_Identify = re.compile(u'((?P<SITE>PokerStars|Full\sTilt|Run\sIt\sOnce\sPoker)\sTournament\s\#\d+|<title>TOURNEYS:)')
+    re_Identify = re.compile(u'((?P<SITE>PokerStars|Full\sTilt|Run\sIt\sOnce\sPoker)\sTournament\s\#\d+|<title>TOURNEYS:|PokerStars\sTorneio\s\#\d+,)')
     
     re_TourNo = re.compile("\#(?P<TOURNO>[0-9]+),")    
     re_Header = re.compile("History\sRequest\s\-\s")
@@ -99,7 +99,7 @@ class PokerStarsSummary(TourneySummary):
                         (Buy-In:\s(?P<CURRENCY>[%(LS)s]?)(?P<BUYIN>[,.0-9]+)(\s(?P<CURRENCY1>(FPP|SC)))?(\/[%(LS)s]?(?P<FEE>[,.0-9]+))?(\/[%(LS)s]?(?P<BOUNTY>[,.0-9]+))?(?P<CUR>\s(%(LEGAL_ISO)s))?\s+)?
                         (?P<ENTRIES>[0-9]+)\splayers\s+
                         ([%(LS)s]?(?P<ADDED>[,.\d]+)(\s(%(LEGAL_ISO)s))?\sadded\sto\sthe\sprize\spool\sby\s(PokerStars|Full\sTilt)(\.com)?\s+)?
-                        (Total\sPrize\sPool:\s[%(LS)s]?(?P<PRIZEPOOL>[,.0-9]+|Sunday\sMillion\s(ticket|biļete))(\s(%(LEGAL_ISO)s))?(?P<PRIZETICKET>[ ]([A-Z]*COOP|PSPC[ ]Mega[ ]Path)[ ]Ticket)?\s+)?
+                        (Total\sPrize\sPool:\s[%(LS)s]?(?P<PRIZEPOOL>[,.0-9]+|Sunday\sMillion\s(ticket|biļete))(\s(%(LEGAL_ISO)s))?(?P<PRIZETICKET>[ ]([A-Z]*COOP|PSPC[ ]Mega[ ]Path|Power[ ]Path[ ]Step[ ]\d)[ ]Ticket)?\s+)?
                         (?P<SATELLITE>Target\sTournament\s\#(?P<TARGTOURNO>[0-9]+)\s+
                          (Buy-In:\s(?P<TARGCURRENCY>[%(LS)s]?)(?P<TARGBUYIN>[,.0-9]+)(\/[%(LS)s]?(?P<TARGFEE>[,.0-9]+))?(\/[%(LS)s]?(?P<TARGBOUNTY>[,.0-9]+))?(?P<TARGCUR>\s(%(LEGAL_ISO)s))?\s+)?)?
                         ([0-9]+\stickets?\sto\sthe\starget\stournament\s+)?
@@ -171,9 +171,49 @@ class PokerStarsSummary(TourneySummary):
 
     codepage = ["utf8", "cp1252"]
 
+    # Summaries from the Portuguese client, rewritten in English line by line. A line that isn't here isn't guessed
+    re_Portuguese = re.compile(u"^Torneio come\xe7ou \xe0s ", re.MULTILINE)
+    portuguese = [(re.compile(u'^' + line + u'\\s*$'), english) for (line, english) in (
+        (u"((?:PokerStars Torneio )?#\\d+, .+)",                                       u"\\1"),
+        (u"Super Sat\xe9lite",                                                         u"Super Satellite"),
+        (u"(Buy-In: .+)",                                                              u"\\1"),
+        (u"(\\d+) jogadores",                                                          u"\\1 players"),
+        (u"Pacote de Pr\xe9mios Total: (.+?)",                                         u"Total Prize Pool: \\1"),
+        (u"Torneio Alvo #(\\d+) (Buy-In: .+)",                                         u"Target Tournament #\\1 \\2"),
+        (u"Torneio come\xe7ou \xe0s (.+)",                                             u"Tournament started \\1"),
+        (u"Torneio terminou \xe0s (.+)",                                               u"Tournament finished \\1"),
+        (u"( *\\d+: .+ \\(.+\\)), ainda em jogo",                                  u"\\1, still playing"),
+        (u"( *\\d+: .+ \\(.+\\)),",                                                u"\\1, "),
+        (u"( *\\d+: .+ \\(.+\\), \\$[\\d.]+ [A-Z][A-Za-z\\d ]+ Ticket)",           u"\\1"),
+        (u"(?P<START> *\\d+: .+ \\(.+\\), \\$)(?P<WON>\\d+|\\d{1,3}(?:\\.\\d{3})+),(?P<CENTS>\\d\\d) (?P<END>\\([\\d,]+%\\))", None),
+        (u"Terminou em (\\d+)\xba lugar(?: \\(eliminado na m\xe3o #\\d+\\))?\\.",        u"You finished in \\1th place."),
+        (u"(?:Voc\xea (?:terminou o torneio(?: \\(eliminado na m\xe3o #\\d+\\))?|ainda est\xe1 jogando neste torneio)\\.)+", u"You finished the tournament."),
+        (u"Voc\xea fez (\\d+) re-entradas por um total de \\$([\\d.,]+)\\.",               u"You made \\1 re-entries for a total of $\\2."),
+    )]
+
+    def inEnglish(self, text):
+        if not self.re_Portuguese.search(text):
+            return text
+        lines = []
+        for line in text.replace(u'\r\n', u'\n').split(u'\n'):
+            for (pattern, english) in self.portuguese:
+                m = pattern.match(line)
+                if m:
+                    if english is None:      # $1.234,56
+                        line = m.group('START') + m.group('WON').replace(u'.', u'') + u'.' + m.group('CENTS') + u' ' + m.group('END')
+                    else:
+                        line = m.expand(english)
+                    break
+            else:
+                if line.strip():
+                    log.error(_("PokerStarsSummary.inEnglish: line not translated: '%s'") % line)
+                    raise FpdbParseError
+            lines.append(line)
+        return u'\n'.join(lines)
+
     @staticmethod
     def getSplitRe(self, head):
-        re_SplitTourneys = re.compile("(?:PokerStars|Full\sTilt|Run\sIt\sOnce\sPoker) Tournament ")
+        re_SplitTourneys = re.compile("(?:PokerStars|Full\sTilt|Run\sIt\sOnce\sPoker) (?:Tournament|Torneio) ")
         re_HTMLSplitTourneys = re.compile("tr id=\"row_\d+")
         m = re.search("<title>TOURNEYS:", head)
         if m != None:
@@ -377,6 +417,7 @@ class PokerStarsSummary(TourneySummary):
             self.addPlayer(rank, name, winnings, self.currency, rebuyCount, addOnCount, koCount, entryId)
 
     def parseSummaryFile(self):
+        self.summaryText = self.inEnglish(self.summaryText)
         m = self.re_TourneyInfo.search(self.summaryText.replace('=20', ''))
         if m == None:
             if self.re_Header.match(self.summaryText):
@@ -555,8 +596,11 @@ class PokerStarsSummary(TourneySummary):
         value = ur'([$€£][,.0-9]+)' + re.escape(ticket)
         pool = re.search(ur'Total Prize Pool: ' + value + ur'\s*$', self.summaryText, re.MULTILINE)
         prizes = re.findall(ur'^\s*[,.0-9]+:\s.+\s\(.+?\),[ ]*(.*?)\s*$', self.summaryText, re.MULTILINE)
-        prizes = [re.match(value + '$', p) for p in prizes if p]
-        if not pool or None in prizes or sum(Decimal(self.clearMoneyString(p.group(1)[1:])) for p in prizes) != Decimal(self.clearMoneyString(pool.group(1)[1:])):
+        playing = 'still playing' in prizes      # then some of the tickets haven't been won yet
+        prizes = [re.match(value + '$', p) for p in prizes if p and p != 'still playing']
+        total = Decimal(self.clearMoneyString(pool.group(1)[1:])) if pool else None
+        won = sum(Decimal(self.clearMoneyString(p.group(1)[1:])) for p in prizes) if None not in prizes else None
+        if total is None or won is None or won > total or (won < total and not playing):
             log.error(_("PokerStarsSummary.checkTicketPrizes: the tickets don't add up to the prize pool: '%s'") % ticket)
             raise FpdbParseError
 

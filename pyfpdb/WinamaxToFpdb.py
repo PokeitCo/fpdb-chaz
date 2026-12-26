@@ -103,7 +103,7 @@ class Winamax(HandHistoryConverter):
             ((%(LS)s)?(?P<BB>[.0-9]+)(%(LS)s)?)
             \)\s-\s
             (?P<DATETIME>.*)
-            Table:?\s\'(?P<TABLE>[^(]+)
+            Table:?\s\'(?P<TABLE>[^(]+(\([^()]*\)[^(]*)*(?=\(\d+\)\#\d)|[^(]+)     # the name of a tournament can have brackets: 'KING 5 - Week 0 (B)(752412444)#0548'
             (.(?P<TOURNO>\d+).\#(?P<TABLENO>\d+))?.*
             \'
             \s(?P<MAXPLAYER>\d+)\-max
@@ -144,7 +144,7 @@ class Winamax(HandHistoryConverter):
             #helander2222 posts blind ($0.25), lopllopl posts blind ($0.50).
             player_re = "(?P<PNAME>" + "|".join(map(re.escape, players)) + ")"
             subst = {'PLYR': player_re, 'CUR': self.sym[hand.gametype['currency']]}
-            self.re_PostSB    = re.compile('%(PLYR)s posts small blind (%(CUR)s)?(?P<SB>[\.0-9]+)(%(CUR)s)?(?! out of position)' % subst, re.MULTILINE)
+            self.re_PostSB    = re.compile('%(PLYR)s posts small blind (%(CUR)s)?(?P<SB>[\.0-9]+)(?![\.0-9]|(%(CUR)s)? out of position)' % subst, re.MULTILINE)
             self.re_PostBB    = re.compile('%(PLYR)s posts big blind (%(CUR)s)?(?P<BB>[\.0-9]+)(%(CUR)s)?' % subst, re.MULTILINE)
             self.re_PostBBOut = re.compile('%(PLYR)s posts big blind (%(CUR)s)?(?P<BB>[\.0-9]+)(%(CUR)s)? out of position' % subst, re.MULTILINE)
             self.re_DenySB    = re.compile('(?P<PNAME>.*) deny SB' % subst, re.MULTILINE)
@@ -417,7 +417,7 @@ class Winamax(HandHistoryConverter):
         # "posts big blind 0.20€ out of position". That player isn't in the small blind; nobody is
         out = dict((a.group('PNAME'), a.group('BB')) for a in self.re_PostBBOut.finditer(hand.handText))
         both = {}
-        for a in self.re_PostSB.finditer(hand.handText):
+        for a in list(self.re_PostSB.finditer(hand.handText)) + list(self.re_PostSecondSB.finditer(hand.handText)):
             name, sb = a.group('PNAME'), a.group('SB')
             if name in out and (Decimal(sb), Decimal(out[name])) == (Decimal(hand.sb), Decimal(hand.bb)):
                 both[name] = Decimal(sb) + Decimal(out[name])
@@ -438,6 +438,8 @@ class Winamax(HandHistoryConverter):
             #print "DEBUG: Found dead blind: addBlind(%s, 'secondsb', %s)" %(a.group('PNAME'), a.group('DEAD'))
             hand.addBlind(a.group('PNAME'), 'secondsb', a.group('DEAD'))
         for a in self.re_PostSecondSB.finditer(hand.handText):
+            if a.group('PNAME') in both:
+                continue
             #print "DEBUG: Found dead blind: addBlind(%s, 'secondsb/both', %s, %s)" %(a.group('PNAME'), a.group('SB'), hand.sb)
             if Decimal(a.group('SB')) > Decimal(hand.sb):
                 hand.addBlind(a.group('PNAME'), 'both', a.group('SB'))
@@ -520,6 +522,11 @@ class Winamax(HandHistoryConverter):
                     betto = str(Decimal(action.group('BETTO')) + bringin[0])
                 else:
                     betto = action.group('BETTO')
+                    # Who also posted a dead small blind has it counted: 'raises 3€ to 4.50€' is to 4€, over a big blind of 1€
+                    posted = [act for act in hand.actions['BLINDSANTES'] if act[0] == action.group('PNAME')]
+                    dead = sum(act[2] - (Decimal(hand.bb) if act[1] == 'both' else 0) for act in posted if act[1] in ('secondsb', 'both'))
+                    if dead and Decimal(action.group('BET')) + hand.lastBet[street] + dead == Decimal(betto):
+                        betto = str(Decimal(betto) - dead)
                 hand.addRaiseTo( street, action.group('PNAME'), betto )
             elif action.group('ATYPE') == ' bets':
                 if street in ('PREFLOP', 'DEAL', 'THIRD', 'BLINDSANTES'):

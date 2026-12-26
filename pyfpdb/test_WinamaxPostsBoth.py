@@ -97,3 +97,63 @@ def test_with_a_player_in_the_small_blind():
     assert posted(hand) == [('Player5', 'small blind', Decimal('0.10')), ('Hero', 'big blind', Decimal('0.20')),
                             ('Player4', 'both', Decimal('0.30'))]
     assert (hand.totalpot, hand.rake) == (Decimal('0.80'), Decimal('0.04'))
+
+
+OUT_OF_POSITION = u"""Winamax Poker - CashGame - HandId: #19330001-199-1706552694 - Omaha pot limit (0.25€/0.50€) - 2024/01/29 18:24:54 UTC
+Table: 'TableName' 6-max (real money) Seat #1 is the button
+Seat 1: Player1 (66.20€)
+Seat 2: Player2 (27.38€)
+Seat 3: Hero (60.45€)
+Seat 6: Player6 (127.13€)
+*** ANTE/BLINDS ***
+Player2 posts small blind 0.25€
+Hero posts big blind 0.50€
+Player6 posts small blind 0.25€ out of position
+Player6 posts big blind 0.50€ out of position
+Dealt to Hero [Qh Ad 6s 2c]
+*** PRE-FLOP *** 
+Player6 raises 1.50€ to 2.25€
+Player1 folds
+Player2 folds
+Hero folds
+Player6 collected 3€ from pot
+*** SUMMARY ***
+Total pot 3€ | No rake
+Seat 6: Player6 won 3€
+"""
+
+
+def test_both_blinds_out_of_position():
+    """The dead small blind is counted once, and isn't part of the bet that 'raises 1.50€ to 2.25€' makes"""
+    hand = read(OUT_OF_POSITION)
+    assert posted(hand) == [('Player2', 'small blind', Decimal('0.25')), ('Hero', 'big blind', Decimal('0.50')), ('Player6', 'both', Decimal('0.75'))]
+    assert [a[1:4] for a in hand.actions['PREFLOP'] if a[0] == 'Player6'] == [('raises', Decimal('1.50'), Decimal('2.00'))]
+    assert (hand.totalpot, hand.rake, dict(hand.collectees)) == (Decimal('1.50'), Decimal('0'), {'Player6': Decimal('1.50')})
+
+
+FREEROLL = u"""Winamax Poker - Tournament "SUNDAY - Week 0 (B)" buyIn: 0€ + 0€ level: 1 - HandId: #3231586840000000001-1-1708457425 - Holdem no limit (25/100/200) - 2024/02/20 19:30:25 UTC
+Table: 'SUNDAY - Week 0 (B)(750000001)#0548' 6-max (real money) Seat #3 is the button
+Seat 1: Hero (20000)
+Seat 2: Player2 (20000)
+Seat 3: Player3 (20000)
+*** ANTE/BLINDS ***
+Hero posts ante 25
+Player2 posts ante 25
+Player3 posts ante 25
+Hero posts small blind 100
+Player2 posts big blind 200
+Dealt to Hero [Js 2c]
+*** PRE-FLOP *** 
+Player3 folds
+Hero folds
+Player2 collected 375 from pot
+*** SUMMARY ***
+Total pot 375 | No rake
+Seat 2: Player2 (big blind) won 375
+"""
+
+
+def test_a_tournament_with_brackets_in_its_name():
+    hand = read(FREEROLL)
+    assert (hand.tourNo, hand.tablename, hand.buyin, hand.fee, hand.buyinCurrency) == ('750000001', '750000001 0548', 0, 0, 'FREE')
+    assert (hand.totalpot, hand.rake) == (Decimal('275'), Decimal('0'))
