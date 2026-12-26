@@ -276,8 +276,9 @@ class Winning(HandHistoryConverter):
     re_Button1      = re.compile('Seat (?P<BUTTON>\d+) is the button')
     re_Button2      = re.compile('Seat #(?P<BUTTON>\d+) is the button')
     re_Board        = re.compile(r"\[(?P<CARDS>.+)\]")    
-    re_TourNo       = re.compile("\sT(?P<TOURNO>\d+)\-")
-    re_File1        = re.compile("HH\d{8}\s(T\d+\-)?G\d+")
+    # Some programs put '@@81' behind the numbers: 'HH20140924 T1837095@@81-G17975534@@81.txt'
+    re_TourNo       = re.compile("\sT(?P<TOURNO>\d+)(@@\d+)?\-")
+    re_File1        = re.compile("HH\d{8}\s(T\d+(@@\d+)?\-)?G\d+")
     re_File2        = re.compile("(?P<TYPE>CASHID|SITGOID|RUSHID|SCHEDULEDID)")
     
     re_PostSB1       = re.compile(r"^Player %(PLYR)s has small blind \((?P<SB>[%(NUM)s]+)\)" %  substitutions, re.MULTILINE)
@@ -375,6 +376,11 @@ class Winning(HandHistoryConverter):
             except WinningXml.NotUnderstood, e:
                 log.error(_("WinningToFpdb.processHand: xml: %s") % e)
                 raise FpdbParseError
+        elif handText.count('Game started at: ') > 1:
+            # A hand that was cut off, and the next one starts on the same line: the last one can be whole
+            start = handText.rindex('Game started at: ')
+            if '------ Summary ------' not in handText[:start]:
+                handText = handText[start:]
         elif self.re_LostBracket.search(handText):
             handText = self.re_AddedAtEnd.sub('', self.re_LostBracket.sub(r'[\g<CARDS>', handText))
             m = self.re_UnknownEnd.search(handText)
