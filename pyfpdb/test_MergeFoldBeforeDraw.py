@@ -17,7 +17,8 @@ FILE = "regression-test-files/cash/Merge/Draw/A5-3-Draw-PL-USD-0.05-0.10-201502.
 def test_a_triple_draw_hand_that_ends_before_the_first_draw():
     hhc = MergeToFpdb.Merge(config, in_path=FILE, autostart=False, sitename='Merge')
     hhc.setFileType('', 'utf8')
-    hand = hhc.processHand(codecs.open(FILE, 'r', 'utf-8').read())
+    hhc.whole_file = codecs.open(FILE, 'r', 'utf-8').read()
+    hand = hhc.processHand(hhc.whole_file)
     assert hand.gametype['category'] == 'a5_3draw'
     assert [(a[0], a[1]) for a in hand.actions['DEAL']] == [('Player4', 'calls'), ('Player5', 'raises'), ('Player2', 'folds'),
                                                            ('Player3', 'folds'), ('Player4', 'folds')]
