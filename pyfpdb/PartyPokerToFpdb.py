@@ -204,6 +204,8 @@ class PartyPoker(HandHistoryConverter):
     re_SplitHands   = re.compile('\n\n+')
     re_TailSplitHands   = re.compile('(\x00+)')
     lineSplitter    = '\n'
+    re_Shows        = re.compile(r'^.+ shows \[', re.MULTILINE)
+    re_SidePot      = re.compile(r'^.+ wins .+ side pot', re.MULTILINE)
     re_Button       = re.compile('Seat (?P<BUTTON>\d+) is the button', re.MULTILINE)
     re_Board        = re.compile(r"\[(?P<CARDS>.+)\]")
     re_NoSmallBlind = re.compile(
@@ -832,9 +834,14 @@ class PartyPoker(HandHistoryConverter):
         pass
 
     def readCollectPot(self,hand):
-        hand.setUncalledBets(True)
+        # A win includes the player's own uncalled bet. At a showdown that part used to be a side pot;
+        # since 2025 it isn't listed at all, and then the wins fit in the pot
+        if self.re_Shows.search(hand.handText) and not self.re_SidePot.search(hand.handText):
+            hand.checkForUncalled = True
+        else:
+            hand.setUncalledBets(True)
         for m in self.re_CollectPot.finditer(hand.handText):
-            hand.addCollectPot(player=m.group('PNAME'),pot=self.clearMoneyString(m.group('POT')))
+            hand.addCollectPot(player=m.group('PNAME'),pot=Decimal(self.clearMoneyString(m.group('POT'))))
 
     def readShownCards(self,hand):
         
