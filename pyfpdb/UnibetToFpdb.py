@@ -262,6 +262,9 @@ class Unibet(HandHistoryConverter):
                 # Post dead blinds as ante
                 hand.addBlind(a.group('PNAME'), 'small blind' if liveBlind else 'secondsb', amount)
                 liveBlind = False
+            elif a.group('TYPE') == 'missed small blind':
+                # In the pot, but no part of the player's bet
+                hand.addDeadBlind(a.group('PNAME'), 'secondsb', amount)
             elif a.group('TYPE') in ('big blind', "new player's blind") and Decimal(amount) <= Decimal(hand.bb):
                 hand.addBlind(a.group('PNAME'), 'big blind', amount)
             elif a.group('TYPE') != 'ante':
