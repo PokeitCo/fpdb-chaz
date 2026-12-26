@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-"""PokerStars draw tournaments of 2021 with a space inside the fee: "$13.70+$13.60+$2 .70 USD"."""
+"""PokerStars buy-ins with a space inside or around an amount, or without a fee."""
 
 import Configuration
 import PokerStarsToFpdb
@@ -47,3 +47,14 @@ def test_a_space_in_a_tournament_without_a_bounty():
     text = HAND.replace(', $13.60 bounty', '').replace(', $47.60 bounty', '')
     assert buyin(text.replace('$13.70+$13.60+$2 .70', '$27.30+$2 .70')) == (2730, 270, 0, False, 'USD')
     assert buyin(text.replace('$13.70+$13.60+$2 .70', '$27 .30+$2.70')) == (2730, 270, 0, False, 'USD')
+
+
+def test_spaces_around_the_plus():
+    text = HAND.replace(', $13.60 bounty', '').replace(', $47.60 bounty', '')
+    assert buyin(text.replace('$13.70+$13.60+$2 .70 USD', '$15 + $1.50 -').replace(' - Level XII (', ' (')) == (1500, 150, 0, False, 'USD')
+
+
+def test_a_buyin_without_a_fee():
+    text = HAND.replace(', $13.60 bounty', '').replace(', $47.60 bounty', '')
+    assert buyin(text.replace('$13.70+$13.60+$2 .70', '$150')) == (15000, 0, 0, False, 'USD')
+    assert buyin(text.replace('$13.70+$13.60+$2 .70', '$0')) == (0, 0, 0, False, 'FREE')
