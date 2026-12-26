@@ -268,6 +268,11 @@ class Winning(HandHistoryConverter):
     re_Identify_Old = re.compile(u'Game\sID:\s\d+')
     # Copied hands can have blank lines inside: a new hand starts at its header
     re_SplitHands   = re.compile('\n\s*\n(?=\s*(?:Game started at: |(?:Game )?Hand #\d+ - |\Z))|(?<=</game>)\s+(?=<game )|(?<=</hh:game_list>)\s+(?=<\?xml )')
+    # Hands that went through another program: 'Dealt to Hero \t7d 7s]\t\t' was 'Dealt to Hero [7d 7s]',
+    # and what a player does ends with '(ByUserSelection)'
+    re_LostBracket  = re.compile(r'\t(?P<CARDS>[2-9TJQKA][cdhs](?: [2-9TJQKA][cdhs])*\])')
+    re_AddedAtEnd   = re.compile(r'(?: \(ByUserSelection\))?[ \t]*(?=\r?$)', re.MULTILINE)
+    re_UnknownEnd   = re.compile(r'^(?!Seat ).+? (?:folds|checks) +\S.*$', re.MULTILINE)
     re_Button1      = re.compile('Seat (?P<BUTTON>\d+) is the button')
     re_Button2      = re.compile('Seat #(?P<BUTTON>\d+) is the button')
     re_Board        = re.compile(r"\[(?P<CARDS>.+)\]")    
@@ -369,6 +374,12 @@ class Winning(HandHistoryConverter):
                 handText = WinningXml.toText(handText)
             except WinningXml.NotUnderstood, e:
                 log.error(_("WinningToFpdb.processHand: xml: %s") % e)
+                raise FpdbParseError
+        elif self.re_LostBracket.search(handText):
+            handText = self.re_AddedAtEnd.sub('', self.re_LostBracket.sub(r'[\g<CARDS>', handText))
+            m = self.re_UnknownEnd.search(handText)
+            if m:  # it would be left out without a word
+                log.error(_("WinningToFpdb.processHand: not understood: '%s'") % m.group())
                 raise FpdbParseError
         return HandHistoryConverter.processHand(self, handText)
 
