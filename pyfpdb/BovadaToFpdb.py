@@ -75,10 +75,12 @@ class Bovada(HandHistoryConverter):
                                 'OMAHA' : ('hold','omahahi'),
                            'OMAHA HiLo' : ('hold','omahahilo'),
                              'OMAHA_HL' : ('hold','omahahilo'),
+                            'OMAHA H/L' : ('hold','omahahilo'),
                                 '7CARD' : ('stud','studhi'),
                            '7CARD HiLo' : ('stud','studhilo'),
                              '7CARD_HL' : ('hold','studhilo'),
                       'HOLDEMZonePoker' : ('hold','holdem'),
+                    'HOLDEM Zone Poker' : ('hold','holdem'),
                        'OMAHAZonePoker' : ('hold','omahahi'),
                   'OMAHA HiLoZonePoker' : ('hold','omahahilo'),
                       
@@ -89,7 +91,7 @@ class Bovada(HandHistoryConverter):
     re_GameInfo     = re.compile(u"""
           (Ignition|Bovada|Bodog(\.com|\.eu|\sUK|\sCanada|88)?)\sHand\s\#C?(?P<HID>[0-9]+):?\s+
           ((?P<ZONE>Zone\sPoker\sID|TBL)\#(?P<TABLE>.+?)\s)?
-          (?P<GAME>HOLDEM|OMAHA|OMAHA_HL|7CARD|7CARD\sHiLo|OMAHA\sHiLo|7CARD_HL|HOLDEMZonePoker|OMAHAZonePoker|OMAHA\sHiLoZonePoker)\s+
+          (?P<GAME>HOLDEM\sZone\sPoker|HOLDEM|OMAHA|OMAHA_HL|OMAHA\sH/L|7CARD|7CARD\sHiLo|OMAHA\sHiLo|7CARD_HL|HOLDEMZonePoker|OMAHAZonePoker|OMAHA\sHiLoZonePoker)\s+
           (Tournament\s\#(M\-)?                # open paren of tournament info Tournament #2194767 TBL#1, 
           (?P<TOURNO>\d+)\sTBL\#(?P<TABLENO>\d+),
           \s)?

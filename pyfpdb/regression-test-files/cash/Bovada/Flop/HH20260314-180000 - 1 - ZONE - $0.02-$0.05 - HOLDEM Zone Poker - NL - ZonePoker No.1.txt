@@ -1,0 +1,73 @@
+Bovada Hand #4870000001 Zone Poker ID#2137 HOLDEM Zone Poker No Limit - 2026-03-14 18:14:56
+Seat 1: Small Blind ($2.82 in chips)
+Seat 2: Big Blind [ME] ($5 in chips)
+Seat 3: Dealer ($4.85 in chips)
+Dealer : Set dealer [3]
+Small Blind : Small Blind $0.02
+Big Blind  [ME] : Big blind $0.05
+*** HOLE CARDS ***
+Small Blind : Card dealt to a spot [8d 6c]
+Big Blind  [ME] : Card dealt to a spot [5c Qd]
+Dealer : Card dealt to a spot [Jh 6s]
+Dealer : Folds
+Dealer : Leave(Auto)
+Small Blind : Calls $0.03
+Big Blind  [ME] : Checks
+*** FLOP *** [Kd 8c 4c]
+Small Blind : Checks
+Big Blind  [ME] : Checks
+*** TURN *** [Kd 8c 4c] [Th]
+Small Blind : Checks
+Big Blind  [ME] : Checks
+*** RIVER *** [Kd 8c 4c Th] [Jd]
+Small Blind : Checks
+Big Blind  [ME] : Checks
+Small Blind : Showdown [8d 8c Kd Jd Th] (One pair)
+Big Blind  [ME] : Mucks [5c Qd] (High Card)
+Small Blind : Hand result $0.10
+Small Blind : Leave(Auto)
+Big Blind  [ME] : Leave(Auto)
+Enter(Auto)
+Enter(Auto)
+Enter(Auto)
+*** SUMMARY ***
+Total Pot($0.10)
+Board [Kd 8c 4c Th Jd]
+Seat+1: Small Blind $0.10  with One pair [8d 6c-8d 8c Kd Jd Th]
+Seat+2: Big Blind  [Mucked] [5c Qd]
+Seat+3: Dealer Folded before the RIVER
+
+
+Bovada Hand #4870000002 Zone Poker ID#2137 HOLDEM Zone Poker No Limit - 2026-03-14 18:15:32
+Seat 1: Dealer [ME] ($4.95 in chips)
+Seat 2: Small Blind ($5.04 in chips)
+Seat 3: Big Blind ($4.79 in chips)
+Dealer  [ME] : Set dealer [1]
+Small Blind : Small Blind $0.02
+Big Blind : Big blind $0.05
+*** HOLE CARDS ***
+Dealer  [ME] : Card dealt to a spot [6c 6s]
+Small Blind : Card dealt to a spot [9s Jc]
+Big Blind : Card dealt to a spot [7c Js]
+Dealer  [ME] : Raises $0.15 to $0.15
+Small Blind : Folds
+Small Blind : Leave(Auto)
+Big Blind : Calls $0.10
+*** FLOP *** [Ts Qs 4d]
+Big Blind : Checks
+Dealer  [ME] : Bets $0.12
+Big Blind : Folds
+Big Blind : Leave(Auto)
+Dealer  [ME] : Return uncalled portion of bet $0.12
+Dealer  [ME] : Does not show [6c 6s] (One pair)
+Dealer  [ME] : Hand result $0.31
+Dealer  [ME] : Leave(Auto)
+Big Blind : Enter(Auto)
+Enter(Auto)
+Enter(Auto)
+*** SUMMARY ***
+Total Pot($0.32)
+Board [Ts Qs 4d  ]
+Seat+1: Dealer $0.31 [Does not show]
+Seat+2: Small Blind Folded before the RIVER
+Seat+3: Big Blind Folded on the RIVER
