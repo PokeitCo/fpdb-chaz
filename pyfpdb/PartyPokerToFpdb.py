@@ -830,6 +830,10 @@ class PartyPoker(HandHistoryConverter):
             playerName = self.withoutNotices(hand, playerName)
             amount = self.clearMoneyString(action.group('BET')) if action.group('BET') else None
             actionType = action.group('ATYPE')
+            if (actionType in ('bets', 'raises') and amount is None
+                    and playerName not in [p[1] for p in hand.players]):
+                # The second line of what somebody typed ("fish bets"): no amount and nobody at the table
+                continue
 
             if actionType == 'folds':
                 hand.addFold( street, playerName )
