@@ -22,6 +22,8 @@
 - 'money' of a call, a bet and a raise is what the player adds, also for a raise.
 - The betting before the flop is in the round 'Ante', and the flop is 'ThirdStreet'.
 - start_time has no time zone. It is the player's own time, as in the text files of the same client.
+- 'AllIn' is a bet, a call or a raise. The amounts tell which.
+- Tables without a bad beat jackpot have no 'bbj' in the summary.
 - The summary has what everybody bet and collected. The hand is only read when that adds up to the same.
 
 toText() rewrites such a hand in WinningPoker's later text layout. It raises NotUnderstood for what it doesn't know.
@@ -59,7 +61,11 @@ def toText(handText):
         game = ElementTree.fromstring(m.group().encode('utf8'))
     except ElementTree.ParseError as e:
         raise NotUnderstood(u'%s' % e)
-    return Hand(game).text()
+    try:
+        return Hand(game).text()
+    except (TypeError, AttributeError, KeyError, ValueError, ArithmeticError) as e:
+        # Something isn't where it always was. Any other error would stop the import of the whole file
+        raise NotUnderstood(u'%s %s' % (type(e).__name__, e))
 
 
 def money(element, name='money'):
@@ -183,6 +189,8 @@ class Hand(object):
         top = max(self.street.values() + [Decimal(0)])
         self.pay(player, amount)
         to, allin = self.street[player], u' and is all-in' if not self.stack[player] else u''
+        if what == u'AllIn' and allin:
+            what = u'Bet' if not top else u'Raise' if to > top else u'Call'
         if what == u'Call' and (to == top or (to < top and allin)):
             text = u'calls %s' % dollars(amount)
         elif what == u'Bet' and not top:
@@ -211,7 +219,7 @@ class Hand(object):
     def summary(self):
         summary = self.game.find('summary')
         pot, players = summary.find('pot_summary'), summary.find('player_summary_list')
-        rake, fee, seen, collected, showed = money(pot, 'rake'), money(pot, 'bbj'), [], [], []
+        rake, fee, seen, collected, showed = money(pot, 'rake'), Decimal(pot.get('bbj', '0')), [], [], []
         showdown = len(self.dealt - self.folded) > 1
         for line in players:
             player = line.get('player')
