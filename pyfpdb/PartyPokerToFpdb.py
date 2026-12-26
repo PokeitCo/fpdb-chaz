@@ -205,6 +205,13 @@ class PartyPoker(HandHistoryConverter):
     re_TailSplitHands   = re.compile('(\x00+)')
     lineSplitter    = '\n'
     re_Shows        = re.compile(r'^.+ shows \[', re.MULTILINE)
+    # Notices of the 2012 client that stand before an action without a new line between them
+    re_Notice       = re.compile(
+        r'^(?:Your time bank will be activated in \d+ secs\. If you do not want it to be used, please act now\.|'
+        r'Currently you do not have any time left in your Time Bank and your hand has been folded\.|'
+        r'There will be a break in \d+ minute\(s\)|'
+        r'(?P<PNAME>.+?) (?:will be using (?:his|her|their) time bank for this hand\.|'
+        r'could not respond in time\.\(disconnected\)|did not respond in time))')
     re_SidePot      = re.compile(r'^.+ wins .+ side pot', re.MULTILINE)
     re_Button       = re.compile('Seat (?P<BUTTON>\d+) is the button', re.MULTILINE)
     re_Board        = re.compile(r"\[(?P<CARDS>.+)\]")
@@ -795,6 +802,17 @@ class PartyPoker(HandHistoryConverter):
                 else:
                     hand.addHoleCards(street, player, open=newcards, closed=oldcards, shown=False, mucked=False, dealt=False)
                     
+    def withoutNotices(self, hand, name):
+        """'Player1 will be using his time bank for this hand.Player1' is Player1"""
+        players = set(p[1] for p in hand.players)
+        rest = name
+        while rest not in players:
+            m = self.re_Notice.match(rest)
+            if not m or (m.group('PNAME') and m.group('PNAME') not in players):
+                return name
+            rest = rest[m.end():]
+        return rest
+
     def readAction(self, hand, street):
         m = self.re_Action.finditer(hand.streets[street])
         for action in m:
@@ -804,6 +822,7 @@ class PartyPoker(HandHistoryConverter):
             if ":" in playerName: continue #captures chat
             if self.playerMap.get(playerName):
                 playerName = self.playerMap.get(playerName)
+            playerName = self.withoutNotices(hand, playerName)
             amount = self.clearMoneyString(action.group('BET')) if action.group('BET') else None
             actionType = action.group('ATYPE')
 
