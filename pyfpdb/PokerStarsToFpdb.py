@@ -604,6 +604,11 @@ class PokerStars(HandHistoryConverter):
                             log.error(_("PokerStarsToFpdb.readHandInfo: Failed to detect currency.") + " Hand ID: %s: '%s'" % (hand.handid, info[key]))
                             raise FpdbParseError
 
+                        for part in ('BIAMT', 'BIRAKE', 'BOUNTY'):
+                            if info[part]:
+                                # "$13.70+$13.60+$2 .70 USD"
+                                info[part] = re.sub(r'(?<=\d) (?=\.\d\d\s*$)', '', info[part])
+
                         info['BIAMT'] = info['BIAMT'].strip(u'$€£¥FPPSC₹')
 
                         if hand.buyinCurrency!="PSFP":
