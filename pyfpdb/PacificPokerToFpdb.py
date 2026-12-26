@@ -80,6 +80,10 @@ class PacificPoker(HandHistoryConverter):
                               'OmahaHL' : ('hold','omahahilo')
                }
 
+    # A table with five cards also says 'Omaha': only the cards tell
+    omahas = {('omahahi', 5): '5_omahahi', ('omahahilo', 5): '5_omaha8',
+              ('omahahi', 6): '6_omahahi', ('omahahilo', 6): '6_omaha8'}
+
     currencies = { u'€':'EUR', '$':'USD', '':'T$' }
 
     # Static regexes
@@ -295,6 +299,9 @@ class PacificPoker(HandHistoryConverter):
         if 'GAME' in mg:
             #print "DEBUG: re_GameInfo[GAME] \'", mg['GAME'], "\'"
             (info['base'], info['category']) = self.games[mg['GAME']]
+            cards = [len(self.splitCards(m.group('NEWCARDS'))) for m in self.re_HeroCards.finditer(handText)] \
+                  + [len(self.splitCards(m.group('CARDS'))) for m in self.re_ShownCards.finditer(handText)]
+            info['category'] = self.omahas.get((info['category'], max(cards + [0])), info['category'])
         if 'SB' in mg:
             #print "DEBUG: re_GameInfo[SB] \'", mg['SB'], "\'"
             info['sb'] = self.clearMoneyString(mg['SB'])

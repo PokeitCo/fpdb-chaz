@@ -27,6 +27,7 @@ layout (toStars) and lets PokerStarsToFpdb read it. The headers seen so far:
       4 card Omaha. The time is the player's own: 'EST', 'CEST', or just '-03'.
       A tournament is named on the second line, which has no table number:
       Tournament '₮8.80 Thursday Asia Grind' '118021' 7-max Seat #7 is the button
+      'PLO 4 BombPot' is a hand where everybody antes and there are two boards from the flop on.
       Also seen without 'CoinPoker', and with each player's number and the times of each action.
   CoinPoker Hand #N: Hold'em No Limit (50/100 ante 20) - 2025/09/05 11:30:34 GMT
   CoinPoker Hand #N: Tournament #N, ₮22 Mini Sunday Special Hold'em No Limit (600/1200 ante 150 play) ...
@@ -94,7 +95,7 @@ class CoinPoker(PokerStars):
     re_Header = re.compile(u"""
         ^\\s*((Coin[Pp]oker|Poker)\\s)?Hand\\s?\\#(?P<HID>\\d+):\\s+
         (Tournament\\s\\#(?P<TOURNO>\\d+),\\s+(?P<TNAME>[^\\n]*?)\\s*)?
-        (?P<GAME>NLH|PLO(\\s?[456])?|Hold'em\\sNo\\sLimit|([56]\\sCard\\s)?Omaha(\\sHi/Lo)?\\sPot\\sLimit)\\s
+        (?P<GAME>(NLH|PLO(\\s?[456])?)(?=\\s(BombPot\\s)?\\()|Hold'em\\sNo\\sLimit|([56]\\sCard\\s)?Omaha(\\sHi/Lo)?\\sPot\\sLimit)\\s(BombPot\\s)?
         (-\\s)?(Level\\??\\s([^\\s(]+\\s)?)?
         \\([\u20ae$\u20ac]?(?P<SB>[,.\\d]+)/[\u20ae$\u20ac]?(?P<BB>[,.\\d]+)
         (/[\u20ae$]?[,.\\d]+|\\s(-\\s)?[Aa]nte(\\s[\u20ae$\u20ac]?[,.\\d]+)?|\\s(-\\s)?[.\\d]+)?
@@ -239,12 +240,22 @@ class CoinPoker(PokerStars):
             time = HandHistoryConverter.changeTimezone(time, str(tz), "UTC")
         return u'%s UTC' % time.strftime("%Y/%m/%d %H:%M:%S")
 
+    def boardByBoard(self, lines):
+        """A bomb pot has two boards from the flop on. Each street gives both, and then the
+        betting. Put the second board after the first one, as in a hand that is run twice."""
+        if not lines or not [line for line in lines if line == u'Hand was run with two boards']:
+            return lines
+        second = [line for line in lines if re.match(u'^\\*\\*\\* SECOND (FLOP|TURN|RIVER) ', line)]
+        lines = [line for line in lines if line not in second]
+        ends = [i for i, line in enumerate(lines) if re.match(u'^\\*\\*\\* (FIRST )?SHOW ?DOWN|^\\*\\*\\* SUMMARY', line)]
+        return lines[:ends[0]] + second + lines[ends[0]:] if ends else lines + second
+
     def streets(self, lines):
         """Give the street lines PokerStars' names.
         CoinPoker calls a street FIRST as soon as a later one is run twice, so
         'FIRST FLOP' is a plain FLOP when no SECOND FLOP follows. The older
         client repeats the plain TURN, RIVER and SHOW DOWN lines for the second run."""
-        out, runs = [], {}
+        out = []
         for line in lines:
             if line.startswith(u'*** RNG ***') or line == u'RNG':
                 break   # the shuffle's proof, after the hand
@@ -255,8 +266,13 @@ class CoinPoker(PokerStars):
             m = self.re_Street.match(line)
             if m:
                 line = re.sub(u'\\s*\\{Rake:[^}]*\\}', u'', line)
-                runs.setdefault(m.group('STREET'), []).append(len(out))
             out.append(line)
+        out = self.boardByBoard(out)
+        runs = {}
+        for i, line in enumerate(out):
+            m = self.re_Street.match(line)
+            if m:
+                runs.setdefault(m.group('STREET'), []).append(i)
         for street, places in runs.items():
             for i, run in zip(places, (u'FIRST ', u'SECOND ')):
                 plain = out[i].replace(u'*** FIRST ', u'*** ', 1).replace(u'*** SECOND ', u'*** ', 1)
@@ -266,14 +282,14 @@ class CoinPoker(PokerStars):
     def actions(self, lines, money):
         """Rewrite the lines CoinPoker words its own way. ALLIN is a bet, a call or
         a raise, so this keeps count of what each player has put in on the street."""
-        out, players, street, last, summary = [], [], {}, Decimal(0), False
+        out, players, street, last, summary, autos = [], [], {}, Decimal(0), False, {}
         for line in lines:
             if summary or self.re_TableLine.match(line):
                 out.append(self.re_Chips.sub(money, line) if summary else line)
                 continue
             if line.startswith(u'*** '):
                 if self.re_Street.match(line):
-                    street, last = {}, Decimal(0)
+                    street, last, autos = {}, Decimal(0), {}
                 summary = line.startswith(u'*** SUMMARY ***')
                 out.append(line)
                 continue
@@ -295,6 +311,7 @@ class CoinPoker(PokerStars):
             put = street.get(pname, Decimal(0))
             if act.startswith(u'AUTOBB '):   # a player who comes in posts a big blind
                 act = u'posts big blind ' + act[len(u'AUTOBB '):]
+                autos[pname] = self.amount(self.re_Blinds.match(act))
             elif act.startswith(u'mucks hand ['):
                 act = u'mucks hand'
             m = self.re_Blinds.match(act)
@@ -315,6 +332,11 @@ class CoinPoker(PokerStars):
                 put += self.amount(self.re_Bets.match(act))
             elif self.re_RaiseTo.match(act):
                 put = self.amount(self.re_RaiseTo.match(act))
+                if pname in autos:
+                    # 'raises 0.03 to 0.05' leaves out the blind the player came in with:
+                    # the next player calls 0.07
+                    put += autos[pname]
+                    act = u'raises %s to %s%s' % (put - last, put, u' and is all-in' if act.endswith(u' and is all-in') else u'')
             elif self.re_AllIn.match(act):
                 m = self.re_AllIn.match(act)
                 put += self.amount(m)

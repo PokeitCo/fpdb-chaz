@@ -214,6 +214,7 @@ class PartyPoker(HandHistoryConverter):
     re_Cancelled     = re.compile('Table\sClosed\s?', re.MULTILINE)
     re_Disconnected  = re.compile('Connection\sLost\sdue\sto\ssome\sreason\s?', re.MULTILINE)
     re_GameStartLine = re.compile('Game\s\#\d+\sstarts', re.MULTILINE)
+    re_Rake        = re.compile(u'^Main Pot: .*?Rake: [%(LS)s]?(?P<RAKE>[%(NUM)s]+)' % substitutions, re.MULTILINE)
     re_emailedHand = re.compile(r'\*\*\sSummary\s\*\*')
 
     def allHandsAsList(self):
@@ -263,7 +264,7 @@ class PartyPoker(HandHistoryConverter):
                 #Michow111 balance $113, bet $50, collected $110.25, net +$60.25 [ 8h 9h ] [ a straight, seven to jack -- Jc,Td,9h,8h,7c ]
                 #babunchik balance $0, lost $50 [ Kd Js ] [ a pair of jacks -- Kd,Js,Jc,Td,7c ]
                 self.re_ShownCards = re.compile(
-                    r"%(PLYR)s balance.*"  %  subst +
+                    r"%(PLYR)s (?:Cashed out  ?)?balance.*"  %  subst +
                     r"\[ (?P<CARDS>.+) \] *\[ *(?P<COMBINATION>.+) \-\-",
                     re.MULTILINE)
             if not hand.emailedHand:
@@ -272,7 +273,7 @@ class PartyPoker(HandHistoryConverter):
                     re.MULTILINE|re.VERBOSE)
             else:
                 self.re_CollectPot = re.compile(
-                    r"""%(PLYR)s(\sbalance\s%(CUR_SYM)s?[.,\d]+,)(\sbet\s%(CUR_SYM)s?[.,\d]+,)(\scollected\s%(CUR_SYM)s?(?P<POT>[.,\d]+),)""" %  subst,
+                    r"""%(PLYR)s(\s(?:Cashed\sout\s\s?)?balance\s%(CUR_SYM)s?[.,\d]+,)(\sbet\s%(CUR_SYM)s?[.,\d]+,)(\scollected\s%(CUR_SYM)s?(?P<POT>[.,\d]+),)""" %  subst,
                     re.MULTILINE|re.VERBOSE)
 
     def readSupportedGames(self):
@@ -591,7 +592,10 @@ class PartyPoker(HandHistoryConverter):
                         r"""^%(PLYR)s(?P<PNAMEEXTRA>%(SPACENAME)s)balance\s""" %  subst,
                         re.MULTILINE|re.VERBOSE)
                 m1 = re_PlayerName.search(hand.handText)
-                if m1 and len(m1.group('PNAMEEXTRA'))>1:
+                if m1 and m1.group('PNAMEEXTRA').strip() == 'Cashed out':
+                    # 'Player2 Cashed out  balance $23.01, ...': the site paid the player for the hand
+                    hand.cashedOut = True
+                elif m1 and len(m1.group('PNAMEEXTRA'))>1:
                     pname = a.group('PNAME') + m1.group('PNAMEEXTRA')
                     pname = pname.strip()
                     self.playerMap[a.group('PNAME')] = pname
@@ -835,6 +839,13 @@ class PartyPoker(HandHistoryConverter):
         hand.setUncalledBets(True)
         for m in self.re_CollectPot.finditer(hand.handText):
             hand.addCollectPot(player=m.group('PNAME'),pot=self.clearMoneyString(m.group('POT')))
+
+    def getRake(self, hand):
+        # What a player got for cashing out isn't from the pot, so the rake comes from the summary
+        m = self.re_Rake.search(hand.handText) if hand.cashedOut else None
+        if m:
+            hand.rake = Decimal(self.clearMoneyString(m.group('RAKE')))
+        HandHistoryConverter.getRake(self, hand)
 
     def readShownCards(self,hand):
         
