@@ -24,6 +24,7 @@ _ = L10n.get_translation()
 # TODO: straighten out discards for draw games
 
 import sys
+import os
 from HandHistoryConverter import *
 from decimal_wrapper import Decimal
 
@@ -46,6 +47,10 @@ class GGPoker(HandHistoryConverter):
                           'BRKTS': r'(\(button\) |\(small blind\) |\(big blind\) |\(button blind\) |\(button\) \(small blind\) |\(small blind/button\) |\(button\) \(big blind\) )?',
                     }
                     
+    # Minutes from UTC that are in use somewhere: whole hours, and the few in between
+    utcOffsets = set(range(-12*60, 14*60 + 1, 60)) | set([-570, -210, -150, 210, 270, 330, 345, 390, 525, 570, 630, 765, 825])
+    _minutesFromUTC = None
+
     # translations from captured groups to fpdb info strings
     Lim_Blinds = {      '0.04': ('0.01', '0.02'),         '0.08': ('0.02', '0.04'),
                         '0.10': ('0.02', '0.05'),         '0.20': ('0.05', '0.10'),
@@ -160,6 +165,9 @@ class GGPoker(HandHistoryConverter):
     # CoinPoker is not GG: its hands from 2022 to 2025 had no site name in the header, but a ₮ in it, no ' - ' before the date, or a time in GMT.
     # ring_, tour_: GG private tables and tournaments
     re_Identify     = re.compile(u'(?<!Coin)Poker\sHand\s\#(?!\d+:[^\n]*(\u20ae|\)\s\d{4}/\d\d/\d\d\s|:\d\d\sGMT))([A-Z]{0,2}?|ring_|tour_)\d+:')
+    re_FileName     = re.compile(r'(?:^|[-_])GG(?P<D>\d{8})-(?P<T>\d{4})(?!\d)')
+    re_FilePiece    = re.compile(r'_\d{9,}(?:\.\d+)?_(?P<NO>\d{6})\.\w+$')
+    re_HeaderTime   = re.compile(u'^\ufeff?\\s?Poker Hand #[^\\n]*?(?P<T>\\d{4}/\\d\\d/\\d\\d \\d\\d?:\\d\\d:\\d\\d)', re.MULTILINE)
     re_SplitHands   = re.compile('(?:\s?\n){2,}')
     re_TailSplitHands   = re.compile('(\n\n\n+)')
     re_Button       = re.compile('Seat #(?P<BUTTON>\d+) is the button', re.MULTILINE)
@@ -325,6 +333,43 @@ class GGPoker(HandHistoryConverter):
 
         return info
 
+    def minutesFromUTC(self):
+        """How far the clock of the hands in this file is from UTC, or None if it can't be told.
+
+        A hand has the time but not the time zone. The name of the file GG writes
+        (GG20261106-1747 - ...) has the time of the first hand in UTC, so the difference
+        between the two is the player's clock. Hands from before December 2022, and many from
+        October to December 2024, show the same time as the name: those are read as UTC.
+        """
+        text = getattr(self, 'whole_file', None) or ''
+        key = (self.in_path, len(text))
+        if self._minutesFromUTC is None or self._minutesFromUTC[0] != key:
+            self._minutesFromUTC = (key, self._compareWithFileName(text))
+        return self._minutesFromUTC[1]
+
+    def _compareWithFileName(self, text):
+        name = os.path.basename(self.in_path or '')
+        m = self.re_FileName.search(name)
+        if not m: return None
+        try:
+            named = datetime.datetime.strptime(m.group('D') + m.group('T'), "%Y%m%d%H%M")
+            times = [datetime.datetime.strptime(t, "%Y/%m/%d %H:%M:%S") for t in self.re_HeaderTime.findall(text)]
+        except ValueError:
+            return None
+        if not times: return None
+        first = min(times)
+        # The server cuts long files into pieces of 100 hands. A file can have the newest hand on
+        # top, so only a piece that surely has the first hand of the session can be used.
+        piece = self.re_FilePiece.search(name)
+        if piece and (int(piece.group('NO')) != 1 or (len(times) == 100 and times[0] != first)):
+            return None
+        gap = (first - named).total_seconds() / 60.0
+        # The first hand comes up to a few minutes after the time in the name
+        near = int(round(gap / 15.0)) * 15
+        if not -2 <= gap - near <= 6 or near not in self.utcOffsets:
+            return None
+        return near
+
     def readHandInfo(self, hand):
         #First check if partial
         if hand.handText.count('*** SUMMARY ***')!=1:
@@ -354,7 +399,11 @@ class GGPoker(HandHistoryConverter):
                     #tz = a.group('TZ')  # just assume ET??
                     #print "   tz = ", tz, " datetime =", datetimestr
                 hand.startTime = datetime.datetime.strptime(datetimestr, "%Y/%m/%d %H:%M:%S") # also timezone at end, e.g. " ET"
-                hand.startTime = HandHistoryConverter.changeTimezone(hand.startTime, "ET", "UTC")
+                minutes = self.minutesFromUTC()
+                if minutes is None:
+                    hand.startTime = HandHistoryConverter.changeTimezone(hand.startTime, "ET", "UTC")
+                else:
+                    hand.startTime = HandHistoryConverter.changeTimezone(hand.startTime - datetime.timedelta(minutes=minutes), "UTC", "UTC")
                     
             if key == 'HID':
                 hand.handid = info[key]
