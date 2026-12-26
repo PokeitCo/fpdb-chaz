@@ -209,6 +209,7 @@ class PokerTracker(HandHistoryConverter):
     re_Hole            = re.compile(r"\*\*\sDealing\scard")
     re_Currency        = re.compile(r"\s\-\s(?P<CURRENCY>%(CUR)s)[%(NUM)s]+\s(Max|Min)" %  substitutions)
     re_Max             = re.compile(r"(\s(?P<MAX>(HU|\d+\sSeat))\s)")
+    re_Rake         = re.compile(r'^Total pot .+? Rake \D{0,3}(?P<RAKE>[\d.,]+)\s*$', re.MULTILINE)
     re_FastFold        = re.compile(r"^%(PLYR)s\sQuick\sFolded" %  substitutions, re.MULTILINE)
 
     def compilePlayerRegexs(self,  hand):
@@ -337,6 +338,8 @@ class PokerTracker(HandHistoryConverter):
         
         if self.sitename != 'Everest' and info.get('UNCALLED') is None and not self.uncalledReturned(info):
             hand.setUncalledBets(True)
+        self.uncalledByDate = (self.sitename == 'iPoker' and not hand.uncalledbets
+                               and info.get('UNCALLED') is None and info.get('VERSION') is None)
 
         #print 'readHandInfo', info
         for key in info:
@@ -730,7 +733,18 @@ class PokerTracker(HandHistoryConverter):
         else:
             for m in self.re_CollectPot1.finditer(hand.handText):
                 hand.addCollectPot(player=m.group('PNAME'),pot=re.sub(u',',u'',m.group('POT')))
-                
+        if self.uncalledByDate and self._winsHoldUncalled(hand):
+            hand.checkForUncalled = True
+
+    def _winsHoldUncalled(self, hand):
+        """Only the date said that the uncalled bet is left out of the wins. It is in them after all when the
+        wins and the rake are together everything that was put in, the uncalled bet too"""
+        m = self.re_Rake.search(hand.handText)
+        if not m:
+            return False
+        put_in = sum(hand.pot.committed.values()) + sum(hand.pot.common.values())
+        return sum(hand.collectees.values()) + Decimal(self.clearMoneyString(m.group('RAKE'))) == put_in
+
     def readShowdownActions(self, hand):
         pass
 
