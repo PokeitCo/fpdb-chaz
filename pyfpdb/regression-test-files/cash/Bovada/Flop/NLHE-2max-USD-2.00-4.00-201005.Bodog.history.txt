@@ -1,0 +1,112 @@
+------------------------------
+Bodog History for Hand #1900000001
+Hold'em No Limit ($2.00/$4.00) - 2010-05-01 18:12:38
+Table 'TableName' 2-max Seat #1 is the button
+Seat 1: Player1 ($400.00)
+Seat 2: Hero ($400.00)
+------------------------------
+NEW HAND
+Player1: posts the small blind $2.00
+Hero: posts the big blind $4.00
+--- DEALING POCKETS
+Hero is dealt [7c,4d]
+Player1: folds
+Hero: uncalled return $2.00
+Hero: mucks
+Hand 1900000001:
+Hero: wins main pot($4.00)
+------------------------------
+
+------------------------------
+Bodog History for Hand #1900000002
+Hold'em No Limit ($2.00/$4.00) - 2010-05-01 18:13:11
+Table 'TableName' 2-max Seat #1 is the button
+Seat 1: Player1 ($394.00)
+Seat 2: Hero ($406.00)
+------------------------------
+NEW HAND
+Player1: posts the small blind $2.00
+Hero: posts the big blind $4.00
+--- DEALING POCKETS
+Hero is dealt [As,Ah]
+Player1: raises $8.00 to $12.00
+Hero: raises $32.00 to $44.00
+Player1: calls $32.00
+--- DEALING FLOP [8s,8d,9s]
+Hero: bets $5.00
+Player1: raises $40.00 to $45.00
+Hero: calls $40.00
+--- DEALING TURN [7h]
+Hero: checks
+Player1: bets $178.00
+Hero: calls $178.00
+--- DEALING RIVER [6h]
+Hero: checks
+Player1: goes all in $127.00
+Hero: folds
+Player1: uncalled return $127.00
+Player1: mucks
+Hand 1900000002:
+Player1: wins main pot($533.00)
+------------------------------
+
+------------------------------
+Bodog History for Hand #1900000003
+Hold'em No Limit ($1.00/$2.00) - 2010-05-01 04:30:32
+Table 'TableName' 2-max Seat # is the button
+Seat 1: Hero ($200.00)
+Seat 2: Player1 ($200.00)
+------------------------------
+NEW HAND
+Player1: posts the small blind $1.00
+Hero: posts the big blind $2.00
+--- DEALING POCKETS
+Hero is dealt [Qh,Jd]
+Player1: raises $4.00 to $6.00
+Hero: calls $4.00
+--- DEALING FLOP [Tc,2c,3d]
+Hero: checks
+Player1: bets $8.00
+Hero: folds
+Player1: uncalled return $8.00
+Player1: mucks
+Hand 1900000003:
+Player1: wins main pot($11.40)
+------------------------------
+
+------------------------------
+Bodog History for Hand #1900000004
+Hold'em No Limit ($2.00/$4.00) - 2010-05-01 21:19:42
+Table 'TableName' 2-max Seat #2 is the button
+Seat 1: Player1 ($400.00)
+Seat 2: Hero ($400.00)
+------------------------------
+NEW HAND
+Hero: posts the small blind $2.00
+Player1: posts the big blind $4.00
+--- DEALING POCKETS
+Hero is dealt [7s,Js]
+Hero: raises $8.00 to $12.00
+Player1: raises $8.00 to $20.00
+Hero: calls $8.00
+--- DEALING FLOP [Jd,Jh,8s]
+Player1: bets $16.00
+Hero: raises $26.00 to $42.00
+Player1: raises $26.00 to $68.00
+Hero: calls $26.00
+--- DEALING TURN [5s]
+Player1: bets $28.00
+Hero: raises $126.00 to $154.00
+Player1: calls $126.00
+--- DEALING RIVER [5c]
+Player1: checks
+Hero: goes all in $158.00
+Player1: goes all in $158.00
+Player1: shows [9h 9s]
+Hero: shows [7s Js]
+Hero: shows [7s Js]
+Player1: shows [9h 9s]
+Hand 1900000004:
+Hero: wins main pot($799.00)
+------------------------------
+

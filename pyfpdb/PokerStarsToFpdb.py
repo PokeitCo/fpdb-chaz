@@ -26,6 +26,7 @@ _ = L10n.get_translation()
 import sys
 from HandHistoryConverter import *
 from decimal_wrapper import Decimal
+import BodogHistory
 import ForumText
 import GeneratedIds
 import PokerStarsPlain
@@ -164,10 +165,12 @@ class PokerStars(HandHistoryConverter):
           (?P<CAP>\s-\s[%(LS)s]?(?P<CAPAMT>[.0-9]+)\sCap\s-\s)?        # Optional Cap part
           \s?(?P<ISO>%(LEGAL_ISO)s)?
           \)                        # close paren of the stakes
-          (?P<BLAH2>\s\[(ADM|AAMS)\sID:\s[A-Z0-9]+\])?         # AAMS/ADM ID: in .it HH's
+          (?P<BLAH2>\s\[(ADM|AAMS)\sID:\s([A-Z0-9]+|unknown)\])?         # AAMS/ADM ID: in .it HH's
           \s-\s
           (?P<DATETIME>.*$)
         """ % substitutions, re.MULTILINE|re.VERBOSE)
+
+    re_DamagedCurrency = re.compile(u"^[^\\n]*(?:Hand|Game) \\#\\d+:[^\\n]*(?:\xe2\u201a\xac|\xc2\xa3)\\d", re.MULTILINE)
 
     re_PlayerInfo   = re.compile(u"""
           ^\s?Seat\s(?P<SEAT>[0-9]+):\s
@@ -186,7 +189,7 @@ class PokerStars(HandHistoryConverter):
           (Seat\s\#(?P<BUTTON>\d+)\sis\sthe\sbutton)?""",
           re.MULTILINE|re.VERBOSE)
 
-    re_Identify     = re.compile(u'((PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Snai|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker|TigerGaming|SportsBetting)(\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#\d+:|' + PokerStarsSkins.IDENTIFY + u'|' + PokerStarsTranslate.IDENTIFY + u'|' + ForumText.IDENTIFY + u')')
+    re_Identify     = re.compile(u'((PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Snai|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker|TigerGaming|SportsBetting)(\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#\d+:|' + PokerStarsSkins.IDENTIFY + u'|' + PokerStarsTranslate.IDENTIFY + u'|' + ForumText.IDENTIFY + u'|' + BodogHistory.IDENTIFY + u')')
     re_SplitHands   = re.compile('(?:\s?\n){2,}|\n(?=BetRivers\sPoker\sHand\s\#)')
     re_TailSplitHands   = re.compile('(\n\n\n+)')
     re_Button       = re.compile('Seat #(?P<BUTTON>\d+) is the button', re.MULTILINE)
@@ -307,6 +310,7 @@ class PokerStars(HandHistoryConverter):
     def processHand(self, handText):
         if self.isPartial(handText):
             raise FpdbHandPartial(_("Could not identify as a %s hand") % self.sitename)
+        handText = self.undamaged(handText)
         try:
             handText = PokerStarsTranslate.translate(handText)
         except PokerStarsTranslate.UnknownPhrase, e:
@@ -317,7 +321,22 @@ class PokerStars(HandHistoryConverter):
         except PokerStarsPlain.NotUnderstood, e:
             log.error(_("PokerStarsToFpdb.processHand: plain layout: %s") % e)
             raise FpdbParseError
+        try:
+            handText = BodogHistory.toStars(handText)
+        except BodogHistory.NotUnderstood, e:
+            log.error(_("PokerStarsToFpdb.processHand: Bodog history: %s") % e)
+            raise FpdbParseError
         return HandHistoryConverter.processHand(self, self.nameFusion(self.toldOnce(PokerStarsSkins.toStars(handText))))
+
+    def undamaged(self, handText):
+        """A utf-8 file that some program took for cp1252 and saved as utf-8 again, so that a euro sign is three characters"""
+        if not self.re_DamagedCurrency.search(handText):
+            return handText
+        try:
+            # cp1252 leaves five bytes out, which programs keep as they are
+            return ''.join([chr(ord(c)) if c in u'\x81\x8d\x8f\x90\x9d' else c.encode('cp1252') for c in handText]).decode('utf8')
+        except UnicodeError:     # only a part of the text is damaged
+            return handText.replace(u'\xe2\u201a\xac', u'\u20ac').replace(u'\xc2\xa3', u'\xa3')
 
     def toldOnce(self, handText):
         """When the player's connection was lost, PokerStars can write what happened so far, and then the whole hand from the

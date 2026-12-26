@@ -26,6 +26,7 @@ _ = L10n.get_translation()
 import sys
 from HandHistoryConverter import *
 from decimal_wrapper import Decimal
+import WinningXml
 
 # Winning HH Format
 
@@ -34,6 +35,7 @@ class Winning(HandHistoryConverter):
     # Class Variables
     
     version = 0
+    localTime = False   # the time in the hand is the player's own, not UTC
     sitename = "WinningPoker"
     filetype = "text"
     codepage = ("utf-16", "utf8", "cp1252")
@@ -262,10 +264,10 @@ class Winning(HandHistoryConverter):
     re_buyin        = re.compile("%(CUR)s(?P<BUYIN>[,.0-9]+)" %  substitutions, re.MULTILINE)
     re_Step         = re.compile("\sStep\s(?P<STEPNO>\d+)")
 
-    re_Identify     = re.compile(u'Game\sID:\s\d+(?![0-9A-Z])|(?<!Unibet\s)Hand\s\#\d+\s\-\s')
+    re_Identify     = re.compile(u'Game\sID:\s\d+(?![0-9A-Z])|(?<!Unibet\s)Hand\s\#\d+\s\-\s|<dealid>\d+</dealid>')
     re_Identify_Old = re.compile(u'Game\sID:\s\d+')
     # Copied hands can have blank lines inside: a new hand starts at its header
-    re_SplitHands   = re.compile('\n\s*\n(?=\s*(?:Game started at: |(?:Game )?Hand #\d+ - |\Z))')
+    re_SplitHands   = re.compile('\n\s*\n(?=\s*(?:Game started at: |(?:Game )?Hand #\d+ - |\Z))|(?<=</game>)\s+(?=<game )|(?<=</hh:game_list>)\s+(?=<\?xml )')
     re_Button1      = re.compile('Seat (?P<BUTTON>\d+) is the button')
     re_Button2      = re.compile('Seat #(?P<BUTTON>\d+) is the button')
     re_Board        = re.compile(r"\[(?P<CARDS>.+)\]")    
@@ -358,6 +360,18 @@ class Winning(HandHistoryConverter):
     #AssFungus collected $92.25 from main pot 1
     re_CollectPot3 = re.compile(r"^%(PLYR)s collected %(CUR)s(?P<POT>[,.\d]+)" %  substitutions, re.MULTILINE)
     
+    def processHand(self, handText):
+        self.localTime = WinningXml.isXml(handText)
+        if self.localTime:
+            if self.isPartial(handText):
+                raise FpdbHandPartial(_("Could not identify as a %s hand") % self.sitename)
+            try:
+                handText = WinningXml.toText(handText)
+            except WinningXml.NotUnderstood, e:
+                log.error(_("WinningToFpdb.processHand: xml: %s") % e)
+                raise FpdbParseError
+        return HandHistoryConverter.processHand(self, handText)
+
     def compilePlayerRegexs(self,  hand):
         pass
 
@@ -631,6 +645,8 @@ class Winning(HandHistoryConverter):
                     #tz = a.group('TZ')  # just assume ET??
                     #print "   tz = ", tz, " datetime =", datetimestr
                 hand.startTime = datetime.datetime.strptime(datetimestr, "%Y/%m/%d %H:%M:%S") # also timezone at end, e.g. " ET"
+                if self.localTime:
+                    hand.startTime = HandHistoryConverter.changeTimezone(hand.startTime, self.import_parameters['timezone'], "UTC")
             if key == 'HID':
                 hand.handid = info[key]
             if key == 'TOURNO':
