@@ -744,7 +744,12 @@ class PartyPoker(HandHistoryConverter):
                         startSeat = 0
                     startSeat += 1
                 return startSeat
-            smartMin = lambda A,B: A if float(A) <= float(B) else B
+            antes = dict((m.group('PNAME'), Decimal(self.clearMoneyString(m.group('ANTE'))))
+                         for m in self.re_Antes.finditer(hand.handText))
+            def blindOf(seat, blind):
+                # No more than the player has left after the ante
+                name = playersMap[seat][0]
+                return str(min(Decimal(blind), hand.stacks[name] - antes.get(name, 0)))
 
             if noSmallBlind:
                 hand.addBlind(None, None, None)
@@ -754,16 +759,16 @@ class PartyPoker(HandHistoryConverter):
                     smallBlindSeat = int(hand.buttonpos)
                 else:
                     smallBlindSeat = findFirstNonEmptySeat(int(hand.buttonpos) + 1)
-                blind = smartMin(hand.sb, playersMap[smallBlindSeat][1])
+                blind = blindOf(smallBlindSeat, hand.sb)
                 hand.addBlind(playersMap[smallBlindSeat][0], 'small blind', blind)
                 
             if hand.gametype['category'] == '6_holdem':
                 bigBlindSeat = findFirstNonEmptySeat(smallBlindSeat + 1)
-                blind = smartMin(hand.bb, playersMap[bigBlindSeat][1])
+                blind = blindOf(bigBlindSeat, hand.bb)
                 hand.addBlind(playersMap[bigBlindSeat][0], 'button blind', blind)
             else:
                 bigBlindSeat = findFirstNonEmptySeat(smallBlindSeat + 1)
-                blind = smartMin(hand.bb, playersMap[bigBlindSeat][1])
+                blind = blindOf(bigBlindSeat, hand.bb)
                 hand.addBlind(playersMap[bigBlindSeat][0], 'big blind', blind)
 
     def readBringIn(self, hand):
@@ -825,6 +830,10 @@ class PartyPoker(HandHistoryConverter):
             playerName = self.withoutNotices(hand, playerName)
             amount = self.clearMoneyString(action.group('BET')) if action.group('BET') else None
             actionType = action.group('ATYPE')
+            if (actionType in ('bets', 'raises') and amount is None
+                    and playerName not in [p[1] for p in hand.players]):
+                # The second line of what somebody typed ("fish bets"): no amount and nobody at the table
+                continue
 
             if actionType == 'folds':
                 hand.addFold( street, playerName )
