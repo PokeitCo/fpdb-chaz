@@ -1,0 +1,29 @@
+Hand #1000000003 - Omaha H/L(Pot Limit) - $10.00/$20.00 - 2022/08/10 17:49:30 UTC
+Table B 6-max Seat #3 is the button
+Seat 2: Player1 ($696.87)
+Seat 3: Player2 ($857.50)
+Player1 posts ante $80.00
+Player2 posts ante $80.00
+*** HOLE CARDS ***
+Main pot $160.00 | Rake $0.00
+Dealt to Player2 [9c 2s 7d Ac]
+*** FLOP *** [2d Kd 6c]
+Main pot $158.75 | Rake $1.25
+Player1 bets $20.00
+Player2 calls $20.00
+*** TURN *** [2d Kd 6c] [Td]
+Main pot $198.75 | Rake $1.25
+Player1 checks
+Player2 checks
+*** RIVER *** [2d Kd 6c Td] [Th]
+Main pot $198.75 | Rake $1.25
+Player1 bets $20.00
+Player2 folds
+Uncalled bet ($20.00) returned to Player1
+Player1 does not show
+*** SUMMARY ***
+BombPot
+Total pot $198.75 | Rake $1.21 | JP Fee $0.04
+Board [2d Kd 6c Td Th]
+Seat 2: Player1 did not show and won $198.75
+Seat 3: Player2 folded on the River

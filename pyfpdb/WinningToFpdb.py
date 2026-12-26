@@ -290,6 +290,9 @@ class Winning(HandHistoryConverter):
     re_HeroCards2    = re.compile(r"^Dealt to %(PLYR)s(?: \[(?P<OLDCARDS>.+?)\])?( \[(?P<NEWCARDS>.+?)\])" % substitutions, re.MULTILINE)
     re_Uncalled      = re.compile('Uncalled bet \(%(CUR)s(?P<BET>[,.\d]+)\) returned to' %  substitutions, re.MULTILINE)
     
+    re_UncalledTo2   = re.compile(r'^Uncalled bet \(%(CUR)s(?P<BET>[,.\d]+)\) returned to %(PLYR)s\s*$' %  substitutions, re.MULTILINE)
+    re_Rake2         = re.compile(r'\| (?:Rake|JP Fee) %(CUR)s(?P<RAKE>[,.\d]+)' %  substitutions)
+    
     re_Action1       = re.compile(r"""
         ^Player\s(%(PLYR)s)?\s(?P<ATYPE>bets|checks|raises|calls|folds|allin|straddle|caps|cap)
         (\s\((?P<BET>[%(NUM)s]+)\))?
@@ -891,11 +894,31 @@ class Winning(HandHistoryConverter):
             hand.addBlind(a.group('PNAME'), 'big blind', a.group('BB'))
         for a in self.re_PostBoth2.finditer(hand.handText):
             hand.addBlind(a.group('PNAME'), 'both', self.clearMoneyString(a.group('SBBB')))
+            if self._deadBlindIsLive2(hand, a.group('PNAME'), Decimal(self.clearMoneyString(a.group('SBBB')))):
+                sb = Decimal(str(hand.sb))
+                hand.pot.common[a.group('PNAME')] -= sb
+                hand.pot.addMoney(a.group('PNAME'), sb)
+                hand.bets['BLINDSANTES'][a.group('PNAME')].remove(sb)
+                hand.bets['PREFLOP'][a.group('PNAME')].append(sb)
         for a in self.re_Posts2.finditer(hand.handText):
             if Decimal(self.clearMoneyString(a.group('SBBB'))) == Decimal(hand.bb):
                 hand.addBlind(a.group('PNAME'), 'big blind', a.group('SBBB'))
             else:
                 hand.addBlind(a.group('PNAME'), 'secondsb', a.group('SBBB'))
+
+    def _deadBlindIsLive2(self, hand, player, posted):
+        """At some tables all of 'posts dead $150' counts towards the bet: after 'raises $375 to $375' that player 'calls $225', not $275.
+        A call for all somebody has left can be short, so it says nothing."""
+        bet = None
+        for action in self.re_Action2.finditer(hand.streets['PREFLOP'] or ''):
+            if action.group('PNAME') == player:
+                if action.group('ATYPE') == ' checks':
+                    continue
+                return (action.group('ATYPE') == ' calls' and 'all-in' not in action.group() and bet is not None and posted > Decimal(str(hand.bb))
+                        and Decimal(self.clearMoneyString(action.group('BET'))) + posted == bet)
+            if action.group('BETTO') is not None:
+                bet = Decimal(self.clearMoneyString(action.group('BETTO')))
+        return False
 
     def readHoleCards(self, hand):
         if self.version == 1:
@@ -1083,7 +1106,7 @@ class Winning(HandHistoryConverter):
         pre, post = hand.handText.split('*** SUMMARY ***')        
         acts, bovadaUncalled_v1, bovadaUncalled_v2, blindsantes, adjustment = hand.actions.get('PREFLOP'), False, False, 0, 0
         names = [p[1] for p in hand.players]
-        if acts != None and len([a for a in acts if a[1] != 'folds']) == 0:
+        if acts != None and len([a for a in acts if a[1] != 'folds']) == 0 and 'BombPot' not in post:  # which has no bets before the flop either
             m0 = self.re_Uncalled.search(hand.handText)
             if m0 and Decimal(m0.group('BET')) == Decimal(hand.bb):
                 bovadaUncalled_v2 = True
@@ -1110,6 +1133,25 @@ class Winning(HandHistoryConverter):
                 hand.addCollectPot(player=m.group('PNAME'),pot=str(Decimal(pot)*2))
             else:
                 hand.addCollectPot(player=m.group('PNAME'),pot=pot)
+        self._addSidePot2(hand, pre, post)
+    
+    def _addSidePot2(self, hand, pre, post):
+        """A side pot that only one player is left in is counted in what they get back: 'Uncalled bet (9633.00) returned to'
+        somebody who had raised to 6000. What is more than the uncalled part of their last bet was won."""
+        returned, committed = list(self.re_UncalledTo2.finditer(pre)), hand.pot.committed
+        collected = [(m.group('PNAME'), Decimal(self.clearMoneyString(m.group('POT')))) for m in self.re_CollectPot3.finditer(pre)]
+        if len(returned) != 1 or not collected or returned[0].group('PNAME') not in committed or len(committed) < 2:
+            return
+        player = returned[0].group('PNAME')
+        uncalled = max(committed[player] - max(v for (k, v) in committed.items() if k != player), 0)
+        won = Decimal(self.clearMoneyString(returned[0].group('BET'))) - uncalled
+        rake = sum(Decimal(self.clearMoneyString(m.group('RAKE'))) for m in self.re_Rake2.finditer(post))
+        total = sum(committed.values()) + sum(hand.pot.common.values()) - uncalled
+        # Only when it adds up to the last chip. The summary's own amounts can be wrong then, the 'collected' lines are right
+        if won > 0 and total == sum(c[1] for c in collected) + won + rake:
+            hand.collected, hand.collectees = [], {}
+            for (name, pot) in collected + [(player, won)]:
+                hand.addCollectPot(player=name, pot=str(pot))
     
     def _readCollectPot3(self,hand):
         for m in self.re_CollectPot3.finditer(hand.handText):
