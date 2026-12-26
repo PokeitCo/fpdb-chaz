@@ -1,0 +1,84 @@
+Unibet Hand #1530000001 - 1.00/2.00 - Pot Limit Omaha - UTC 05:17:41 2026/05/17
+Table "84000001" 6-max
+*** Seated players ***
+Seat 1: Player1[Unibet_0000000000000000] (€559.77)
+Seat 2: Player2 (€232.21)
+Seat 3: Player3 (€74.69)
+Seat 4: Player4 (€100)
+Seat 5: Player5 (€197)
+*** Blinds and button ***
+Player5 has the button
+Player4 posts missed small blind €1
+Player4 posts new player's blind €2
+Player1[Unibet_0000000000000000] posts small blind €1
+Player2 posts big blind €2
+*** Hole cards ***
+Dealt to Player1[Unibet_0000000000000000] [2h 5s 4h 9c]
+Dealt in Player2
+Dealt to Player3 [Th Kh Kc 5d]
+Dealt to Player4 [9d 4c Ac Kd]
+Dealt in Player5
+*** Preflop ***
+Player3 raises €9 to €9
+Player4 raises €28 to €30
+Player5 folds
+Player1[Unibet_0000000000000000] folds
+Player2 folds
+Player3 raises €65.69 to €74.69, and is all-in
+Player4 calls €44.69
+*** Showdown ***
+*** Flop *** [7c 6h 2s]
+*** Turn *** [7c 6h 2s] [Td]
+*** River *** [7c 6h 2s] [Td] [5c]
+Player3 shows [Th Kh Kc 5d], Two pairs, Tens up
+Player4 shows [9d 4c Ac Kd], High card
+Player3 wins €149.38
+*** Summary ***
+Total pot €153.38 Rake €4
+Seat 1: Player1[Unibet_0000000000000000]: bet €1 and won €0, net result: €-1
+Seat 2: Player2: bet €2 and won €0, net result: €-2
+Seat 3: Player3: bet €74.69 and won €149.38, net result: €74.69
+Seat 4: Player4: bet €75.69 and won €0, net result: €-75.69
+
+
+Unibet Hand #1470000001 - 0.50/1.00 - Pot Limit Omaha - UTC 20:11:36 2026/04/03
+Table "80000001" 6-max
+*** Seated players ***
+Seat 1: Player6 (€100)
+Seat 3: Player7 (€102.12)
+Seat 5: Player8[Unibet_0000000000000000] (€311.97)
+Seat 6: Player9 (€67.94)
+*** Blinds and button ***
+Player7 has the button
+Player6 posts missed small blind €0.50
+Player6 posts new player's blind €1
+Player8[Unibet_0000000000000000] posts small blind €0.50
+Player9 posts big blind €1
+*** Hole cards ***
+Dealt to Player8[Unibet_0000000000000000] [9c 4s 5h Ah]
+Dealt to Player9 [Kh 3d 8h 5c]
+Dealt to Player6 [4h 8s 8d Th]
+Dealt in Player7
+*** Preflop ***
+Player6 raises €1 to €2
+Player7 folds
+Player8[Unibet_0000000000000000] folds
+Player9 calls €1
+*** Flop *** [6c Kc 8c]
+Player9 checks
+Player6 checks
+*** Turn *** [6c Kc 8c] [Jc]
+Player9 bets €2.34
+Player6 calls €2.34
+*** River *** [6c Kc 8c] [Jc] [9h]
+Player9 checks
+Player6 checks
+*** Showdown ***
+Player6 shows [4h 8s 8d Th], Three of a kind, Eights
+Player9 shows [Kh 3d 8h 5c], Two pairs, Kings up
+Player6 wins €9.07
+*** Summary ***
+Total pot €9.68 Rake €0.61
+Seat 1: Player6: bet €4.84 and won €9.07, net result: €4.23
+Seat 5: Player8[Unibet_0000000000000000]: bet €0.50 and won €0, net result: €-0.50
+Seat 6: Player9: bet €4.34 and won €0, net result: €-4.34
