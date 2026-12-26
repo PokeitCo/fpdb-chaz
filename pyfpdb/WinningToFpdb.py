@@ -1076,7 +1076,10 @@ class Winning(HandHistoryConverter):
             elif action.group('ATYPE') == 'calls':
                 hand.addCall( street, action.group('PNAME'), self.clearMoneyString(action.group('BET')) )
             elif action.group('ATYPE') in ('raises', 'straddle', 'caps', 'cap'):
-                hand.addCallandRaise( street, action.group('PNAME'), self.clearMoneyString(action.group('BET')) )
+                player, seated = action.group('PNAME'), [p[1] for p in hand.players]
+                if action.group('ATYPE') == 'straddle' and player not in seated and player.endswith(' posts') and player[:-6] in seated:
+                    player = player[:-6]     # 2016: "Player X posts straddle (0.10)"
+                hand.addCallandRaise( street, player, self.clearMoneyString(action.group('BET')) )
             elif action.group('ATYPE') ==  'bets':
                 hand.addBet( street, action.group('PNAME'), self.clearMoneyString(action.group('BET')) )
             elif action.group('ATYPE') ==  'allin':
