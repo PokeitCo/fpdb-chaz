@@ -146,6 +146,7 @@ class Winamax(HandHistoryConverter):
             subst = {'PLYR': player_re, 'CUR': self.sym[hand.gametype['currency']]}
             self.re_PostSB    = re.compile('%(PLYR)s posts small blind (%(CUR)s)?(?P<SB>[\.0-9]+)(%(CUR)s)?(?! out of position)' % subst, re.MULTILINE)
             self.re_PostBB    = re.compile('%(PLYR)s posts big blind (%(CUR)s)?(?P<BB>[\.0-9]+)(%(CUR)s)?' % subst, re.MULTILINE)
+            self.re_PostBBOut = re.compile('%(PLYR)s posts big blind (%(CUR)s)?(?P<BB>[\.0-9]+)(%(CUR)s)? out of position' % subst, re.MULTILINE)
             self.re_DenySB    = re.compile('(?P<PNAME>.*) deny SB' % subst, re.MULTILINE)
             self.re_Antes     = re.compile(r"^%(PLYR)s posts ante (%(CUR)s)?(?P<ANTE>[\.0-9]+)(%(CUR)s)?" % subst, re.MULTILINE)
             self.re_BringIn   = re.compile(r"^%(PLYR)s (brings in|bring\-in) (%(CUR)s)?(?P<BRINGIN>[\.0-9]+)(%(CUR)s)?" % subst, re.MULTILINE)
@@ -412,14 +413,24 @@ class Winamax(HandHistoryConverter):
             hand.setCommunityCards(street, m.group('CARDS').split(' '))
 
     def readBlinds(self, hand):
+        # A new player posts both blinds, the small one dead: "posts small blind 0.10€", further down
+        # "posts big blind 0.20€ out of position". That player isn't in the small blind; nobody is
+        out = dict((a.group('PNAME'), a.group('BB')) for a in self.re_PostBBOut.finditer(hand.handText))
+        both = {}
+        for a in self.re_PostSB.finditer(hand.handText):
+            name, sb = a.group('PNAME'), a.group('SB')
+            if name in out and (Decimal(sb), Decimal(out[name])) == (Decimal(hand.sb), Decimal(hand.bb)):
+                both[name] = Decimal(sb) + Decimal(out[name])
         if not self.re_DenySB.search(hand.handText):
-            try:
-                m = self.re_PostSB.search(hand.handText)
-                hand.addBlind(m.group('PNAME'), 'small blind', m.group('SB'))
-            except exceptions.AttributeError: # no small blind
-                log.warning( _("No small blinds found.")+str(sys.exc_info()) )
+            found = [a for a in self.re_PostSB.finditer(hand.handText) if a.group('PNAME') not in both]
+            if found:
+                hand.addBlind(found[0].group('PNAME'), 'small blind', found[0].group('SB'))
+            elif not both:
+                log.warning(_("No small blinds found."))
             #hand.addBlind(None, None, None)
         for a in self.re_PostBB.finditer(hand.handText):
+            if a.group('PNAME') in both:
+                continue
             hand.addBlind(a.group('PNAME'), 'big blind', a.group('BB'))
             amount = Decimal(a.group('BB').replace(u',', u''))
             hand.lastBet['PREFLOP'] = amount
@@ -432,6 +443,8 @@ class Winamax(HandHistoryConverter):
                 hand.addBlind(a.group('PNAME'), 'both', a.group('SB'))
             else:
                 hand.addBlind(a.group('PNAME'), 'secondsb', a.group('SB'))
+        for name in sorted(both):
+            hand.addBlind(name, 'both', str(both[name]))
 
     def readAntes(self, hand):
         log.debug(_("reading antes"))
