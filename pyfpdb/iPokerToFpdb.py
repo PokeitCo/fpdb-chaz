@@ -688,9 +688,14 @@ class iPoker(HandHistoryConverter):
         pass
 
     def readCollectPot(self, hand):
-        hand.setUncalledBets(self.uncalledbets)
+        if self.uncalledbets and hand.gametype['type'] == 'tour':
+            # Some 2017 clients leave the uncalled bet out of the win. A tournament has no rake,
+            # so a win that holds it is always more than the pot
+            hand.checkForUncalled = True
+        else:
+            hand.setUncalledBets(self.uncalledbets)
         for pname, pot in self.playerWinnings.iteritems():
-            hand.addCollectPot(player=pname, pot=self.clearMoneyString(pot))
+            hand.addCollectPot(player=pname, pot=Decimal(self.clearMoneyString(pot)))
 
     def readShownCards(self, hand):
         # Cards lines contain cards
