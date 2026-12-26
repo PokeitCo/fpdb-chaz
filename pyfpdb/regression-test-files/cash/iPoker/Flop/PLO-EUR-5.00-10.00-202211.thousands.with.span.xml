@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<session sessioncode="4950000001">
+ <general>
+  <client_version>22.9.1.11</client_version>
+  <mode>real</mode>
+  <gametype>Omaha PL 5€/10€</gametype>
+  <tablename>Almeirim, 560000001</tablename>
+  <tablecurrency>EUR</tablecurrency>
+  <smallblind>5€</smallblind>
+  <bigblind>10€</bigblind>
+  <duration>00:17:56</duration>
+  <gamecount>23</gamecount>
+  <startdate>2022-11-06 17:06:52</startdate>
+  <currency>EUR</currency>
+  <nickname>Hero</nickname>
+  <bets>1&lt;span>&amp;nbsp;&lt;/span>206,92€</bets>
+  <wins>1&lt;span>&amp;nbsp;&lt;/span>191,54€</wins>
+  <chipsin>990€</chipsin>
+  <chipsout>1&lt;span>&amp;nbsp;&lt;/span>380,62€</chipsout>
+  <statuspoints>10,30</statuspoints>
+  <awardpoints>0,00</awardpoints>
+  <ipoints>10,30</ipoints>
+  <tablesize>6</tablesize>
+ </general>
+ <game gamecode="6180000001">
+  <general>
+   <startdate>2022-11-06 17:06:52</startdate>
+   <players>
+    <player name="Player1" chips="554,07€" win="0€" seat="3" dealer="0" bet="35€"/>
+    <player name="Player2" chips="1&lt;span>&amp;nbsp;&lt;/span>756,52€" win="0€" seat="8" dealer="0" bet="297,50€"/>
+    <player name="Player3" chips="1&lt;span>&amp;nbsp;&lt;/span>000€" win="627,50€" seat="10" dealer="1" bet="297,50€"/>
+   </players>
+  </general>
+  <round no="0">
+   <action type="1" sum="5€" player="Player1" no="1"/>
+   <action type="2" sum="10€" player="Player2" no="2"/>
+  </round>
+  <round no="1">
+   <cards type="Pocket" player="Player3">D6 S8 D9 S10</cards>
+   <action type="23" sum="35€" player="Player3" no="3"/>
+   <cards type="Pocket" player="Player1">X X X X</cards>
+   <action type="3" sum="30€" player="Player1" no="4"/>
+   <cards type="Pocket" player="Player2">C2 D8 CK D2</cards>
+   <action type="3" sum="25€" player="Player2" no="5"/>
+  </round>
+  <round no="2">
+   <cards type="Flop">HJ H2 C9</cards>
+   <action type="4" sum="0€" player="Player1" no="6"/>
+   <action type="4" sum="0€" player="Player2" no="7"/>
+   <action type="4" sum="0€" player="Player3" no="8"/>
+  </round>
+  <round no="3">
+   <cards type="Turn">C7</cards>
+   <action type="4" sum="0€" player="Player1" no="9"/>
+   <action type="5" sum="52,50€" player="Player2" no="10"/>
+   <action type="23" sum="262,50€" player="Player3" no="11"/>
+   <action type="0" sum="0€" player="Player1" no="12"/>
+   <action type="3" sum="210€" player="Player2" no="13"/>
+  </round>
+  <round no="4">
+   <cards type="River">SQ</cards>
+   <action type="4" sum="0€" player="Player2" no="14"/>
+   <action type="4" sum="0€" player="Player3" no="15"/>
+  </round>
+ </game>
+ <game gamecode="6180000002">
+  <general>
+   <startdate>2022-11-06 17:10:59</startdate>
+   <players>
+    <player name="Player1" chips="551,57€" win="0€" seat="3" dealer="0" bet="85€"/>
+    <player name="Player4" chips="1&lt;span>&amp;nbsp;&lt;/span>278,35€" win="176,50€" seat="5" dealer="0" bet="175€"/>
+    <player name="Hero" chips="990€" win="0€" seat="6" dealer="0" bet="5€"/>
+    <player name="Player2" chips="1&lt;span>&amp;nbsp;&lt;/span>414,02€" win="0€" seat="8" dealer="1" bet="0€"/>
+    <player name="Player3" chips="1&lt;span>&amp;nbsp;&lt;/span>287,50€" win="0€" seat="10" dealer="0" bet="5€"/>
+   </players>
+  </general>
+  <round no="0">
+   <action type="1" sum="5€" player="Player3" no="1"/>
+   <action type="2" sum="10€" player="Player1" no="2"/>
+   <action type="1" sum="5€" player="Hero" no="3"/>
+  </round>
+  <round no="1">
+   <cards type="Pocket" player="Player4">X X X X</cards>
+   <action type="23" sum="40€" player="Player4" no="4"/>
+   <cards type="Pocket" player="Hero">S10 D6 C4 DJ</cards>
+   <action type="0" sum="0€" player="Hero" no="5"/>
+   <cards type="Pocket" player="Player2">X X X X</cards>
+   <action type="0" sum="0€" player="Player2" no="6"/>
+   <cards type="Pocket" player="Player3">X X X X</cards>
+   <action type="0" sum="0€" player="Player3" no="7"/>
+   <cards type="Pocket" player="Player1">X X X X</cards>
+   <action type="3" sum="30€" player="Player1" no="8"/>
+  </round>
+  <round no="2">
+   <cards type="Flop">CJ H3 S9</cards>
+   <action type="4" sum="0€" player="Player1" no="9"/>
+   <action type="5" sum="45€" player="Player4" no="10"/>
+   <action type="3" sum="45€" player="Player1" no="11"/>
+  </round>
+  <round no="3">
+   <cards type="Turn">S4</cards>
+   <action type="4" sum="0€" player="Player1" no="12"/>
+   <action type="4" sum="0€" player="Player4" no="13"/>
+  </round>
+  <round no="4">
+   <cards type="River">DA</cards>
+   <action type="4" sum="0€" player="Player1" no="14"/>
+   <action type="5" sum="90€" player="Player4" no="15"/>
+   <action type="0" sum="0€" player="Player1" no="16"/>
+  </round>
+ </game>
+</session>
