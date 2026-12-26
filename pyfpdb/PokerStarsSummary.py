@@ -99,7 +99,7 @@ class PokerStarsSummary(TourneySummary):
                         (Buy-In:\s(?P<CURRENCY>[%(LS)s]?)(?P<BUYIN>[,.0-9]+)(\s(?P<CURRENCY1>(FPP|SC)))?(\/[%(LS)s]?(?P<FEE>[,.0-9]+))?(\/[%(LS)s]?(?P<BOUNTY>[,.0-9]+))?(?P<CUR>\s(%(LEGAL_ISO)s))?\s+)?
                         (?P<ENTRIES>[0-9]+)\splayers\s+
                         ([%(LS)s]?(?P<ADDED>[,.\d]+)(\s(%(LEGAL_ISO)s))?\sadded\sto\sthe\sprize\spool\sby\s(PokerStars|Full\sTilt)(\.com)?\s+)?
-                        (Total\sPrize\sPool:\s[%(LS)s]?(?P<PRIZEPOOL>[,.0-9]+|Sunday\sMillion\s(ticket|biļete))(\s(%(LEGAL_ISO)s))?\s+)?
+                        (Total\sPrize\sPool:\s[%(LS)s]?(?P<PRIZEPOOL>[,.0-9]+|Sunday\sMillion\s(ticket|biļete))(\s(%(LEGAL_ISO)s))?(?P<PRIZETICKET>[ ]([A-Z]*COOP|PSPC[ ]Mega[ ]Path)[ ]Ticket)?\s+)?
                         (?P<SATELLITE>Target\sTournament\s\#(?P<TARGTOURNO>[0-9]+)\s+
                          (Buy-In:\s(?P<TARGCURRENCY>[%(LS)s]?)(?P<TARGBUYIN>[,.0-9]+)(\/[%(LS)s]?(?P<TARGFEE>[,.0-9]+))?(\/[%(LS)s]?(?P<TARGBOUNTY>[,.0-9]+))?(?P<TARGCUR>\s(%(LEGAL_ISO)s))?\s+)?)?
                         ([0-9]+\stickets?\sto\sthe\starget\stournament\s+)?
@@ -443,6 +443,8 @@ class PokerStarsSummary(TourneySummary):
                     targetBuyin, targetCurrency = 21500, "USD"  
             else:
                 self.prizepool = int(100*Decimal(self.clearMoneyString(mg['PRIZEPOOL'])))
+        if mg['PRIZETICKET'] != None:
+            self.checkTicketPrizes(mg['PRIZETICKET'])
         if 'ENTRIES'   in mg: self.entries               = int(mg['ENTRIES'])
         if 'SATELLITE' in mg and mg['SATELLITE'] != None:
             self.isSatellite = True
@@ -547,6 +549,17 @@ class PokerStarsSummary(TourneySummary):
 
         #print self
         
+    def checkTicketPrizes(self, ticket):
+        """Total Prize Pool: $11 WCOOP Ticket
+        The tickets won have to add up to it, or the summary isn't read"""
+        value = ur'([$€£][,.0-9]+)' + re.escape(ticket)
+        pool = re.search(ur'Total Prize Pool: ' + value + ur'\s*$', self.summaryText, re.MULTILINE)
+        prizes = re.findall(ur'^\s*[,.0-9]+:\s.+\s\(.+?\),[ ]*(.*?)\s*$', self.summaryText, re.MULTILINE)
+        prizes = [re.match(value + '$', p) for p in prizes if p]
+        if not pool or None in prizes or sum(Decimal(self.clearMoneyString(p.group(1)[1:])) for p in prizes) != Decimal(self.clearMoneyString(pool.group(1)[1:])):
+            log.error(_("PokerStarsSummary.checkTicketPrizes: the tickets don't add up to the prize pool: '%s'") % ticket)
+            raise FpdbParseError
+
     def lookupStructures(self, date):
         Structures = PokerStarsStructures.PokerStarsStructures()
         if self.entries%9==0 and self.entries < 45:
