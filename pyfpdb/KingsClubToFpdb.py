@@ -110,6 +110,7 @@ class KingsClub(HandHistoryConverter):
                               'Captain' : ('draw','drawmaha'),
                             'Dramadugi' : ('draw','dramadugi'),
                                   'Ari' : ('draw','ari'),
+                               'Archie' : ('draw','archie'),
                      'Super Stud Hi-Lo' : ('stud','sstudhilo'),
                             'Taiwanese' : ('hold','taiwanese'),
                 'Progressive Open Face' : ('hold','ofc_prog'),
@@ -138,7 +139,7 @@ class KingsClub(HandHistoryConverter):
     re_GameInfo     = re.compile(u"""
           \#(?P<HID>[0-9]+):\s+
           ((?P<LIMIT>No\sLimit|Limit|Pot\sLimit)\s)?
-          (?P<GAME>Holdem|Short\sDeck\sHoldem|Razz|Seven\sCard\sStud|Seven\sCard\sStud\sHi\-Lo|Omaha|Omaha\s(5|6)\sCard|Omaha\sHi\-Lo|Omaha\sHi\-Lo\s6\sCard|Badugi|2\-7\sTriple\sDraw|2\-7\sSingle\sDraw|5\sCard\sDraw|Big\sO|2\-7\sRazz|Badacey|Badeucey|A\-5\sTriple\sDraw|A\-5\sSingle\sDraw|2\-7\sDrawmaha|Drawmaha|Captain|Dramadugi|Ari|Super\sStud\sHi\-Lo|Taiwanese|(Progressive|Pineapple)\sOpen\sFace(\s2\-7)?)\s
+          (?P<GAME>Holdem|Short\sDeck\sHoldem|Razz|Seven\sCard\sStud|Seven\sCard\sStud\sHi\-Lo|Omaha|Omaha\s(5|6)\sCard|Omaha\sHi\-Lo|Omaha\sHi\-Lo\s6\sCard|Badugi|2\-7\sTriple\sDraw|2\-7\sSingle\sDraw|5\sCard\sDraw|Big\sO|2\-7\sRazz|Badacey|Badeucey|A\-5\sTriple\sDraw|A\-5\sSingle\sDraw|2\-7\sDrawmaha|Drawmaha|Captain|Dramadugi|Ari|Archie|Super\sStud\sHi\-Lo|Taiwanese|(Progressive|Pineapple)\sOpen\sFace(\s2\-7)?)\s
           \-\s(?P<SB>[,.0-9]+)/(?P<BB>[,.0-9]+|pt)
         """ % substitutions, re.MULTILINE|re.VERBOSE)
 
@@ -197,6 +198,8 @@ class KingsClub(HandHistoryConverter):
     re_SingleCard       = re.compile(r"^Dealt to (?P<PNAME>.+?): \[\S+\]\s*$")
     # Ari: draw rounds have no street markers
     re_DrawLine         = re.compile(r"^.+ (draws [0-9]|stands pat|discards )")
+    # Archie: the same, with the player's name, so that two draws with no betting in between are told apart
+    re_PlayerDraw       = re.compile(r"^(?P<PNAME>.+?) (discards \[|discards [0-9]|draws [0-9]|stands pat)")
     re_FlopCard         = re.compile(r"^\*\*\* 1ST FLOP CARD \*\*\* \[(?P<CARD>\S\S)\]", re.MULTILINE)
     re_sitsOut          = re.compile("^%s sits out" %  substitutions['PLYR'], re.MULTILINE)
     #re_ShownCards       = re.compile("^Seat (?P<SEAT>[0-9]+): %(PLYR)s %(BRKTS)s(?P<SHOWED>showed|mucked) \[(?P<CARDS>.*)\]( and (lost|(won|collected) \(%(CUR)s(?P<POT>[.\d]+)\)) with (?P<STRING>.+?)(,\sand\s(won\s\(%(CUR)s[.\d]+\)|lost)\swith\s(?P<STRING2>.*))?)?$" % substitutions, re.MULTILINE)
@@ -412,6 +415,8 @@ class KingsClub(HandHistoryConverter):
         if hand.gametype['category'] == 'ari':
             # Up to three draws, each a block of draws / stands pat lines: mark where each one starts
             hand.handText = self.insertMarkers(hand.handText, self.re_DrawLine, ('1ST DRAW', '2ND DRAW', '3RD DRAW'))
+        elif hand.gametype['category'] == 'archie':
+            hand.handText = self.insertMarkers(hand.handText, self.re_PlayerDraw, ('1ST DRAW', '2ND DRAW', '3RD DRAW'), byPlayer=True)
         elif hand.gametype['category'] == 'sstudhilo':
             # Fourth to seventh street are blocks of one-card "Dealt to" lines
             hand.handText = self.insertMarkers(hand.handText, self.re_SingleCard, ('4TH STREET', '5TH STREET', '6TH STREET', '7TH STREET'), byPlayer=True)
@@ -475,7 +480,7 @@ class KingsClub(HandHistoryConverter):
             elif hand.gametype['category'] == 'a5_1draw':
                 m =  re.search(r"(?P<DEAL>.+(?=\*\*\* 1ST DRAW \*\*\*)|.+)"
                            r"(\*\*\* 1ST DRAW \*\*\*(?P<DRAWONE>.+))?", hand.handText,re.DOTALL)
-            elif hand.gametype['category'] == 'ari':
+            elif hand.gametype['category'] in ('ari', 'archie'):
                 m =  re.search(r"(?P<DEAL>.+(?=\*\*\* 1ST DRAW \*\*\*)|.+)"
                            r"(\*\*\* 1ST DRAW \*\*\*(?P<DRAWONE>.+(?=\*\*\* 2ND DRAW \*\*\*)|.+))?"
                            r"(\*\*\* 2ND DRAW \*\*\*(?P<DRAWTWO>.+(?=\*\*\* 3RD DRAW \*\*\*)|.+))?"
@@ -769,6 +774,10 @@ class KingsClub(HandHistoryConverter):
                     laststreet = hand.allStreets[hand.allStreets.index(street)-1]
                     if hand.gametype['category'] in ('drawmaha', 'dramadugi'):
                         laststreet = 'DEAL'  # the one draw is from the dealt hand: no cards change on the flop itself
+                    if hand.gametype['category'] == 'archie':
+                        # "stands pat" has no cards: the hand is still that of the last draw with cards
+                        while laststreet != 'DEAL' and player not in hand.holecards[laststreet]:
+                            laststreet = hand.allStreets[hand.allStreets.index(laststreet)-1]
                     oldcards = [x for x in hand.join_holecards(player, True, laststreet) if x not in discards]
                     hand.addHoleCards(street, player, open=newcards, closed=oldcards, shown=False, mucked=False, dealt=False)
             elif action.group('ATYPE') == ' draws':
