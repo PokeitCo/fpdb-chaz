@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<?xml-stylesheet type="text/xsl" href="handhistory2.xsl"?>
+<hh:game_list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:HHData HandHistory.xsd" xmlns:hh="http://www.dobrosoft.com/HandHistory/">
+	<game start_time="2019-02-01T09:47:00" end_time="2019-02-01T09:48:10">
+		<table_info>
+			<dealid>1370000001</dealid>
+			<dealer>1</dealer>
+			<lobet>0.25</lobet>
+			<hibet>0.50</hibet>
+			<name>(PRR) Table A (Hold&apos;em)</name>
+			<game_type>Holdem</game_type>
+			<seats_count>6</seats_count>
+		</table_info>
+		<seat_list>
+			<seat number="1" player="Player1" money="15.85" chop="0" straddle="0"/>
+			<seat number="2" player="Player2" money="71.96" chop="0" straddle="0"/>
+			<seat number="3" player="Player3" money="50.00" chop="0" straddle="0"/>
+			<seat number="4" player="Player4" money="56.86" chop="0" straddle="0"/>
+			<seat number="5" player="Player5" money="48.29" chop="0" straddle="0"/>
+			<seat number="6" player="Hero" money="64.15" chop="0" straddle="0"/>
+		</seat_list>
+		<betround_list dealer="1">
+			<betround game_state="FirstTurn" rake="0.00">
+				<player_action player="Player2" action="SmallBlind" money="0.25"/>
+				<player_action player="Player3" action="BigBlind" money="0.50"/>
+			</betround>
+			<betround game_state="Ante" rake="0.15">
+				<player_cards_deal player="Player2">
+					<new_cards>
+						<card sign="s_none" color="c_none"/>
+						<card sign="s_none" color="c_none"/>
+					</new_cards>
+				</player_cards_deal>
+				<player_cards_deal player="Player3">
+					<new_cards>
+						<card sign="s_none" color="c_none"/>
+						<card sign="s_none" color="c_none"/>
+					</new_cards>
+				</player_cards_deal>
+				<player_cards_deal player="Player4">
+					<new_cards>
+						<card sign="s_none" color="c_none"/>
+						<card sign="s_none" color="c_none"/>
+					</new_cards>
+				</player_cards_deal>
+				<player_cards_deal player="Player5">
+					<new_cards>
+						<card sign="s_none" color="c_none"/>
+						<card sign="s_none" color="c_none"/>
+					</new_cards>
+				</player_cards_deal>
+				<player_cards_deal player="Hero">
+					<new_cards>
+						<card sign="Nine" color="Club"/>
+						<card sign="King" color="Heart"/>
+					</new_cards>
+				</player_cards_deal>
+				<player_cards_deal player="Player1">
+					<new_cards>
+						<card sign="s_none" color="c_none"/>
+						<card sign="s_none" color="c_none"/>
+					</new_cards>
+				</player_cards_deal>
+				<player_action player="Player4" action="Fold" money="0.00"/>
+				<player_action player="Player5" action="Raise" money="1.43"/>
+				<player_action player="Hero" action="Fold" money="0.00"/>
+				<player_action player="Player1" action="TimedOut" money="0.00"/>
+				<player_action player="Player1" action="Fold" money="0.00"/>
+				<player_action player="Player2" action="Fold" money="0.00"/>
+				<player_action player="Player3" action="Call" money="0.93"/>
+			</betround>
+			<betround game_state="ThirdStreet" rake="0.15">
+				<pot_cards_deal>
+					<new_cards>
+						<card sign="Eight" color="Spade"/>
+						<card sign="Trey" color="Diamond"/>
+						<card sign="King" color="Diamond"/>
+					</new_cards>
+				</pot_cards_deal>
+				<player_action player="Player3" action="Check" money="0.00"/>
+				<player_action player="Player5" action="Check" money="0.00"/>
+			</betround>
+			<betround game_state="FourthStreet" rake="0.30">
+				<pot_cards_deal>
+					<old_cards>
+						<card sign="Eight" color="Spade"/>
+						<card sign="Trey" color="Diamond"/>
+						<card sign="King" color="Diamond"/>
+					</old_cards>
+					<new_cards>
+						<card sign="Five" color="Heart"/>
+					</new_cards>
+				</pot_cards_deal>
+				<player_action player="Player3" action="Bet" money="1.48"/>
+				<player_action player="Player5" action="Call" money="1.48"/>
+			</betround>
+			<betround game_state="FifthStreet" rake="0.30">
+				<pot_cards_deal>
+					<old_cards>
+						<card sign="Eight" color="Spade"/>
+						<card sign="Trey" color="Diamond"/>
+						<card sign="King" color="Diamond"/>
+						<card sign="Five" color="Heart"/>
+					</old_cards>
+					<new_cards>
+						<card sign="Seven" color="Spade"/>
+					</new_cards>
+				</pot_cards_deal>
+				<player_action player="Player3" action="Check" money="0.00"/>
+				<player_action player="Player5" action="Check" money="0.00"/>
+			</betround>
+		</betround_list>
+		<summary>
+				<pot_summary money="5.77" rake="0.20" bbj="0.10"/>
+				<board_cards_summary>
+					<card sign="Eight" color="Spade"/>
+					<card sign="Trey" color="Diamond"/>
+					<card sign="King" color="Diamond"/>
+					<card sign="Five" color="Heart"/>
+					<card sign="Seven" color="Spade"/>
+				</board_cards_summary>
+				<player_summary_list>
+					<player_summary player="Player1" bet="0.00" collect="0.00" win="0.00" winner="0" muck="0">
+						<player_cards>
+						</player_cards>
+					</player_summary>
+					<player_summary player="Player2" bet="0.25" collect="0.00" win="-0.25" winner="0" muck="0">
+						<player_cards>
+						</player_cards>
+					</player_summary>
+					<player_summary player="Player3" bet="2.91" collect="0.00" win="-2.91" winner="0" muck="0">
+						<player_cards>
+							<card sign="Queen" color="Club"/>
+							<card sign="Jack" color="Heart"/>
+						</player_cards>
+						<hi_hand type="HighCard">
+							<used_cards>
+								<card sign="King" color="Diamond"/>
+							</used_cards>
+							<unused_cards>
+								<card sign="Queen" color="Club"/>
+								<card sign="Jack" color="Heart"/>
+								<card sign="Eight" color="Spade"/>
+								<card sign="Seven" color="Spade"/>
+								<card sign="Five" color="Heart"/>
+								<card sign="Trey" color="Diamond"/>
+							</unused_cards>
+						</hi_hand>
+					</player_summary>
+					<player_summary player="Player4" bet="0.00" collect="0.00" win="0.00" winner="0" muck="0">
+						<player_cards>
+						</player_cards>
+					</player_summary>
+					<player_summary player="Player5" bet="2.91" collect="5.77" win="2.86" winner="1" muck="0">
+						<player_cards>
+							<card sign="Ten" color="Club"/>
+							<card sign="Ten" color="Spade"/>
+						</player_cards>
+						<hi_hand type="OnePair">
+							<used_cards>
+								<card sign="Ten" color="Spade"/>
+								<card sign="Ten" color="Club"/>
+							</used_cards>
+							<unused_cards>
+								<card sign="King" color="Diamond"/>
+								<card sign="Eight" color="Spade"/>
+								<card sign="Seven" color="Spade"/>
+								<card sign="Five" color="Heart"/>
+								<card sign="Trey" color="Diamond"/>
+							</unused_cards>
+						</hi_hand>
+					</player_summary>
+					<player_summary player="Hero" bet="0.00" collect="0.00" win="0.00" winner="0" muck="0">
+						<player_cards>
+						</player_cards>
+					</player_summary>
+				</player_summary_list>
+		</summary>
+	</game>
+	<game start_time="2019-02-01T18:03:16" end_time="2019-02-01T18:03:41">
+		<table_info>
+			<dealid>1370000002</dealid>
+			<dealer>3</dealer>
+			<lobet>0.25</lobet>
+			<hibet>0.50</hibet>
+			<name>(PRR) Table B (Hold&apos;em)</name>
+			<game_type>Holdem</game_type>
+			<seats_count>6</seats_count>
+		</table_info>
+		<seat_list>
+			<seat number="1" player="Player1" money="92.10" chop="0" straddle="0"/>
+			<seat number="2" player="Player2" money="128.78" chop="0" straddle="0"/>
+			<seat number="3" player="Player3" money="77.32" chop="0" straddle="0"/>
+			<seat number="4" player="Player4" money="50.00" chop="0" straddle="0"/>
+			<seat number="5" player="Player5" money="168.25" chop="0" straddle="0"/>
+			<seat number="6" player="Hero" money="45.00" chop="0" straddle="0"/>
+		</seat_list>
+		<betround_list dealer="3">
+			<betround game_state="FirstTurn" rake="0.00">
+				<player_action player="Player4" action="SmallBlind" money="0.25"/>
+				<player_action player="Player5" action="BigBlind" money="0.50"/>
+			</betround>
+			<betround game_state="Ante" rake="0.00">
+				<player_cards_deal player="Player4">
+					<new_cards>
+						<card sign="s_none" color="c_none"/>
+						<card sign="s_none" color="c_none"/>
+					</new_cards>
+				</player_cards_deal>
+				<player_cards_deal player="Player5">
+					<new_cards>
+						<card sign="s_none" color="c_none"/>
+						<card sign="s_none" color="c_none"/>
+					</new_cards>
+				</player_cards_deal>
+				<player_cards_deal player="Hero">
+					<new_cards>
+						<card sign="King" color="Spade"/>
+						<card sign="Nine" color="Heart"/>
+					</new_cards>
+				</player_cards_deal>
+				<player_cards_deal player="Player1">
+					<new_cards>
+						<card sign="s_none" color="c_none"/>
+						<card sign="s_none" color="c_none"/>
+					</new_cards>
+				</player_cards_deal>
+				<player_cards_deal player="Player2">
+					<new_cards>
+						<card sign="s_none" color="c_none"/>
+						<card sign="s_none" color="c_none"/>
+					</new_cards>
+				</player_cards_deal>
+				<player_cards_deal player="Player3">
+					<new_cards>
+						<card sign="s_none" color="c_none"/>
+						<card sign="s_none" color="c_none"/>
+					</new_cards>
+				</player_cards_deal>
+				<player_action player="Hero" action="Fold" money="0.00"/>
+				<player_action player="Player1" action="Raise" money="1.25"/>
+				<player_action player="Player2" action="Fold" money="0.00"/>
+				<player_action player="Player3" action="Fold" money="0.00"/>
+				<player_action player="Player4" action="Fold" money="0.00"/>
+				<player_action player="Player5" action="Fold" money="0.00"/>
+				<uncalled_bet player="Player1" money="0.75"/>
+			</betround>
+			<betround game_state="ShowMuckRound" rake="0.00">
+				<player_action player="Player1" action="MuckCards" money="0.00"/>
+			</betround>
+		</betround_list>
+		<summary>
+				<pot_summary money="1.25" rake="0.00" bbj="0.00"/>
+				<board_cards_summary>
+				</board_cards_summary>
+				<player_summary_list>
+					<player_summary player="Player1" bet="0.50" collect="1.25" win="0.75" winner="1" muck="1">
+						<player_cards>
+						</player_cards>
+					</player_summary>
+					<player_summary player="Player2" bet="0.00" collect="0.00" win="0.00" winner="0" muck="0">
+						<player_cards>
+						</player_cards>
+					</player_summary>
+					<player_summary player="Player3" bet="0.00" collect="0.00" win="0.00" winner="0" muck="0">
+						<player_cards>
+						</player_cards>
+					</player_summary>
+					<player_summary player="Player4" bet="0.25" collect="0.00" win="-0.25" winner="0" muck="0">
+						<player_cards>
+						</player_cards>
+					</player_summary>
+					<player_summary player="Player5" bet="0.50" collect="0.00" win="-0.50" winner="0" muck="0">
+						<player_cards>
+						</player_cards>
+					</player_summary>
+					<player_summary player="Hero" bet="0.00" collect="0.00" win="0.00" winner="0" muck="0">
+						<player_cards>
+						</player_cards>
+					</player_summary>
+				</player_summary_list>
+		</summary>
+	</game>
+</hh:game_list>
