@@ -209,6 +209,7 @@ class PartyPoker(HandHistoryConverter):
     re_NoSmallBlind = re.compile(
                     '^There is no Small Blind in this hand as the Big Blind '
                     'of the previous hand left the table', re.MULTILINE)
+    re_PostedBB      = re.compile(r"^.+ posts big blind \[\$(?P<BB>[.,0-9]+) USD\]", re.MULTILINE)
     re_20BBmin       = re.compile(r"Table 20BB Min")
     re_Cancelled     = re.compile('Table\sClosed\s?', re.MULTILINE)
     re_Disconnected  = re.compile('Connection\sLost\sdue\sto\ssome\sreason\s?', re.MULTILINE)
@@ -372,6 +373,11 @@ class PartyPoker(HandHistoryConverter):
                     if Decimal(mg['CASHBI']) >= 10000:
                         nl_bb = str((Decimal(mg['CASHBI'])/100).quantize(Decimal("0.01")))
                         info['buyinType'] = 'deep'
+                        # $10,000 is also the normal buyin at 50/100. The big blind posted says which it is
+                        regular = str((Decimal(mg['CASHBI'])/50).quantize(Decimal("0.01")))
+                        m = self.re_PostedBB.search(handText)
+                        if m and regular in self.Lim_Blinds and Decimal(self.clearMoneyString(m.group('BB'))) == Decimal(self.Lim_Blinds[regular][1]):
+                            nl_bb, info['buyinType'] = regular, 'regular'
                     else:
                         nl_bb = str((Decimal(mg['CASHBI'])/50).quantize(Decimal("0.01")))
                         info['buyinType'] = 'regular'
@@ -677,8 +683,15 @@ class PartyPoker(HandHistoryConverter):
     def readAntes(self, hand):
         log.debug("reading antes")
         m = self.re_Antes.finditer(hand.handText)
+        posted = set()
         for player in m:
-            hand.addAnte(player.group('PNAME'), self.clearMoneyString(player.group('ANTE')))
+            name, ante = player.group('PNAME'), self.clearMoneyString(player.group('ANTE'))
+            hand.addAnte(name, ante)
+            if name in posted:
+                # A tournament can take the ante of a player who sits out from somebody else, who
+                # then has two lines. Both stay in the pot: it is no ante that nobody called.
+                hand.pot.addAntes(name, -Decimal(ante))
+            posted.add(name)
 
     def readBlinds(self, hand):
         noSmallBlind = bool(self.re_NoSmallBlind.search(hand.handText))

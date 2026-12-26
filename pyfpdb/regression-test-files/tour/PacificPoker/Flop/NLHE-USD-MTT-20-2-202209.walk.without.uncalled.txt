@@ -1,0 +1,36 @@
+#Game No : 881000001
+***** 888poker Hand History for Game 881000001 *****
+50/100 Blinds No Limit Holdem - *** 01 09 2022 18:28:33
+Tournament #218000001 $20 + $2 - Table #7 9 Max (Real Money)
+Seat 9 is the button
+Total number of players : 8
+Seat 1: Player1 ( 4,759 )
+Seat 2: Player2 ( 4,939 )
+Seat 3: Player3 ( 4,515 )
+Seat 4: Player4 ( 3,588 )
+Seat 5: Player5 ( 4,776 )
+Seat 6: Player6 ( 7,366 )
+Seat 7: Player7 ( 5,684 )
+Seat 9: Player8 ( 2,675 )
+Player7 posts ante [12]
+Player8 posts ante [12]
+Player4 posts ante [12]
+Player1 posts ante [12]
+Player2 posts ante [12]
+Player3 posts ante [12]
+Player6 posts ante [12]
+Player5 posts ante [12]
+Player1 posts small blind [50]
+Player2 posts big blind [100]
+** Dealing down cards **
+Dealt to Player6 [ 4h, Ks ]
+Player3 folds
+Player4 folds
+Player5 folds
+Player6 folds
+Player7 folds
+Player8 folds
+Player1 folds
+** Summary **
+Player2 did not show his hand
+Player2 collected [ 196 ]

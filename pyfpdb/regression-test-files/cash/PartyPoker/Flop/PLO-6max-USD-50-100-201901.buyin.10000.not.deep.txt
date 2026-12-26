@@ -1,0 +1,37 @@
+#Game No : 18230000001 
+***** Hand History for Game 18230000001 *****
+$10,000 USD PL Omaha - Thursday, January 31, 18:06:39 CET 2019
+Table Montesino 6 (Real Money)
+Seat 4 is the button
+Total number of players : 5/6 
+Seat 4: Player4 ( $24,630.10 USD )
+Seat 2: Player2 ( $10,000 USD )
+Seat 5: Player5 ( $19,485 USD )
+Seat 3: Player3 ( $10,000 USD )
+Seat 1: Player1 ( $10,150 USD )
+Player5 posts small blind [$50 USD].
+Player1 posts big blind [$100 USD].
+Player3 posts big blind + dead [$150].
+** Dealing down cards **
+Dealt to Player4 [  Ad Kh 6s 6d ]
+Player2 folds
+Player3 raises [$250 USD]
+Player4 calls [$350 USD]
+Player5 calls [$300 USD]
+Player1 calls [$250 USD]
+** Dealing Flop ** [ 3h, 4s, Td ]
+Player5 checks
+Player1 checks
+Player3 bets [$1,242.70 USD]
+Player4 folds
+Player5 calls [$1,242.70 USD]
+Player1 folds
+** Dealing Turn ** [ 9h ]
+Player5 checks
+Player3 will be using their time bank for this hand.
+Player3 checks
+** Dealing River ** [ 5c ]
+Player5 bets [$2,947.80 USD]
+Player3 folds
+Player5 does not show cards.
+Player5 wins $6,878.20 USD

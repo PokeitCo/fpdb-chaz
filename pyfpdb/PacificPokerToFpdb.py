@@ -606,6 +606,23 @@ class PacificPoker(HandHistoryConverter):
         for m in self.re_CollectPot.finditer(hand.handText):
             #print "DEBUG: hand.addCollectPot(player=", m.group('PNAME'), ", pot=", m.group('POT'), ")"
             hand.addCollectPot(player=m.group('PNAME'),pot=self.clearMoneyString(m.group('POT')))
+        if self._isWalkWithoutUncalled(hand):
+            hand.setUncalledBets(False)
+
+    def _isWalkWithoutUncalled(self, hand):
+        """Everybody folded to the big blind, who collected the antes and twice the small blind"""
+        # Hands before newFormat count an uncalled bet as collected, but that date is a guess.
+        # In a walk the amount itself says which it is.
+        if not hand.uncalledbets or len(hand.collectees) != 1:
+            return False
+        for street, acts in hand.actions.items():
+            if street != 'BLINDSANTES' and [a for a in acts if a[1] != 'folds']:
+                return False
+        blinds = sorted(hand.pot.committed.values())
+        if len(blinds) < 2 or hand.pot.committed[hand.collectees.keys()[0]] != blinds[-1]:
+            return False
+        called = sum(blinds) - (blinds[-1] - blinds[-2])
+        return sum(hand.collectees.values()) == called + sum(hand.pot.common.values()) + hand.pot.stp
 
     def readShownCards(self,hand):
         for m in self.re_ShownCards.finditer(hand.handText):
