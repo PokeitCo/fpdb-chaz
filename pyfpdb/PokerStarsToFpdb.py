@@ -26,6 +26,7 @@ _ = L10n.get_translation()
 import sys
 from HandHistoryConverter import *
 from decimal_wrapper import Decimal
+import BodogHistory
 import ForumText
 import GeneratedIds
 import PokerStarsPlain
@@ -186,7 +187,7 @@ class PokerStars(HandHistoryConverter):
           (Seat\s\#(?P<BUTTON>\d+)\sis\sthe\sbutton)?""",
           re.MULTILINE|re.VERBOSE)
 
-    re_Identify     = re.compile(u'((PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Snai|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker|TigerGaming|SportsBetting)(\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#\d+:|' + PokerStarsSkins.IDENTIFY + u'|' + PokerStarsTranslate.IDENTIFY + u'|' + ForumText.IDENTIFY + u')')
+    re_Identify     = re.compile(u'((PokerStars|POKERSTARS|Hive\sPoker|Full\sTilt|PokerMaster|Run\sIt\sOnce\sPoker|BetOnline|PokerBros|PokerBROS|SupremaPoker|MPLPoker|Sisal|Snai|Chico|Betfair|RedDragon|IgnitionCasino|SwCPoker|TigerGaming|SportsBetting)(\sGame|\sHand|\sHome\sGame|\sHome\sGame\sHand|Game|\s(Zoom|Rush)\sHand|\sGAME)\s\#\d+:|' + PokerStarsSkins.IDENTIFY + u'|' + PokerStarsTranslate.IDENTIFY + u'|' + ForumText.IDENTIFY + u'|' + BodogHistory.IDENTIFY + u')')
     re_SplitHands   = re.compile('(?:\s?\n){2,}|\n(?=BetRivers\sPoker\sHand\s\#)')
     re_TailSplitHands   = re.compile('(\n\n\n+)')
     re_Button       = re.compile('Seat #(?P<BUTTON>\d+) is the button', re.MULTILINE)
@@ -316,6 +317,11 @@ class PokerStars(HandHistoryConverter):
             handText = PokerStarsPlain.toStars(handText)
         except PokerStarsPlain.NotUnderstood, e:
             log.error(_("PokerStarsToFpdb.processHand: plain layout: %s") % e)
+            raise FpdbParseError
+        try:
+            handText = BodogHistory.toStars(handText)
+        except BodogHistory.NotUnderstood, e:
+            log.error(_("PokerStarsToFpdb.processHand: Bodog history: %s") % e)
             raise FpdbParseError
         return HandHistoryConverter.processHand(self, self.nameFusion(self.toldOnce(PokerStarsSkins.toStars(handText))))
 
