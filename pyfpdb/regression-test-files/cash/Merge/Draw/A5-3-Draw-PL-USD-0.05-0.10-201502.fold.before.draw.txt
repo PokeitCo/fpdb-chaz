@@ -1,0 +1,28 @@
+<description type="A-5 Lowball" stakes="Pot Limit ($0.05/$0.10)" version="2.1" />
+
+<game id="80000001-159" starttime="20150222154520" numholecards="5" gametype="63" stakes="Pot Limit ($0.05/$0.10)" seats="6" realmoney="true" data="20150222|TableName|80000001|80000001-159|false" version="2.1" >
+    <players dealer="5" >
+        <player seat="0" nickname="Player0" balance="1.00" dealtin="false" />
+        <player seat="2" nickname="Player2" balance="3.28" dealtin="true" />
+        <player seat="3" nickname="Player3" balance="4.00" dealtin="true" />
+        <player seat="4" nickname="Player4" balance="7.85" dealtin="true" />
+        <player seat="5" nickname="Player5" balance="12.71" dealtin="true" />
+    </players>
+    <round id="BLINDS" sequence="1" >
+        <event sequence="1" type="SMALL_BLIND" timestamp="1424637921000" player="2" amount="0.05" />
+        <event sequence="2" type="BIG_BLIND" timestamp="1424637923000" player="3" amount="0.10" />
+    </round>
+    <round id="PRE_FIRST_DRAW" sequence="2" >
+        <event sequence="3" type="CALL" timestamp="1424637928000" player="4" amount="0.10" />
+        <event sequence="4" type="RAISE" timestamp="1424637931000" player="5" amount="0.30" />
+        <event sequence="5" type="FOLD" timestamp="1424637933000" player="2" />
+        <event sequence="6" type="FOLD" timestamp="1424637933000" player="3" />
+        <event sequence="7" type="FOLD" timestamp="1424637935000" player="4" />
+    </round>
+    <round id="END_OF_FOLDED_GAME" sequence="3" >
+        <event sequence="8" type="MUCK" timestamp="1424637935000" player="5" />
+        <winner amount="0.35" uncalled="false" potnumber="1" player="5" pottype="n" />
+        <winner amount="0.20" uncalled="true" potnumber="2" player="5" pottype="n" />
+    </round>
+    <round id="END_OF_GAME" sequence="4" >
+    </round>
