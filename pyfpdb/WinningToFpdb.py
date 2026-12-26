@@ -1178,7 +1178,14 @@ class Winning(HandHistoryConverter):
             self._readShownCards2(hand)
     
     def _readShownCards1(self,hand):
-        for m in self.re_ShownCards1.finditer(hand.handText):
+        seated = set(p[1] for p in hand.players)
+        shows = [(m, m.group('PNAME') in seated) for m in self.re_ShownCards1.finditer(hand.handText)]
+        seated_cards = [m.group('CARDS') for (m, sits) in shows if sits]
+        for (m, sits) in shows:
+            if (not sits and m.group('CARDS') in seated_cards
+                    and hand.handText.startswith(' Bets: 0. Collects: 0.', m.end())):
+                # the player who had the seat before, told again with the new player's cards
+                continue
             if m.group('CARDS') is not None:
                 cards = m.group('CARDS')
                 cards = [c.replace("10", "T") for c in cards.split(' ')] # needs to be a list, not a set--stud needs the order
