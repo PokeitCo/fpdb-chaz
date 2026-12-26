@@ -1,0 +1,59 @@
+Ignition Hand #4870000003 TBL#36000001 OMAHA H/L Pot Limit - 2026-03-09 23:56:00
+Seat 1: Dealer [ME] ($495 in chips)
+Seat 3: Big Blind ($155 in chips)
+Dealer [ME] : Set dealer [1]
+Dealer [ME] : Small Blind $2.50
+Big Blind : Big blind $5
+*** HOLE CARDS ***
+Dealer [ME] : Card dealt to a spot [9d 2c Qd 4c]
+Big Blind : Card dealt to a spot [Ts 6s Qc 6c]
+Dealer [ME] : Raises $12.50 to $15
+Big Blind : Folds (timeout)
+Big Blind : Seat sit out
+Dealer [ME] : Return uncalled portion of bet $10
+Dealer [ME] : Does not show [9d 2c Qd 4c] (High Card)
+Dealer [ME] : Hand result $10
+Big Blind : Seat stand
+Big Blind : Table leave user
+Table enter user
+Seat sit down
+Table deposit $150
+Seat stand
+Table leave user
+Table enter user
+Seat sit down
+Table deposit $150
+*** SUMMARY ***
+Total Pot($10)
+Seat+1: Dealer HI $10 [Does not show]
+Seat+3: Big Blind Folded before the FLOP
+
+
+Ignition Hand #4870000004 TBL#36000001 OMAHA H/L Pot Limit - 2026-03-10 00:38:24
+Seat 1: Dealer [ME] ($500 in chips)
+Seat 4: Big Blind ($150 in chips)
+Dealer [ME] : Set dealer [1]
+Dealer [ME] : Small Blind $2.50
+Big Blind : Big blind $5
+*** HOLE CARDS ***
+Dealer [ME] : Card dealt to a spot [4c 2c Kh Ac]
+Big Blind : Card dealt to a spot [3c 5d 9d 5s]
+Dealer [ME] : Raises $12.50 to $15
+Big Blind : Calls $10
+*** FLOP *** [7d Ad Td]
+Big Blind : Bets $29
+Dealer [ME] : Calls $29
+*** TURN *** [7d Ad Td] [2h]
+Big Blind : Checks
+Dealer [ME] : Checks
+*** RIVER *** [7d Ad Td 2h] [Kd]
+Big Blind : Bets $43.50
+Dealer [ME] : Calls $43.50
+Big Blind : Showdown [5d 9d Ad Td Kd 3c 5d 7d Ad 2h] (Flush)
+Dealer [ME] : Mucks [4c 2c Kh Ac] (Two pair)
+Big Blind : Hand result $174
+*** SUMMARY ***
+Total Pot($175)
+Board [7d Ad Td 2h Kd]
+Seat+1: Dealer  [Mucked] [4c 2c Kh]
+Seat+4: Big Blind HI $87  with Flush [3c 5d 9d 5s-5d 9d Ad Td Kd] LO $87 [3c 5d 9d 5s-3c 5d 7d Ad 2h]
