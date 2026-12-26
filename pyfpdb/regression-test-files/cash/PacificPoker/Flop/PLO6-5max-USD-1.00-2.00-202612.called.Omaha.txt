@@ -1,0 +1,31 @@
+#Game No : 798625610
+***** 888poker Hand History for Game 798625610 *****
+$1/$2 Blinds Pot Limit Omaha - *** 
+Table Clovis 5 Max (Real Money)
+Seat 6 is the button
+Total number of players : 2
+Seat 2: Player1 ( $363.40 )
+Seat 6: Player2 ( $218 )
+Player2 posts small blind [$1]
+Player1 posts big blind [$2]
+** Dealing down cards **
+Dealt to Player1 [ Qd, Jc, 9c, 9s, 8s, 7c ]
+Player2 raises [$5]
+Player1 raises [$16]
+Player2 calls [$12]
+** First runout **
+** Dealing flop ** [ 9h, 3s, 3d ]
+Player1 bets [$11.88]
+Player2 raises [$32.13]
+Player1 calls [$20.25]
+** Dealing turn ** [ 4c ]
+Player1 checks
+Player2 bets [$33.09]
+Player1 raises [$82.72]
+Player2 raises [$134.78]
+Player1 calls [$85.15]
+** Dealing river ** [ 6h ]
+** Summary **
+Player1 shows [ Qd, Jc, 9c, 9s, 8s, 7c ]
+Player2 shows [ Ah, Kd, Qh, Ts, 5h, 4h ]
+First runout Player1 collected [ $435 ]

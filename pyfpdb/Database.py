@@ -885,7 +885,7 @@ class Database:
     # time it connects, so a new site needs no change to each database by hand.
     newSites = ((31, 'Phenom', 'PH'), (32, 'RedDragon', 'RD'), (33, 'CoinPoker', 'CP'),
                 (34, 'ClubGG', 'CG'), (35, 'PPPoker', 'P3'), (36, 'Pokerrr2', 'PR'), (37, 'EvenBet', 'EB'),
-                (38, 'BetRivers', 'BR'), (39, 'Forum', 'FM'))
+                (38, 'BetRivers', 'BR'), (39, 'Forum', 'FM'), (40, 'Betclic', 'BC'))
 
     def get_sites(self):
         self.cursor.execute("SELECT name,id FROM Sites")

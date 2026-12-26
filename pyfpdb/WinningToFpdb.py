@@ -262,7 +262,7 @@ class Winning(HandHistoryConverter):
     re_buyin        = re.compile("%(CUR)s(?P<BUYIN>[,.0-9]+)" %  substitutions, re.MULTILINE)
     re_Step         = re.compile("\sStep\s(?P<STEPNO>\d+)")
 
-    re_Identify     = re.compile(u'Game\sID:\s\d+|(?<!Unibet\s)Hand\s\#\d+\s\-\s')
+    re_Identify     = re.compile(u'Game\sID:\s\d+(?![0-9A-Z])|(?<!Unibet\s)Hand\s\#\d+\s\-\s')
     re_Identify_Old = re.compile(u'Game\sID:\s\d+')
     # Copied hands can have blank lines inside: a new hand starts at its header
     re_SplitHands   = re.compile('\n\s*\n(?=\s*(?:Game started at: |(?:Game )?Hand #\d+ - |\Z))')

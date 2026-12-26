@@ -1,0 +1,98 @@
+*** HEADER ***
+Site: Betclic.fr
+Game Mode: Cash Game
+Game Type: NL Texas Hold'em
+Game Name: NLHE 1/2 6 max Deep
+Game ID: 01KBYVQ7WJWRPQKQBF0CAH6H1H
+Hand ID: 01KBZB3GQ6Q4DGZDYG5AQYD9AZ
+Date & Time: 2025-12-08 16:00:53 (UTC)
+Table ID: 01KBYVQ7WJFQGBEXWKQG27YA3W
+Blinds: €1.00/€2.00
+Total Pot: €136.36
+Rake: €4.00
+*** PLAYERS ***
+Seat 1: Player1 (€202.76)
+Seat 2: Player2 (€200.00)
+Seat 3: Player3 (€37.00) [BTN]
+Seat 4: Player4 (€300.20) [SB]
+Seat 5: Player5 (€200.00) [BB Hero]
+*** HOLE CARDS ***
+Player2: [7s Kc]
+Player5: [As Js]
+*** PRE-FLOP ***
+16:00:53 - Player2: Posts SB €1.00
+16:00:53 - Player4: Posts SB €1.00
+16:00:53 - Player5: Posts BB €2.00
+16:00:53 - Player2: Posts BB €2.00
+16:00:54 - Player4: Reconnected
+16:00:57 - Player1: Calls €2.00
+16:01:00 - Player2: Raises to €5.00
+16:01:02 - Player3: Folds
+16:01:02 - Player4: Folds
+16:01:11 - Player5: Calls €3.00
+16:01:13 - Player1: Calls €3.00
+*** FLOP *** [Qd Qh Ks]
+16:01:15 - Player5: Checks
+16:01:18 - Player1: Checks
+16:01:24 - Player2: Bets €5.61
+16:01:33 - Player5: Raises to €19.91
+16:01:33 - Player1: Folds
+16:01:52 - Player2: Calls €14.30
+*** TURN *** [Qd Qh Ks 5s]
+16:02:05 - Player5: Bets €39.77
+16:02:08 - Player2: Calls €39.77
+*** RIVER *** [Qd Qh Ks 5s Ah]
+16:02:25 - Player5: Checks
+16:02:27 - Player2: Checks
+*** SHOWDOWN ***
+Player5 shows [As Js] (Two Pair) [As Ah Qh Qd Ks]
+Player2 shows [7s Kc] (Two Pair) [Ks Kc Qh Qd Ah]
+*** SUMMARY ***
+Player5 wins main pot of €132.36
+
+------------
+
+*** HEADER ***
+Site: Betclic.fr
+Game Mode: Cash Game
+Game Type: NL Texas Hold'em
+Game Name: NLHE 1/2 6 max Deep
+Game ID: 01KB0G5Q76Y8Z7C9KD5W93BWX1
+Hand ID: 01KB0P6WC8B5JW7S3CTWAESTAV
+Date & Time: 2025-11-26 18:18:31 (UTC)
+Table ID: 01KB0G5Q76N2TR9Q3QNFHD92R9
+Blinds: €1.00/€2.00
+Total Pot: €370.44
+Rake: €4.00
+*** PLAYERS ***
+Seat 1: Player1 (€206.87) [BTN]
+Seat 2: Player2 (€216.31) [SB]
+Seat 3: Player3 (€373.28) [BB Hero]
+Seat 4: Player4 (€176.72)
+Seat 5: Player5 (€214.52)
+Seat 6: Player6 (€443.21)
+*** HOLE CARDS ***
+Player3: [Ad Kh]
+Player4: [Tc Qh]
+*** PRE-FLOP ***
+18:18:31 - Player2: Posts SB €1.00
+18:18:31 - Player3: Posts BB €2.00
+18:18:39 - Player4: Calls €2.00
+18:18:39 - Player5: Folds
+18:18:47 - Player6: Raises to €8.00
+18:18:51 - Player1: Calls €8.00
+18:18:52 - Player2: Folds
+18:18:59 - Player3: Raises to €40.00
+18:19:03 - Player4: Calls €38.00
+18:19:07 - Player6: Folds
+18:19:09 - Player1: Folds
+*** FLOP *** [Qs Jc 2c]
+18:19:19 - Player3: Bets €333.28 and is all-in
+18:19:19 - Player4: Calls €136.72 and is all-in
+*** TURN *** [Qs Jc 2c Td]
+*** RIVER *** [Qs Jc 2c Td Ts]
+*** SHOWDOWN ***
+Player3 shows [Ad Kh] (Straight) [Ad Kh Qs Jc Td]
+Player4 shows [Tc Qh] (Full House) [Qs Qh Ts Td Tc]
+*** SUMMARY ***
+Player4 wins main pot of €366.44

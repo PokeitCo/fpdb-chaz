@@ -1,0 +1,130 @@
+*** HEADER ***
+Site: Betclic.fr
+Game Mode: Spin
+Game Type: NL Texas Hold'em
+Game Name: Spin & Rush 100€
+Game ID: 01KF4G9CY0YDQV84PG0RM33B6H
+Prize pool: 200.00€
+Multiplier: x2
+Buy In: 100.00€
+Hand ID: 01KF4GG73MH6M7VBTK0T3Y7B1Z
+Date & Time: 2026-01-16 22:58:30 (UTC)
+Table ID: 01KF4G9CYR9CBQPNZPMH37KBFR
+Blinds: 30/60
+Total Pot: 960
+Rake: 0
+*** PLAYERS ***
+Seat 1: Player1 (260) [BB]
+Seat 2: Player2 (350) [BTN]
+Seat 3: Player3 (890) [SB Hero]
+*** HOLE CARDS ***
+Player1: [6h Ah]
+Player2: [Tc 8c]
+Player3: [9h 9s]
+*** PRE-FLOP ***
+22:58:30 - Player3: Posts SB 30
+22:58:30 - Player1: Posts BB 60
+22:58:35 - Player2: Raises to 350 and is all-in
+22:58:37 - Player3: Raises to 890 and is all-in
+22:58:39 - Player1: Calls 200 and is all-in
+*** FLOP *** [Ks 5d 6d]
+*** TURN *** [Ks 5d 6d 9d]
+*** RIVER *** [Ks 5d 6d 9d 2d]
+*** SHOWDOWN ***
+Player3 shows [9h 9s] (Three of a Kind) [9s 9h 9d Ks 6d]
+Player2 shows [Tc 8c] (High Card) [Ks Tc 9d 8c 6d]
+Player1 shows [6h Ah] (Pair) [6h 6d Ah Ks 9d]
+*** SUMMARY ***
+Player3 wins main pot of 780
+Player3 wins 1st side pot of 180
+Player3 finished 1st and wins 200.00 EUR
+Player1 finished 3rd
+Player2 finished 2nd
+
+------------
+
+*** HEADER ***
+Site: Betclic.fr
+Game Mode: Spin
+Game Type: NL Texas Hold'em
+Game Name: Spin & Rush 200€
+Game ID: 01KF4GHTHZ42E7SGC26WSYYNX8
+Prize pool: 600.00€
+Multiplier: x3
+Buy In: 200.00€
+Hand ID: 01KF4GXTZHMPT4XGRJ715N4PDQ
+Date & Time: 2026-01-16 23:05:56 (UTC)
+Table ID: 01KF4GHTJDB86Y4355NAYGMNJ5
+Blinds: 40/80
+Total Pot: 1176
+Rake: 0
+*** PLAYERS ***
+Seat 1: Player1 (588) [BTN SB]
+Seat 3: Player2 (912) [BB Hero]
+*** HOLE CARDS ***
+Player1: [7h 9h]
+Player2: [Ad Jh]
+*** PRE-FLOP ***
+23:05:56 - Player1: Posts SB 40
+23:05:56 - Player2: Posts BB 80
+23:05:59 - Player1: Raises to 588 and is all-in
+23:06:01 - Player2: Calls 508
+*** FLOP *** [5c 5d 9c]
+*** TURN *** [5c 5d 9c 7s]
+*** RIVER *** [5c 5d 9c 7s Jc]
+*** SHOWDOWN ***
+Player2 shows [Ad Jh] (Two Pair) [Jh Jc 5d 5c Ad]
+Player1 shows [7h 9h] (Two Pair) [9h 9c 7s 7h Jc]
+*** SUMMARY ***
+Player2 wins main pot of 1176
+Player2 finished 1st and wins 600.00 EUR
+Player1 finished 2nd
+
+------------
+
+*** HEADER ***
+Site: Betclic.fr
+Game Mode: Spin
+Game Type: NL Texas Hold'em
+Game Name: Spin & Rush 20€
+Game ID: 01KBDGS07G1MZAD4YTBA73TAKK
+Prize pool: 80.00€
+Multiplier: x4
+Buy In: 20.00€
+Hand ID: 01KBDGX75NHDKNKDYPHP0BZX2T
+Date & Time: 2025-12-01 17:55:59 (UTC)
+Table ID: 01KBDGS0874SX5WS6AKMB8SW7M
+Blinds: 15/30
+Total Pot: 1020
+Rake: 0
+*** PLAYERS ***
+Seat 1: Player1 (360) [BTN]
+Seat 2: Player2 (630) [SB]
+Seat 3: Player3 (510) [BB Hero]
+*** HOLE CARDS ***
+Player2: [3d 8h]
+Player3: [Qs 6s]
+*** PRE-FLOP ***
+17:55:59 - Player2: Posts SB 15
+17:55:59 - Player3: Posts BB 30
+17:56:05 - Player1: Folds
+17:56:08 - Player2: Calls 15
+17:56:11 - Player3: Checks
+*** FLOP *** [Tc Qd 9s]
+17:56:17 - Player2: Checks
+17:56:20 - Player3: Bets 45
+17:56:21 - Player2: Calls 45
+*** TURN *** [Tc Qd 9s 4s]
+17:56:33 - Player2: Bets 30
+17:56:37 - Player3: Raises to 90
+17:56:39 - Player2: Calls 60
+*** RIVER *** [Tc Qd 9s 4s 8s]
+17:56:51 - Player2: Checks
+17:56:58 - Player3: Bets 60
+17:57:09 - Player2: Raises to 465 and is all-in
+17:57:10 - Player3: Calls 285 and is all-in
+*** SHOWDOWN ***
+Player2 shows [3d 8h] (Pair) [8s 8h Qd Tc 9s]
+Player3 shows [Qs 6s] (Flush) [Qs 9s 8s 6s 4s]
+*** SUMMARY ***
+Player3 wins main pot of 1020
