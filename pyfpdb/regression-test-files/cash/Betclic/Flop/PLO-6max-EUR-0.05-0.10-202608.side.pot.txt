@@ -1,0 +1,91 @@
+*** HEADER ***
+Site: Betclic.fr
+Game Mode: Cash Game
+Game Type: PLO Omaha
+Game Name: PLO 0.05/0.1 6 Max
+Game ID: 01KYA3RP1GYVW7X909SPW5CVJV
+Hand ID: 01KYAJHVJRC6PGSXK30BQWG5NR
+Date & Time: 2026-07-24 17:25:15 (UTC)
+Table ID: 01KYA3RP1GMZCH1H7DBTCNDBAM
+Blinds: €0.05/€0.10
+Total Pot: €34.42
+Rake: €1.50
+*** PLAYERS ***
+Seat 1: Player1 (€10.00) [BTN]
+Seat 2: Player2 (€10.00) [SB Hero]
+Seat 3: Player3 (€7.30) [BB]
+Seat 4: Player4 (€16.96)
+Seat 5: Player5 (€17.30)
+Seat 6: Player6 (€12.16)
+*** HOLE CARDS ***
+Player2: [Kh Ts Ks 3d]
+Player4: [Jh Kc 3h 6d]
+Player6: [Ah Js 7c As]
+*** PRE-FLOP ***
+17:25:15 - Player2: Posts SB €0.05
+17:25:15 - Player3: Posts BB €0.10
+17:25:27 - Player4: Raises to €0.35
+17:25:37 - Player5: Folds
+17:25:39 - Player6: Calls €0.35
+17:25:46 - Player1: Folds
+17:25:56 - Player2: Raises to €1.50
+17:26:07 - Player3: Folds
+17:26:08 - Player4: Calls €1.15
+17:26:10 - Player6: Calls €1.15
+*** FLOP *** [2c 3c Td]
+17:26:25 - Player2: Bets €3.03
+17:26:27 - Player4: Calls €3.03
+17:26:30 - Player6: Raises to €10.66 and is all-in
+17:26:33 - Player2: Calls €5.47 and is all-in
+17:26:34 - Player4: Calls €7.63
+*** TURN *** [2c 3c Td Qs]
+*** RIVER *** [2c 3c Td Qs 2d]
+*** SHOWDOWN ***
+Player4 shows [Jh Kc 3h 6d] (Two Pair) [3h 3c 2d 2c Kc]
+Player6 shows [Ah Js 7c As] (Two Pair) [As Ah 2d 2c Qs]
+Player2 shows [Kh Ts Ks 3d] (Two Pair) [Ks Kh 2d 2c Qs]
+*** SUMMARY ***
+Player6 wins main pot of €28.60
+Player6 wins 1st side pot of €4.32
+
+------------
+
+*** HEADER ***
+Site: Betclic.fr
+Game Mode: Cash Game
+Game Type: PLO Omaha
+Game Name: PLO 0.05/0.1 6 Max
+Game ID: 01KZYNJT496XT6H6HJT9HHYSHK
+Hand ID: 01KZYTQD2GKT9SM2Q6PRTR5HKZ
+Date & Time: 2026-08-14 00:28:36 (UTC)
+Table ID: 01KZYNJT493EB600J97BYG0A81
+Blinds: €0.05/€0.10
+Total Pot: €18.82
+Rake: €1.00
+*** PLAYERS ***
+Seat 1: Player1 (€42.60) [BTN Hero]
+Seat 3: Player2 (€9.36) [SB]
+Seat 4: Player3 (€18.90) [BB]
+*** HOLE CARDS ***
+Player1: [Jd Kc Qc Th]
+Player2: [As 5d Ac 6s]
+*** PRE-FLOP ***
+00:28:36 - Player2: Posts SB €0.05
+00:28:36 - Player3: Posts BB €0.10
+00:28:40 - Player1: Raises to €0.35
+00:29:00 - Player2: Raises to €1.15
+00:29:05 - Player3: Folds
+00:29:07 - Player1: Calls €0.80
+*** FLOP *** [9c 5h Ah]
+00:29:15 - Player2: Bets €0.79
+00:29:21 - Player1: Calls €0.79
+*** TURN *** [9c 5h Ah Tc]
+00:29:28 - Player2: Bets €2.62
+00:29:44 - Player1: Raises to €11.84
+00:29:46 - Player2: Calls €4.80 and is all-in
+*** RIVER *** [9c 5h Ah Tc 3s]
+*** SHOWDOWN ***
+Player2 shows [As 5d Ac 6s] (Three of a Kind) [As Ah Ac Tc 9c]
+Player1 shows [Jd Kc Qc Th] (Pair) [Th Tc Ah Kc 9c]
+*** SUMMARY ***
+Player2 wins main pot of €17.82

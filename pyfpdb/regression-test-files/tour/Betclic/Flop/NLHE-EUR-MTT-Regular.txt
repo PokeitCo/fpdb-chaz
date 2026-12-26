@@ -1,0 +1,127 @@
+*** HEADER ***
+Site: Betclic.fr
+Game Mode: Tournament
+Game Type: NL Texas Hold'em
+Tournament Type: REGULAR
+Game Name: Classic
+Game ID: 01KVEJTS003DMJS3KTHACBMKV1
+Buy In: 3.00€
+Hand ID: 01KVGFNR44DBF9FYZ63QGWJZ6P
+Date & Time: 2026-06-19 17:43:18 (UTC)
+Table ID: 01KVG7CNGKB0AT1NQ2MP5CKNWS
+Ante: 600
+Blinds: 3000/6000
+Total Pot: 201816
+Rake: 0
+*** PLAYERS ***
+Seat 1: Player1 (51776)
+Seat 2: Player2 (181303)
+Seat 3: Player3 (92938) [Hero]
+Seat 5: Player4 (72620) [BTN]
+Seat 7: Player5 (112537) [SB]
+Seat 8: Player6 (203444) [BB]
+*** HOLE CARDS ***
+Player1: [5c As]
+Player3: [8d Kh]
+Player4: [8h 8c]
+Player6: [Ts Td]
+*** PRE-FLOP ***
+17:43:18 - Player1: Posts Ante 600
+17:43:18 - Player2: Posts Ante 600
+17:43:18 - Player3: Posts Ante 600
+17:43:18 - Player4: Posts Ante 600
+17:43:18 - Player5: Posts Ante 600
+17:43:18 - Player6: Posts Ante 600
+17:43:18 - Player5: Posts SB 3000
+17:43:18 - Player6: Posts BB 6000
+17:43:22 - Player1: Raises to 51176 and is all-in
+17:43:22 - Player2: Folds
+17:43:24 - Player3: Folds
+17:43:29 - Player4: Raises to 72020 and is all-in
+17:43:31 - Player5: Folds
+17:43:32 - Player6: Calls 66020
+*** FLOP *** [9c Qh Kd]
+*** TURN *** [9c Qh Kd Ac]
+*** RIVER *** [9c Qh Kd Ac Qc]
+*** SHOWDOWN ***
+Player6 shows [Ts Td] (Two Pair) [Qh Qc Ts Td Ac]
+Player4 shows [8h 8c] (Two Pair) [Qh Qc 8h 8c Ac]
+Player1 shows [5c As] (Two Pair) [As Ac Qh Qc Kd]
+*** SUMMARY ***
+Player1 wins main pot of 160128
+Player6 wins 1st side pot of 41688
+Player4 finished 13th and wins 6.29 EUR
+
+------------
+
+*** HEADER ***
+Site: Betclic.fr
+Game Mode: Tournament
+Game Type: NL Texas Hold'em
+Tournament Type: REGULAR
+Game Name: Classic
+Game ID: 01KVEJTS003DMJS3KTHACBMKV1
+Buy In: 3.00€
+Hand ID: 01KVGB9PQ83ZHE2SYR8JW5Y74R
+Date & Time: 2026-06-19 16:26:49 (UTC)
+Table ID: 01KVG886C2J6RCHW8XR1XNYDQF
+Ante: 80
+Blinds: 400/800
+Total Pot: 44729
+Rake: 0
+*** PLAYERS ***
+Seat 1: Player1 (47604)
+Seat 2: Player2 (55762) [Hero]
+Seat 3: Player3 (11473)
+Seat 4: Player4 (67767) [BTN]
+Seat 5: Player5 (46086) [SB]
+Seat 6: Player6 (17960) [BB]
+Seat 7: Player7 (37282)
+Seat 8: Player8 (20000)
+*** HOLE CARDS ***
+Player2: [5d Ks]
+Player5: [Tc 7c]
+Player7: [Ac Kc]
+Player8: [Qh 9c]
+*** PRE-FLOP ***
+16:26:49 - Player1: Posts Ante 80
+16:26:49 - Player2: Posts Ante 80
+16:26:49 - Player3: Posts Ante 80
+16:26:49 - Player4: Posts Ante 80
+16:26:49 - Player5: Posts Ante 80
+16:26:49 - Player6: Posts Ante 80
+16:26:49 - Player7: Posts Ante 80
+16:26:49 - Player8: Posts Ante 80
+16:26:49 - Player5: Posts SB 400
+16:26:49 - Player6: Posts BB 800
+16:26:52 - Player7: Raises to 1600
+16:26:54 - Player8: Calls 1600
+16:26:59 - Player1: Folds
+16:27:02 - Player2: Folds
+16:27:06 - Player3: Folds
+16:27:06 - Player4: Folds
+16:27:08 - Player5: Calls 1200
+16:27:11 - Player6: Calls 800
+*** FLOP *** [5c Jc Qd]
+16:27:15 - Player5: Checks
+16:27:20 - Player6: Checks
+16:27:24 - Player7: Bets 2463
+16:27:25 - Player8: Calls 2463
+16:27:26 - Player5: Calls 2463
+16:27:40 - Player6: Folds
+*** TURN *** [5c Jc Qd 4d]
+16:27:42 - Player5: Checks
+16:27:49 - Player7: Bets 5050
+16:27:51 - Player8: Raises to 10100
+16:27:55 - Player5: Calls 10100
+16:27:57 - Player7: Calls 5050
+*** RIVER *** [5c Jc Qd 4d 6h]
+16:28:03 - Player5: Checks
+16:28:06 - Player7: Checks
+16:28:07 - Player8: Checks
+*** SHOWDOWN ***
+Player5 shows [Tc 7c] (High Card) [Qd Jc Tc 7c 6h]
+Player7 shows [Ac Kc] (High Card) [Ac Kc Qd Jc 6h]
+Player8 shows [Qh 9c] (Pair) [Qh Qd Jc 9c 6h]
+*** SUMMARY ***
+Player8 wins main pot of 44729
