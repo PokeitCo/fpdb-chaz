@@ -210,6 +210,7 @@ class PokerTracker(HandHistoryConverter):
     re_Currency        = re.compile(r"\s\-\s(?P<CURRENCY>%(CUR)s)[%(NUM)s]+\s(Max|Min)" %  substitutions)
     re_Max             = re.compile(r"(\s(?P<MAX>(HU|\d+\sSeat))\s)")
     re_Rake         = re.compile(r'^Total pot .+? Rake \D{0,3}(?P<RAKE>[\d.,]+)\s*$', re.MULTILINE)
+    re_Returned        = re.compile(r"^%(PLYR)s returned (\- )?%(CUR)s[%(NUM)s]+\s*$" %  substitutions, re.MULTILINE)
     re_FastFold        = re.compile(r"^%(PLYR)s\sQuick\sFolded" %  substitutions, re.MULTILINE)
 
     def compilePlayerRegexs(self,  hand):
@@ -337,7 +338,8 @@ class PokerTracker(HandHistoryConverter):
         info.update(m2.groupdict())
         
         if self.sitename != 'Everest' and info.get('UNCALLED') is None and not self.uncalledReturned(info):
-            hand.setUncalledBets(True)
+            # Microgaming writes "returned" for an uncalled bet that isn't in the wins
+            hand.setUncalledBets(self.sitename != 'Microgaming' or not self.re_Returned.search(hand.handText))
         self.uncalledByDate = (self.sitename == 'iPoker' and not hand.uncalledbets
                                and info.get('UNCALLED') is None and info.get('VERSION') is None)
 
