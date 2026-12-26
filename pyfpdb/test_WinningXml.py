@@ -5,6 +5,7 @@
 
 import codecs
 import os
+import re
 import tempfile
 from decimal import Decimal
 
@@ -107,3 +108,32 @@ def test_what_is_not_understood_is_not_read():
 def test_a_hand_that_is_cut_off():
     with pytest.raises(FpdbParseError):
         read(split()[0].split('<summary>')[0])
+
+
+def test_a_table_without_a_jackpot():
+    text = split()[1]
+    assert ' bbj="0.00"' in text
+    hand = read(text.replace(' bbj="0.00"', ''))
+    assert (hand.totalpot, hand.rake, hand.collectees) == (Decimal('1.25'), Decimal('0'), {'Player1': Decimal('1.25')})
+    with pytest.raises(FpdbParseError):          # there was one, so it doesn't add up without it
+        read(split()[0].replace(' bbj="0.10"', ''))
+
+
+def test_what_is_missing_does_not_stop_the_file():
+    for old in (' money="0.25"', ' bet="2.91"', '<summary>', '<lobet>0.25</lobet>', ' rake="0.20" bbj'):
+        text = split()[0]
+        assert old in text
+        new = {'<summary>': '<other>', ' rake="0.20" bbj': ' bbj'}.get(old, '')
+        with pytest.raises(FpdbParseError):
+            read(text.replace(old, new).replace('</summary>', '</other>' if old == '<summary>' else '</summary>'))
+
+
+def test_all_in():
+    text = split()[1]
+    stack = re.search('<seat number="." player="Player1" money="[^"]*"', text).group()
+    text = text.replace(stack, re.sub('money="[^"]*"', 'money="1.25"', stack))
+    text = text.replace('player="Player1" action="Raise" money="1.25"', 'player="Player1" action="AllIn" money="1.25"')
+    raises = [a for a in read(text).actions['PREFLOP'] if a[0] == 'Player1'][0]
+    assert raises[1] == 'raises' and raises[3] == Decimal('1.25') and raises[-1]
+    with pytest.raises(FpdbParseError):          # not all that the player has
+        read(text.replace('player="Player1" money="1.25"', 'player="Player1" money="9.25"'))
