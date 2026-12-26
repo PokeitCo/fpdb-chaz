@@ -82,3 +82,8 @@ def test_newest_hand_on_top(tmpdir):
     tmpdir.join(SPLIT % ('GG20200613-1014', 2)).write('')
     assert first_time(tmpdir, name, many(100)[::-1]) == EASTERN
     assert first_time(tmpdir, name, many(100)) == at(10, 14)
+
+
+def test_any_piece_with_the_first_time_in_its_name(tmpdir):
+    name = 'GGPoker_1234-GG20200613-0914 - PLOBronze5 - 0.5 - 1 - 6max_first20200613121421_1766750000.12_000002.txt'
+    assert first_time(tmpdir, name, blocks()) == at(10, 14)

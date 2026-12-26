@@ -166,7 +166,7 @@ class GGPoker(HandHistoryConverter):
     # ring_, tour_: GG private tables and tournaments
     re_Identify     = re.compile(u'(?<!Coin)Poker\sHand\s\#(?!\d+:[^\n]*(\u20ae|\)\s\d{4}/\d\d/\d\d\s|:\d\d\sGMT))([A-Z]{0,2}?|ring_|tour_)\d+:')
     re_FileName     = re.compile(r'(?:^|[-_])GG(?P<D>\d{8})-(?P<T>\d{4})(?!\d)')
-    re_FilePiece    = re.compile(r'_\d{9,}(?:\.\d+)?_(?P<NO>\d{6})\.\w+$')
+    re_FilePiece    = re.compile(r'(?:_first(?P<FIRST>\d{14}))?_\d{9,}(?:\.\d+)?_(?P<NO>\d{6})\.\w+$')
     re_HeaderTime   = re.compile(u'^\ufeff?\\s?Poker Hand #[^\\n]*?(?P<T>\\d{4}/\\d\\d/\\d\\d \\d\\d?:\\d\\d:\\d\\d)', re.MULTILINE)
     re_SplitHands   = re.compile('(?:\s?\n){2,}')
     re_TailSplitHands   = re.compile('(\n\n\n+)')
@@ -353,18 +353,23 @@ class GGPoker(HandHistoryConverter):
         if not m: return None
         try:
             named = datetime.datetime.strptime(m.group('D') + m.group('T'), "%Y%m%d%H%M")
-            times = [datetime.datetime.strptime(t, "%Y/%m/%d %H:%M:%S") for t in self.re_HeaderTime.findall(text)]
+            # The server cuts long files into numbered pieces, and writes the time of the
+            # first hand of the whole file into their names
+            piece = self.re_FilePiece.search(name)
+            if piece and piece.group('FIRST'):
+                first = datetime.datetime.strptime(piece.group('FIRST'), "%Y%m%d%H%M%S")
+            elif piece and int(piece.group('NO')) != 1:
+                return None
+            else:
+                times = [datetime.datetime.strptime(t, "%Y/%m/%d %H:%M:%S") for t in self.re_HeaderTime.findall(text)]
+                if not times: return None
+                first = min(times)
+                # The newest hand can be on top, so the first hands may be in the piece after this one
+                if piece and times[0] != first:
+                    following = self.in_path[:-len(name)] + name[:piece.start('NO')] + '000002' + name[piece.end('NO'):]
+                    if os.path.exists(following): return None
         except ValueError:
             return None
-        if not times: return None
-        first = min(times)
-        # The server cuts long files into numbered pieces. A file can have the newest hand on top,
-        # so only a piece that surely has the first hand of the session can be used.
-        piece = self.re_FilePiece.search(name)
-        if piece:
-            following = self.in_path[:-len(name)] + name[:piece.start('NO')] + '000002' + name[piece.end('NO'):]
-            if int(piece.group('NO')) != 1 or (times[0] != first and os.path.exists(following)):
-                return None
         gap = (first - named).total_seconds() / 60.0
         # The first hand comes up to a few minutes after the time in the name
         near = int(round(gap / 15.0)) * 15
