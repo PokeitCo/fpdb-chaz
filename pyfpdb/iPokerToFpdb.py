@@ -203,6 +203,8 @@ class iPoker(HandHistoryConverter):
     re_UncalledBets = re.compile('<uncalled_bet_enabled>true<\/uncalled_bet_enabled>')
     re_ClientVersion = re.compile('<client_version>(?P<VERSION>[.\d]+)</client_version>')
     re_FPP = re.compile(r'Pts\s')
+    # 1&lt;span>&amp;nbsp;&lt;/span>042,30: the space of a thousand as the client shows it
+    re_Thousand = re.compile(r'(?<=\d)&lt;span>&amp;nbsp;&lt;/span>(?=\d)')
     
     def compilePlayerRegexs(self, hand):
         pass
@@ -226,7 +228,11 @@ class iPoker(HandHistoryConverter):
                 ["tour", "stud", "fl"],
                 ]
 
+    def processHand(self, handText):
+        return HandHistoryConverter.processHand(self, self.re_Thousand.sub('', handText))
+
     def parseHeader(self, handText, whole_file):
+        whole_file = self.re_Thousand.sub('', whole_file)
         gametype = self.determineGameType(handText)
         if gametype is None:
             gametype = self.determineGameType(whole_file)
