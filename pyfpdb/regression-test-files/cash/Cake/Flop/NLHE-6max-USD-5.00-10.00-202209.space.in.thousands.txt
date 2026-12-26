@@ -1,0 +1,24 @@
+Hand#6743000000000001 - Anytown (6-max) 10000 -- $5/$10 NL Hold'em -- 2022.09.22 - 10:10:10
+Dealer: Seat 8
+Seat 2: Player2 ($883,30 in chips) 
+Seat 3: Player3 ($1 768,91 in chips) 
+Seat 8: Player 8 ($1 038,67 in chips) 
+Seat 10: Player10 ($990 in chips) 
+Player10: posts small blind $5
+Player2: posts big blind $10
+Dealt to Player10 [3d,8s]
+Player3: folds
+Player 8: raises to $25
+Player10: folds
+Player2: calls $15
+*** FLOP *** [4s,8h,2h]
+Player2: checks
+Player 8: checks
+*** TURN *** [3h]
+Player2: bets $20
+Player 8: raises to $77,50
+Player2: folds
+Player 8: returns uncalled bet $57,50
+***SHOW DOWN***
+Player 8: mucks
+Player 8 wins $93 
