@@ -44,7 +44,7 @@ class PacificPoker(HandHistoryConverter):
                             'LS' : u"\$|\xe2\x82\xac|\u20ac|", # legal currency symbols - Euro(cp1252, utf-8)
                            'NUM' : u"\s.,\d\xa0",
                            'CUR' : u"(\$|\xe2\x82\xac|\u20ac|)",
-                         'BRAND' : u"(Cassava|888poker|888|Mr\.Green)([._][a-z]{2})?(\-[a-z]{2})?"  # skins
+                         'BRAND' : u"(Cassava|888poker|888Poker\sNJ|888|Mr\.Green)([._][a-z]{2})?(\-[a-z]{2})?"  # skins
                     }
                     
     # translations from captured groups to fpdb info strings
