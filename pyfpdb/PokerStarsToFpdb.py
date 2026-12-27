@@ -316,17 +316,17 @@ class PokerStars(HandHistoryConverter):
         try:
             handText = PokerStarsTranslate.translate(handText)
         except PokerStarsTranslate.UnknownPhrase, e:
-            log.error(_("PokerStarsToFpdb.processHand: line not translated: '%s'") % e)
+            log.error(_("PokerStarsToFpdb.processHand: line not translated: '%s'") % e.args[0])
             raise FpdbParseError
         try:
             handText = PokerStarsPlain.toStars(handText)
         except PokerStarsPlain.NotUnderstood, e:
-            log.error(_("PokerStarsToFpdb.processHand: plain layout: %s") % e)
+            log.error(_("PokerStarsToFpdb.processHand: plain layout: %s") % e.args[0])
             raise FpdbParseError
         try:
             handText = BodogHistory.toStars(handText)
         except BodogHistory.NotUnderstood, e:
-            log.error(_("PokerStarsToFpdb.processHand: Bodog history: %s") % e)
+            log.error(_("PokerStarsToFpdb.processHand: Bodog history: %s") % e.args[0])
             raise FpdbParseError
         return HandHistoryConverter.processHand(self, self.nameFusion(self.toldOnce(PokerStarsSkins.toStars(handText))))
 

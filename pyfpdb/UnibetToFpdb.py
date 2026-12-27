@@ -116,7 +116,7 @@ class Unibet(HandHistoryConverter):
         try:
             handText = UnibetTranslate.translate(handText)
         except UnibetTranslate.UnknownPhrase, e:
-            log.error(_("UnibetToFpdb.processHand: line not translated: '%s'") % e)
+            log.error(_("UnibetToFpdb.processHand: line not translated: '%s'") % e.args[0])
             raise FpdbParseError
         m = self.re_Account.search(handText)
         self.account = m.group('PNAME') if m else None

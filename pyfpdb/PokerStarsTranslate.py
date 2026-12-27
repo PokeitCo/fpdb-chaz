@@ -90,6 +90,10 @@ LANGUAGES = {
         'allin': r'e está all-in', 'cap': r'e atingiu o cap de {A}',
         'streets': {'CARTAS DA MÃO': 'HOLE CARDS',
                     'CARTAS HOLE'  : 'HOLE CARDS',
+                    '3º STREET'    : '3rd STREET',
+                    '4º STREET'    : '4th STREET',
+                    '5º STREET'    : '5th STREET',
+                    '6º STREET'    : '6th STREET',
                     'SUMÁRIO'      : 'SUMMARY'},
         'actions': [(r'coloca ante {A}',             'posts the ante {1}'),
                     (r'(?:paga o|é) small blind {A}', 'posts small blind {1}'),
@@ -101,6 +105,7 @@ LANGUAGES = {
                     (r'iguala {A}',                  'calls {1}'),
                     (r'aposta {A}',                  'bets {1}'),
                     (r'(?:aumenta|sobe) {A} para {A}', 'raises {1} to {2}'),
+                    (r'Sobe {A}',                    'brings in for {1}'),
                     (r'mostra {C}',                  'shows {1}'),
                     (r'não mostra a mão',            "doesn't show hand"),
                     (r'esconde a mão',               'mucks hand'),
@@ -124,6 +129,7 @@ LANGUAGES = {
         'positions': {'Botão': 'button', 'small blind': 'small blind', 'big blind': 'big blind'},
         'results': [(r'desistiu antes (?:do )?Flop(?: \(não apostou\))?', 'folded before Flop'),
                     (r'desistiu no (Flop|Turn|River)', 'folded on the {1}'),
+                    (r'desistiu no {R}º Street',     'folded on the {1} Street'),
                     (r'recebeu \({A}\)',             'collected ({1})'),
                     (r'escondeu as cartas {C}',      'mucked {1}')],
         'showed': r'mostrou', 'won': r'e ganhou \({A}\) com', 'lost': r'e perdeu com',
@@ -345,7 +351,8 @@ HEADER_WORDS = [(re.compile(regex), english) for (regex, english) in (
 re_Street   = re.compile(r'^\*\*\* (?P<STREET>[^*\[]+?) \*\*\*(?P<REST>.*)$')
 re_Money    = re.compile(r'(?<![\w.,])(\d+(?:[.,]\d+)*)\s?([$€£])(?![\d.])|([$€£])\s(?=\d)')
 re_Position = re.compile(r'^\((?P<POS>[^()\d]+)\)\s*')
-KNOWN_STREETS = ('HOLE CARDS', 'FLOP', 'TURN', 'RIVER', 'SHOW DOWN', 'SUMMARY')
+KNOWN_STREETS = ('HOLE CARDS', 'FLOP', 'TURN', 'RIVER', 'SHOW DOWN', 'SUMMARY',
+                 '3rd STREET', '4th STREET', '5th STREET', '6th STREET')
 
 
 def money(text):
@@ -402,7 +409,7 @@ class Language:
         self.re_Seat   = compiled(r'^%s (?P<SEAT>\d+) ?: (?P<REST>.+)$' % words['seat'])
         self.re_Chips  = compiled(r'^(?P<PNAME>.+) \({A} %s ?(?:, ?[^\d$€£()]*{A}[^()]*)?\)(?: ?(?P<NOTE>.+))?$' % words['chips'])
         self.re_NotIn  = compiled(r'^(?:(?P<SITOUT>%s)|%s)' % (words['sitout'], words['late']))
-        self.re_Table  = compiled(r'^%s (?P<NAME>[^\[].*?) (?P<MAX>\d+)-max (?P<PLAY>\([^)]*\) )?(?:%s)?$'
+        self.re_Table  = compiled(r'^%s (?P<NAME>[^\[].*?) (?P<MAX>\d+)-max(?: (?P<PLAY>\([^)]*\)))?(?: %s)?$'
                                   % (words['table'], words['button']))
         self.re_Total  = compiled(r'^%s:? {A}(?P<POTS> .*?)? \| %s:? {A}(?P<REST>.*)$' % (words['total'], words['rake']))
         self.re_Board  = compiled(r'^(?P<RUN>%s)? ?%s:? {C}$' % ('|'.join(self.runs) or '(?!)', words['board']))
