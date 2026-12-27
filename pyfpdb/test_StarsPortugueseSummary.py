@@ -4,6 +4,7 @@
 """Tournament summaries of PokerStars' Portuguese client."""
 
 import codecs
+import re
 
 import pytest
 
@@ -65,6 +66,15 @@ def test_tickets_of_which_some_are_not_won_yet():
     assert read(playing).winnings['Player1'] == [1470]
     with pytest.raises(FpdbParseError):
         read(playing.replace('ainda em jogo', ''))
+
+
+def test_the_ends_of_all_entries_on_one_line():
+    (rank, end) = (u'Terminou em 2º lugar (eliminado na mão #250000000001).', u'Você terminou o torneio.')
+    text = re.sub(u'(?m)^(Terminou em|Você terminou).*$', u'', TEXT) + u'\n' + rank + end * 3 + u'\n'
+    assert u'You finished in 2th place.\n' in read(text).summaryText
+    assert read(text).ranks == read().ranks
+    with pytest.raises(FpdbParseError):
+        read(text.replace(end * 3, end + u'Você ganhou um carro.'))
 
 
 def test_a_line_that_is_not_known_is_not_guessed():
