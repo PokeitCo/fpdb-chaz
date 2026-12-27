@@ -244,6 +244,10 @@ class Bovada(HandHistoryConverter):
             
         if info['limitType'] == 'fl' and info['bb'] is not None:
             if info['type'] == 'ring':
+                # The file name used to give the bets ('$30-$60' with blinds of $15 and $30). Since 2025 or so it can give the blinds
+                m1 = self.re_PostBB.search(handText)
+                if info['base'] == 'hold' and m1 and Decimal(self.clearMoneyString(m1.group('BB'))) == Decimal(info['bb']):
+                    return info
                 try:
                     info['sb'] = self.Lim_Blinds[info['bb']][0]
                     info['bb'] = self.Lim_Blinds[info['bb']][1]
