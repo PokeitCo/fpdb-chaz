@@ -329,6 +329,8 @@ HEADERS = [
     ('de', r'PokerStars(?P<ZOOM> Zoom)? Hand Nr\. (?P<HID>\d+):'),
     # Until 2015 or so without 'Nr.'
     ('de', r'PokerStars(?P<ZOOM> Zoom)? Hand (?P<HID>\d+):'),
+    # 2013 to 2016
+    ('de', r'PokerStars(?P<ZOOM> Zoom)-Hand #(?P<HID>\d+):'),
 ]
 
 # Any of them, for PokerStars.re_Identify (which needs no group names)

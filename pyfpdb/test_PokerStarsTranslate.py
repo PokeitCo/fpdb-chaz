@@ -40,6 +40,8 @@ HEADERS = (
      "Snai Hand #261560077612: Tournament #4018414245, €1.80+€0.20 EUR Hold'em No Limit - Level II (20/40) [ADM ID: M665F127D6607ECA] - 2026/07/27 11:53:51 UTC [2026/07/27 7:53:51 ET]"),
     ("PokerStars Zoom Hand Nr. 200000020016:  Hold'em No Limit ($0.01/$0.02) - 05.01.2024 4:00:22 MEZ [04.01.2024 22:00:22 ET]",
      "PokerStars Zoom Hand #200000020016: Hold'em No Limit ($0.01/$0.02) - 2024/01/05 4:00:22 CET [2024/01/04 22:00:22 ET]"),
+    ("PokerStars Zoom-Hand #100000000017:  Hold'em No Limit ($0.01/$0.02) - 05.01.2015 4:00:22 MEZ [04.01.2015 22:00:22 ET]",
+     "PokerStars Zoom Hand #100000000017: Hold'em No Limit ($0.01/$0.02) - 2015/01/05 4:00:22 CET [2015/01/04 22:00:22 ET]"),
 )
 
 HAND = """Mão PokerStars #1: Torneio #2, $ 1+$ 0.10 USD Hold'em No Limit - Nível I (10/20) - 2024/03/29 15:33:47 ET
