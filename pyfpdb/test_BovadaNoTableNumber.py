@@ -5,8 +5,11 @@
 
 from decimal import Decimal
 
+import pytest
+
 import BovadaToFpdb
 import Configuration
+from Exceptions import FpdbHandPartial
 
 config = Configuration.Config(file="HUD_config.test.xml")
 config.get_site_id = lambda name: 0
@@ -70,3 +73,17 @@ def test_with_the_number_it_is_the_same_hand():
     one, two = read(HAND), read(HAND.replace(u'TBL#,', u'TBL#3,'))
     assert two.tablename == u'20200501120000 3'
     assert (one.actions, one.players, one.totalpot) == (two.actions, two.players, two.totalpot)
+
+
+def test_the_m_before_the_number_without_a_dash():
+    one, two = read(HAND), read(HAND.replace(u'#M-2020', u'#M2020').replace(u'TBL#,', u'TBL#24,'))
+    assert two.tourNo == u'20200501120000'
+    assert two.tablename == u'20200501120000 24'
+    assert (one.actions, one.players, one.totalpot, one.buyin) == (two.actions, two.players, two.totalpot, two.buyin)
+
+
+def test_a_whole_hand_that_does_not_say_who_was_dealt_cards():
+    one, two = read(HAND), read(HAND.replace(u'UTG+2 [ME] : Card dealt to a spot [4d Th]\n', u''))
+    assert (one.actions, one.players, one.totalpot, one.rake) == (two.actions, two.players, two.totalpot, two.rake)
+    with pytest.raises(FpdbHandPartial):                # neither cards nor the line that starts the hand
+        read(HAND.replace(u'UTG+2 [ME] : Card dealt to a spot [4d Th]\n', u'').replace(u'*** HOLE CARDS ***\n', u''))
