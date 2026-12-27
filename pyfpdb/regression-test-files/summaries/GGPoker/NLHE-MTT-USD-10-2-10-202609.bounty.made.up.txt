@@ -1,0 +1,8 @@
+Tournament #100000001, Test Bounty $22 [Turbo], Hold'em No Limit
+Buy-in: $10+$2+$10
+1000 Players
+Total Prize Pool: $20,000
+Tournament started 2026/09/01 04:00:00 
+22th : Hero, $1,234.5
+You finished the tournament in 22th place.
+You received a total of $1,234.5.
