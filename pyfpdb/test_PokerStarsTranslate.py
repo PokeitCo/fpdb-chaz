@@ -126,3 +126,46 @@ def test_unknown_lines_are_errors():
         assert raises(HAND % (line, '')), line
     for line in ("Lugar 1: Ana fez outra coisa", "Lugar 1: Bia desistiu antes Flop", "Lugar 1: Ana mostrou [7s 7d] e outra coisa"):
         assert raises(HAND % ('', line)), line
+
+OLD_GERMAN = u"""PokerStars Hand 100000000001: Turnier #200000001, $1.00+$0.10 USD Hold'em No Limit - Level I (10/20) - 06.09.2015 14:15:20 MEZ [06.09.2015 8:15:20 ET]
+Tisch '200000001 5' 9-max Platz #1 ist der Dealer
+Platz 1: Anna (3000 in Chips) setzt aus
+Platz 2: Bert (1500 in Chips) 
+Platz 3: Carl (3000 in Chips) 
+Bert: setzt Small Blind: 10
+Carl: setzt Big Blind: 20
+*** HOLE CARDS ***
+Carl  bekommt: [Kd Ad]
+Anna: passt 
+Bert: erhöht 1480 auf 1500 und ist All-in
+Carl: geht mit 1480
+*** FLOP *** [9s Kh Kc]
+*** TURN *** [9s Kh Kc] [3s]
+*** RIVER *** [9s Kh Kc 3s] [6d]
+*** SHOWDOWN ***
+Bert: zeigt [Tc Th] (Zwei Paare, Könige und Zehnen)
+Carl: zeigt [Kd Ad] (Drilling, Könige)
+Carl gewinnt 3000 aus dem  Pot
+Bert hat das Turnier auf Platz 87 beendet
+*** ZUSAMMENFASSUNG ***
+Pot gesamt: 3000 | Rake: 0 
+Board: [9s Kh Kc 3s 6d]
+Platz 1: Anna (Dealer) passt vor dem Flop (hat nicht gesetzt)
+Platz 2: Bert (Small Blind) zeigt [Tc Th] und verliert mit Zwei Paare, Könige und Zehnen
+Platz 3: Carl (Big Blind) zeigt [Kd Ad] und gewinnt (3000) mit Drilling, Könige"""
+
+
+def test_german_until_2015():
+    """No 'Nr.' before the number, and 'in Chips'"""
+    english = translate(OLD_GERMAN).split('\n')
+    assert english[0] == ("PokerStars Hand #100000000001: Tournament #200000001, $1.00+$0.10 USD Hold'em No Limit - Level I (10/20)"
+                          " - 2015/09/06 14:15:20 CET [2015/09/06 8:15:20 ET]")
+    assert english[2] == 'Seat 1: Anna (3000 in chips) is sitting out' and english[3] == 'Seat 2: Bert (1500 in chips)'
+    assert 'Bert: raises 1480 to 1500 and is all-in' in english
+    assert 'Carl collected 3000 from pot' in english
+    assert 'Bert finished the tournament in 87th place' in english
+    assert 'Total pot 3000 | Rake 0' in english
+
+
+def test_byte_order_mark():
+    assert translate('\ufeff' + OLD_GERMAN) == translate(OLD_GERMAN)

@@ -256,7 +256,7 @@ LANGUAGES = {
         'showed': r'ha mostrato', 'won': r'e ha vinto \({A}\) con', 'lost': r'e ha perso con',
     },
     'de': {
-        'seat': r'Platz', 'chips': r'Chips',
+        'seat': r'Platz', 'chips': r'(?:in )?Chips',
         'sitout': r'setzt aus', 'late': r'nicht in der Hand',
         'table': r'Tisch', 'button': r'Platz #{N} ist der Dealer',
         'total': r'Pot gesamt', 'rake': r'Rake', 'board': r'Board',
@@ -283,6 +283,7 @@ LANGUAGES = {
                     (r'gewinnt {A} aus dem Haupt ?-?Pot', 'collected {1} from main pot'),
                     (r'gewinnt {A} aus dem Side ?-?Pot(-\d+)?', 'collected {1} from side pot{2}'),
                     (r'beendet das Turnier auf Platz {R}\.?', 'finished the tournament in {1} place'),
+                    (r'hat das Turnier auf Platz {R}\.? beendet\.?', 'finished the tournament in {1} place'),
                     (r'hat das Turnier auf Platz {R}\.? beendet und erhält {A}\.?',
                                                      'finished the tournament in {1} place and received {2}.'),
                     (r'gewinnt das Turnier und erhält {A} - Herzlichen Glückwunsch!',
@@ -320,6 +321,8 @@ HEADERS = [
     ('fr', r'Main PokerStars(?P<ZOOM> Zoom)? n° ?(?P<HID>\d+) ?:'),
     ('it', r'Mano (?P<SITE>PokerStars|Sisal|Snai)(?P<ZOOM> Zoom)? n° ?(?P<HID>\d+):'),
     ('de', r'PokerStars(?P<ZOOM> Zoom)? Hand Nr\. (?P<HID>\d+):'),
+    # Until 2015 or so without 'Nr.'
+    ('de', r'PokerStars(?P<ZOOM> Zoom)? Hand (?P<HID>\d+):'),
 ]
 
 # Any of them, for PokerStars.re_Identify (which needs no group names)
@@ -410,7 +413,8 @@ class Language:
         self.re_Lost   = compiled(r'(,?) %s (?=\S)' % words['lost'])
 
 
-HEADERS   = [(language, re.compile(r'^\s*' + regex + r'\s*', re.UNICODE)) for (language, regex) in HEADERS]
+# A file can start with a byte order mark
+HEADERS   = [(language, re.compile('^[\\s\ufeff]*' + regex + r'\s*', re.UNICODE)) for (language, regex) in HEADERS]
 LANGUAGES = dict((language, Language(words)) for (language, words) in LANGUAGES.items())
 
 
