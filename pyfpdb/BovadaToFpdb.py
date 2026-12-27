@@ -92,7 +92,7 @@ class Bovada(HandHistoryConverter):
           (Ignition|Bovada|Bodog(\.com|\.eu|\sUK|\sCanada|88)?)\sHand\s\#C?(?P<HID>[0-9]+):?\s+
           ((?P<ZONE>Zone\sPoker\sID|TBL)\#(?P<TABLE>.+?)\s)?
           (?P<GAME>HOLDEM\sZone\sPoker|HOLDEM|OMAHA|OMAHA_HL|OMAHA\sH/L|7CARD|7CARD\sHiLo|OMAHA\sHiLo|7CARD_HL|HOLDEMZonePoker|OMAHAZonePoker|OMAHA\sHiLoZonePoker)\s+
-          (Tournament\s\#(M\-)?                # open paren of tournament info Tournament #2194767 TBL#1, 
+          (Tournament\s\#(M\-?)?               # open paren of tournament info Tournament #2194767 TBL#1, 
           (?P<TOURNO>\d+)\sTBL\#(?P<TABLENO>\d*),
           \s)?
           (?P<HU>1\son\s1\s)? 
@@ -206,7 +206,8 @@ class Bovada(HandHistoryConverter):
         m1 = self.re_Dealt.search(handText)
         m2 = self.re_Summary.split(handText)
         m3 = self.re_Hole_Third.split(handText)
-        if not m1 or len(m2)!=2 or len(m3)>3:
+        # Some whole hands don't say what was dealt to whom
+        if (not m1 and len(m3)!=3) or len(m2)!=2 or len(m3)>3:
             raise FpdbHandPartial("BovadaToFpdb.determineGameType: " + _("Partial hand history"))
         
         mg = m.groupdict()
