@@ -559,6 +559,8 @@ class HHC:
         self.site            = node.getAttribute("site")
         self.converter       = node.getAttribute("converter")
         self.summaryImporter = node.getAttribute("summaryImporter")
+        if not self.summaryImporter and self.converter == 'GGPokerToFpdb':
+            self.summaryImporter = 'GGPokerSummary'    # config files made before it existed don't have it
 
     def __str__(self):
         return "%s:\tconverter: '%s' summaryImporter: '%s'" % (self.site, self.converter, self.summaryImporter)
