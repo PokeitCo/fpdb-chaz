@@ -93,7 +93,7 @@ class Bovada(HandHistoryConverter):
           ((?P<ZONE>Zone\sPoker\sID|TBL)\#(?P<TABLE>.+?)\s)?
           (?P<GAME>HOLDEM\sZone\sPoker|HOLDEM|OMAHA|OMAHA_HL|OMAHA\sH/L|7CARD|7CARD\sHiLo|OMAHA\sHiLo|7CARD_HL|HOLDEMZonePoker|OMAHAZonePoker|OMAHA\sHiLoZonePoker)\s+
           (Tournament\s\#(M\-)?                # open paren of tournament info Tournament #2194767 TBL#1, 
-          (?P<TOURNO>\d+)\sTBL\#(?P<TABLENO>\d+),
+          (?P<TOURNO>\d+)\sTBL\#(?P<TABLENO>\d*),
           \s)?
           (?P<HU>1\son\s1\s)? 
           (?P<LIMIT>No\sLimit|Fixed\sLimit|Pot\sLimit|Turbo)?
@@ -330,7 +330,7 @@ class Bovada(HandHistoryConverter):
                             hand.buyin = 0
                             hand.fee = 0
             if key == 'TABLE':
-                if info.get('TABLENO'):
+                if info.get('TABLENO') is not None:      # some don't have the number of the table
                     hand.tablename = info.get('TABLENO')
                 elif info['ZONE'] and 'Zone' in info['ZONE']:
                     hand.tablename = info['ZONE'] + ' ' +info[key]
