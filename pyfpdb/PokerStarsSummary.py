@@ -186,7 +186,7 @@ class PokerStarsSummary(TourneySummary):
         (u"( *\\d+: .+ \\(.+\\)),",                                                u"\\1, "),
         (u"( *\\d+: .+ \\(.+\\), \\$[\\d.]+ [A-Z][A-Za-z\\d ]+ Ticket)",           u"\\1"),
         (u"(?P<START> *\\d+: .+ \\(.+\\), \\$)(?P<WON>\\d+|\\d{1,3}(?:\\.\\d{3})+),(?P<CENTS>\\d\\d) (?P<END>\\([\\d,]+%\\))", None),
-        (u"Terminou em (\\d+)\xba lugar(?: \\(eliminado na m\xe3o #\\d+\\))?\\.",        u"You finished in \\1th place."),
+        (u"Terminou em (\\d+)\xba lugar(?: \\(eliminado na m\xe3o #\\d+\\))?\\.(?:Voc\xea terminou o torneio\\.)*", u"You finished in \\1th place."),
         (u"(?:Voc\xea (?:terminou o torneio(?: \\(eliminado na m\xe3o #\\d+\\))?|ainda est\xe1 jogando neste torneio)\\.)+", u"You finished the tournament."),
         (u"Voc\xea fez (\\d+) re-entradas por um total de \\$([\\d.,]+)\\.",               u"You made \\1 re-entries for a total of $\\2."),
     )]
