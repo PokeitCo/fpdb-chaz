@@ -22,7 +22,8 @@ hand and every tournament summary is read, and only these count:
 
   a hand      that is read without an error and whose money adds up (points games, which have
               no betting, only have to be read)
-  a summary   that is read without an error and has a tournament number and a player
+  a summary   that is read without an error and has a tournament number and a player. A hand
+              that says what a player won in the tournament counts as one too
 
 Text exported by PokerTracker is left out: it says nothing about the site's own files.
 What is missing here is not proof that a site or game can't be read, only that no
@@ -122,6 +123,9 @@ class Reader(object):
                 game = self.site(hand.siteId)['games'].setdefault(hand.gametype['category'], {'cash': 0, 'tour': 0})
                 game[kind] += 1
                 tournament = tournament or kind == 'tour'
+                # partypoker says in the hand how a player finished
+                if kind == 'tour' and [r for r in hand.tourneyResults.values() if r[1]]:
+                    self.site(hand.siteId)['results'] += 1
         return tournament and converter.summaryInFile
 
     def summaries(self, site, path, text):

@@ -8968,6 +8968,14 @@ class Sql:
                                                  WHERE id=%s
         """
 
+        # A player who enters again finishes more than once: the best place stays
+        self.query['updateTourneysPlayerResult'] = """UPDATE TourneysPlayers
+                                                 SET rank = %s,
+                                                     winnings = COALESCE(%s, winnings),
+                                                     winningsCurrency = COALESCE(%s, winningsCurrency)
+                                                 WHERE id=%s AND (rank IS NULL OR rank > %s)
+        """
+
         self.query['updateTourneysPlayerBounties'] = """UPDATE TourneysPlayers
                                                  SET koCount = case when koCount is null then %s else koCount+%s end
                                                  WHERE id=%s

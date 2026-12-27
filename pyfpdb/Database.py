@@ -3711,6 +3711,16 @@ the player when they differ (lib/TourneyResults.php there).
                 updateDb = True
         if updateDb: self.commit()
     
+    def updateTourneyPlayerResults(self, hand):
+        """Stores the place and prize of players who finished in this hand, where the site writes that in the hand"""
+        if not hand.tourneyResults: return
+        self.replaceTypedResults(HandResults(hand))
+        cursor = self.get_cursor()
+        q = self.sql.query['updateTourneysPlayerResult'].replace('%s', self.sql.query['placeholder'])
+        for player, (rank, winnings, currency) in hand.tourneyResults.iteritems():
+            cursor.execute(q, (rank, winnings, currency, hand.tourneysPlayersIds[player], rank))
+        self.commit()
+
     def createOrUpdateTourneysPlayers(self, summary):
         tourneysPlayersIds, tplayers, inserts = {}, [], []
         cursor = self.get_cursor()
@@ -3779,6 +3789,19 @@ the player when they differ (lib/TourneyResults.php there).
             
     
 #end class Database
+
+class HandResults(object):
+    """The results in a hand, in the form of a TourneySummary that knows nothing else about the tournament"""
+    entries = prizepool = buyinCurrency = None
+    buyin = fee = rebuyCost = addOnCost = koBounty = 0
+    isRebuy = isAddOn = isKO = False
+
+    def __init__(self, hand):
+        self.siteId, self.tourNo, self.dbid_pids = hand.siteId, hand.tourNo, hand.dbid_pids
+        self.players = dict((player, [1]) for player in hand.tourneyResults)
+        self.ranks, self.winnings, self.winningsCurrency = [
+            dict((player, [result[i]]) for player, result in hand.tourneyResults.iteritems()) for i in range(3)]
+        self.rebuyCounts = self.addOnCounts = self.koCounts = dict((player, [None]) for player in hand.tourneyResults)
 
 if __name__=="__main__":
     c = Configuration.Config()
