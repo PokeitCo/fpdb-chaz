@@ -157,6 +157,7 @@ class Hand(object):
         self.collectees = {} # dict from player names to amounts collected (?)
         self.koCounts = {}
         self.endBounty = {}
+        self.tourneyResults = {} # dict from player names to (rank, winnings, currency), where the hand says how they finished
 
         # Sets of players
         self.folded = set()
@@ -348,8 +349,9 @@ class Hand(object):
         db.storeHandsStove(self.handsstove, doinsert)
         
     def updateTourneyResults(self, db):
-        """ Function to update Tourney Bounties if any"""
+        """ Function to update Tourney Bounties and results if any"""
         db.updateTourneyPlayerBounties(self)
+        db.updateTourneyPlayerResults(self)
 
     def updateHudCache(self, db, doinsert = False):
         """ Function to update the HudCache"""

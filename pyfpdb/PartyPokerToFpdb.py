@@ -230,6 +230,15 @@ class PartyPoker(HandHistoryConverter):
     re_Disconnected  = re.compile('Connection\sLost\sdue\sto\ssome\sreason\s?', re.MULTILINE)
     re_GameStartLine = re.compile('Game\s\#\d+\sstarts', re.MULTILINE)
     re_Rake        = re.compile(u'^Main Pot: .*?Rake: [%(LS)s]?(?P<RAKE>[%(NUM)s]+)' % substitutions, re.MULTILINE)
+    # 'Player Hero finished in 1 place and received $3 USD', 'Player Player8 finished in 4 169.'
+    re_Finished    = re.compile(u'^(?:Player )?(?P<PNAME>.+) finished in (?P<RANK>\d+(?:[ ,.]\d{3})*)(?P<PLACE> place)?'
+                                u'(?P<REST>.*)$', re.MULTILINE)
+    re_Received    = re.compile(u'^ and received (?P<CUR>[$\u20ac])(?P<AMT>[\d.,]+)(?: (?:%(LEGAL_ISO)s))?\.?$' % substitutions)
+    # The French room: 'Congratulations, Hero! You won \u20ac1.90 EUR.'
+    re_Winner      = re.compile(u'^Congratulations, (?P<PNAME>.+)! You won (?P<CUR>[$\u20ac])(?P<AMT>[\d.,]*\d)(?: (?:%(LEGAL_ISO)s))?\.?\s*$'
+                                % substitutions, re.MULTILINE)
+    re_Bounty      = re.compile(u'^(?P<PNAME>.+?) has knocked out .+ and won an? [$\u20ac](?P<AMT>[\d.,]*\d)(?: (?:%(LEGAL_ISO)s))? bounty prize'
+                                % substitutions, re.MULTILINE)
     re_emailedHand = re.compile(r'\*\*\sSummary\s\*\*')
 
     def allHandsAsList(self):
@@ -711,6 +720,47 @@ class PartyPoker(HandHistoryConverter):
                 # then has two lines. Both stay in the pot: it is no ante that nobody called.
                 hand.pot.addAntes(name, -Decimal(ante))
             posted.add(name)
+
+    def readTourneyResults(self, hand):
+        """Reads the place and prize of players who finished in this hand, and the bounties won.
+
+        partypoker has no tournament summaries. 'finished in 4.' means there was no prize. Older hands
+        have 'finished in 3 place.' and we haven't seen how they say what a 3rd place won, if they do"""
+        if hand.gametype['type'] != 'tour':
+            return
+        seated = set(p[1] for p in hand.players)
+        for m in self.re_Finished.finditer(hand.handText):
+            if m.group('PNAME') not in seated:
+                continue
+            rest, winnings, currency = m.group('REST').rstrip(), None, None
+            paid = self.re_Received.match(rest)
+            if paid:
+                winnings, currency = self.cents(paid.group('AMT')), self.currencies[paid.group('CUR')]
+            elif rest == '.' and not m.group('PLACE'):
+                winnings = 0
+                if hand.buyinCurrency in ('USD', 'EUR'):
+                    currency = hand.buyinCurrency
+            # Anything else, such as a ticket, is a place with a prize we don't know
+            hand.tourneyResults[m.group('PNAME')] = (int(re.sub('[ ,.]', '', m.group('RANK'))), winnings, currency)
+        m = self.re_Winner.search(hand.handText)
+        if m and m.group('PNAME') in seated:
+            rank = hand.tourneyResults.get(m.group('PNAME'), (1,))[0]
+            hand.tourneyResults[m.group('PNAME')] = (rank, self.cents(m.group('AMT')), self.currencies[m.group('CUR')])
+
+        won = {}
+        for m in self.re_Bounty.finditer(hand.handText):
+            if m.group('PNAME') in seated:
+                won[m.group('PNAME')] = won.get(m.group('PNAME'), 0) + self.cents(m.group('AMT'))
+        if won:
+            # The hand doesn't say what a bounty is at the start. In the tournaments seen it is 45% of
+            # the buy-in. It only has to be the same in every hand: what counts is bounty x number won
+            hand.isKO = True
+            hand.koBounty = hand.buyin * 45 / 100 or 100
+            for pname, amount in won.iteritems():
+                hand.koCounts[pname] = Decimal(amount) / hand.koBounty
+
+    def cents(self, amount):
+        return int(100 * Decimal(self.clearMoneyString(amount)))
 
     def readBlinds(self, hand):
         noSmallBlind = bool(self.re_NoSmallBlind.search(hand.handText))
