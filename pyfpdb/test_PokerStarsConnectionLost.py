@@ -68,3 +68,27 @@ def test_a_hand_told_once_is_not_touched():
     once = reader().toldOnce(FLOP)
     assert once != FLOP and once.count('posts big blind') == 1
     assert reader().toldOnce(once) == once
+
+
+def three_tellings():
+    """The connection is lost before the flop, and again on the turn: the third telling is the whole hand."""
+    start, end = TURN.index('Player3: posts small blind'), TURN.index('Player5 leaves the table')
+    cards = '[Jh 6h 5d 7c 8c 8h]'
+    rest = TURN[start:].replace(cards + ' ' + cards, '[Jh 6h 5d 7c 8c 8h Jh 6h 5d 7c 8c 8h] ' + cards)
+    return TURN[:end] + rest.replace('Dealt to Hero ' + cards, 'Dealt to Hero ' + cards + ' ' + cards, 1)
+
+
+def test_told_three_times():
+    assert three_tellings().count('posts small blind') == 3
+    one, two = reader().processHand(TURN), reader().processHand(three_tellings())
+    assert (one.actions, one.board, one.totalpot, one.rake) == (two.actions, two.board, two.totalpot, two.rake)
+    assert one.join_holecards('Hero', asList=True) == two.join_holecards('Hero', asList=True)
+
+
+def test_three_tellings_of_which_one_differs():
+    text = three_tellings()
+    for old, new in (('Player1: folds', 'Player1: calls $1'), ('Player3: bets $8', 'Player3: bets $9'),
+                     ('Dealt to Hero [Jh', 'Dealt to Hero [Jd')):
+        differs = text.replace(old, new, 1)
+        assert differs != text
+        assert reader().toldOnce(differs) == differs

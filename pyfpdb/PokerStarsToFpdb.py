@@ -196,6 +196,8 @@ class PokerStars(HandHistoryConverter):
     re_Board        = re.compile(r"\[(?P<CARDS>.+)\]")
     re_BadFlop      = re.compile(r"\*\*\* FLOP \*\*\* \[(?P<CARDS>\S\S( \S\S){3,})\]")
     re_SummaryBoard = re.compile(r"^Board \[(?P<FLOP>\S\S \S\S \S\S)", re.MULTILINE)
+    re_BadRiver     = re.compile(r"(?P<TOP>\*\*\* RIVER \*\*\* \[(?P<BOARD>\S\S \S\S \S\S \S\S)\] )\[(\S\S( \S\S){3,})?\]")
+    re_WholeBoard   = re.compile(r"^Board \[(?P<BOARD>\S\S \S\S \S\S \S\S) (?P<RIVER>\S\S)\]", re.MULTILINE)
     re_Board2       = re.compile(r"\[(?P<C1>\S\S)\] \[(\S\S)?(?P<C2>\S\S) (?P<C3>\S\S)\]")
     re_DateTime1     = re.compile("""(?P<Y>[0-9]{4})\/(?P<M>[0-9]{2})\/(?P<D>[0-9]{2})[\- ]+(?P<H>[0-9]+):(?P<MIN>[0-9]+):(?P<S>[0-9]+)(\s(?P<TZ>[A-Z]+)(?![A-Za-z]))?""", re.MULTILINE)
     re_DateTime2     = re.compile("""(?P<Y>[0-9]{4})\/(?P<M>[0-9]{2})\/(?P<D>[0-9]{2})[\- ]+(?P<H>[0-9]+):(?P<MIN>[0-9]+)""", re.MULTILINE)
@@ -225,7 +227,7 @@ class PokerStars(HandHistoryConverter):
     re_Told             = re.compile(r"^(?P<WHO>.+): (?P<WHAT>posts .+?|folds|checks|bets .+?|calls .+?|raises \S+ to .+?)[ \t]*$", re.MULTILINE)
     re_StreetCards      = re.compile(r"^(?P<NAME>\*\*\* (?:FLOP|TURN|RIVER) \*\*\*|Board) (?P<CARDS>\[.+\])[ \t]*$", re.MULTILINE)
     re_TwoBoards        = re.compile(r"^\*\*\* (FIRST|SECOND|THIRD) ", re.MULTILINE)
-    re_DealtAgain       = re.compile(r"^(?P<DEALT>Dealt to .+ (?P<CARDS>\[[^\[\]]+\])) (?P=CARDS)[ \t]*$", re.MULTILINE)
+    re_DealtAgain       = re.compile(r"^(?P<DEALT>Dealt to .+ )\[(?P<CARDS>[^\[\]]+?)(?: (?P=CARDS))*\] \[(?P=CARDS)\][ \t]*$", re.MULTILINE)
     re_TwoCards         = re.compile(r"^\*\*\* HOLE CARDS \*\*\*\s*^Dealt to .+ \[\S\S \S\S\]\s*$", re.MULTILINE)
     re_ShowdownAction   = re.compile(r"^%s: shows \[(?P<CARDS>.*)\]" % substitutions['PLYR'], re.MULTILINE)
     re_sitsOut          = re.compile("^%s sits out" %  substitutions['PLYR'], re.MULTILINE)
@@ -341,35 +343,39 @@ class PokerStars(HandHistoryConverter):
     def toldOnce(self, handText):
         """When the player's connection was lost, PokerStars can write what happened so far, and then the whole hand from the
         blinds on. The cards are added up: '*** TURN *** [3s 6d Tc 3s 6d Tc] [5h]'. This leaves the second telling, or the
-        text as it was when the two don't tell the same."""
+        text as it was when the two don't tell the same. A connection lost twice gives three tellings."""
         told = list(self.re_Told.finditer(handText))
         if not told or not told[0].group('WHAT').startswith('posts '):
             return handText
-        again = [i for i, m in enumerate(told) if m.group() == told[0].group()][-1]
+        starts = [i for i, m in enumerate(told) if m.group() == told[0].group()]
+        again = starts[-1]
         if again == 0:
             return handText
         def acts(ms):
             return [(m.group('WHO'), re.sub(r'^raises \S+ ', 'raises ', m.group('WHAT'))) for m in ms]
-        before, rest = handText[told[0].start():told[again].start()], handText[told[again].start():]
-        if '*** HOLE CARDS ***' not in before or acts(told[:again]) != acts(told[again:])[:again]:
+        before, rest = [handText[told[a].start():told[b].start()] for a, b in zip(starts, starts[1:])], handText[told[again].start():]
+        if '*** HOLE CARDS ***' not in before[0]:
             return handText
+        for a, b in zip(starts, starts[1:]):
+            if acts(told[a:b]) != acts(told[again:])[:b - a]:
+                return handText
         if self.re_TwoBoards.search(handText):
             return handText
         if '*** HOLE CARDS ***' not in rest:
             rest = re.sub(r'(?m)^Dealt to ', '*** HOLE CARDS ***\nDealt to ', rest, 1)
-        rest = self.re_DealtAgain.sub(r'\g<DEALT>', rest)
-        dealt = [[l.strip() for l in part.split('\n') if l.startswith('Dealt to ')][:1] for part in (before, rest)]
-        if dealt[0] != dealt[1]:
+        before, rest = [self.re_DealtAgain.sub(r'\g<DEALT>[\g<CARDS>]', part) for part in before], self.re_DealtAgain.sub(r'\g<DEALT>[\g<CARDS>]', rest)
+        dealt = [[l.strip() for l in part.split('\n') if l.startswith('Dealt to ')][:1] for part in before + [rest]]
+        if [d for d in dealt if d != dealt[0]]:
             return handText
 
         # The cards of each street are the last ones on its line, after those of the first telling and the streets before it
         def streets(text):
             return [(m.group('NAME'), re.findall(r'\[([^\[\]]+)\]', m.group('CARDS'))[-1].split())
                     for m in self.re_StreetCards.finditer(text) if m.group('NAME') != 'Board']
-        first, second = streets(before), streets(rest)
-        if second[:len(first)] != first or [s[0][4:-4] for s in second] != ['FLOP', 'TURN', 'RIVER'][:len(second)]:
+        first, second = [streets(part) for part in before], streets(rest)
+        if [f for f in first if second[:len(f)] != f] or [s[0][4:-4] for s in second] != ['FLOP', 'TURN', 'RIVER'][:len(second)]:
             return handText
-        shown, board = sum([s[1] for s in first], []), []
+        shown, board = sum([s[1] for f in first for s in f], []), []
         def cards(m):
             groups = [g.split() for g in re.findall(r'\[([^\[\]]+)\]', m.group('CARDS'))]
             if m.group('NAME') == 'Board':
@@ -729,6 +735,11 @@ class PokerStars(HandHistoryConverter):
         if m and board:
             flop, wrong = board.group('FLOP'), re.escape(m.group('CARDS'))
             hand.handText = re.sub(r"(\*\*\* (?:FLOP|TURN|RIVER) \*\*\* \[)" + wrong, r"\g<1>" + flop, hand.handText)
+
+        # Or they have the hero's cards, or nothing, as the river
+        m, board = self.re_BadRiver.search(hand.handText), self.re_WholeBoard.search(hand.handText)
+        if m and board and m.group('BOARD') == board.group('BOARD'):
+            hand.handText = hand.handText.replace(m.group(), '%s[%s]' % (m.group('TOP'), board.group('RIVER')))
 
         # PREFLOP = ** Dealing down cards **
         # This re fails if,  say, river is missing; then we don't get the ** that starts the river.
