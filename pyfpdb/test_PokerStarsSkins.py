@@ -165,6 +165,8 @@ SKINS = (
      {'type': 'tour', 'sb': '60', 'bb': '120', 'currency': 'T$'}, 'BetRivers', 38),
     (u"TigerGaming Hand #2000000015: Tournament #8000000015, $55+$5 USD Hold'em No Limit - Level VIII (700/1400) - 2024/09/26 15:13:14 ET",
      {'type': 'tour', 'sb': '700', 'bb': '1400', 'currency': 'T$'}, 'BetOnline', 19),
+    (u"Winamax Hand #2000000000000000016: Omaha Pot Limit (\u20ac5/\u20ac10 EUR) - 2026/03/02 5:06:07 UTC",
+     {'type': 'ring', 'category': 'omahahi', 'limitType': 'pl', 'sb': '5', 'bb': '10', 'currency': 'EUR'}, 'Winamax', 15),
 )
 
 
@@ -174,7 +176,7 @@ def test_rewritten_rooms():
     for header, expected, sitename, siteId in SKINS:
         assert PokerStarsToFpdb.PokerStars.re_Identify.search(header), header
         _check(toStars(header), expected, sitename, siteId)
-        assert siteId == 19 or (siteId, sitename) in [site[:2] for site in Database.Database.newSites]
+        assert siteId in (15, 19) or (siteId, sitename) in [site[:2] for site in Database.Database.newSites]
 
 
 def test_other_hands_are_left_alone():
@@ -195,3 +197,49 @@ def test_winnings():
     gross = toStars(head + u"A: bets $5\nB: calls $5\nA collected $10 from pot\n*** SUMMARY ***\n"
                     u"Total pot $9.50 | Rake $0.50\nSeat 1: A showed [As Ad] and won ($10) with a pair of Aces")
     assert u"A collected $9.50 from pot" in gross and u"won" not in gross
+
+
+WINAMAX = u"""Winamax Hand #2000000000000000016: Omaha Pot Limit (\u20ac5/\u20ac10 EUR) - 2026/03/02 5:06:07 UTC
+Table 'Test' 6-max Seat #3 is the button
+Seat 1: ...1234... (\u20ac1000 in chips)
+Seat 2: Player2 (\u20ac800 in chips)
+Seat 3: Player3 (\u20ac500.50 in chips)
+Player2: posts small blind \u20ac5
+...1234...: posts big blind \u20ac10
+*** HOLE CARDS ***
+Dealt to Player3 [7s 5d 4s 3d]
+Player3: raises \u20ac20 to \u20ac30
+Player2: folds
+...1234...: calls \u20ac20
+*** FLOP *** [5c 5s 6s] {Rake: \u20ac0}
+...1234...: checks
+Player3: bets \u20ac40
+...1234...: calls \u20ac40
+*** TURN *** [5c 5s 6s] [3h] {Rake: \u20ac0}
+...1234...: checks
+Player3: bets \u20ac100
+...1234...: calls \u20ac100
+*** RIVER *** [5c 5s 6s 3h] [2s] {Rake: \u20ac0}
+...1234...: checks
+Player3: bets \u20ac330.50 and is all-in
+...1234...: calls \u20ac330.50
+*** SHOW DOWN ***
+Player3: shows [7s 5d 4s 3d] (a full house, Fives full of Threes)
+...1234...: shows [As Ac Qh 9s] (a flush, Ace high)
+Player3 collected \u20ac1003 from pot
+*** SUMMARY ***
+Total pot \u20ac1006 | Rake \u20ac3
+Board [5c 5s 6s 3h 2s]
+Seat 1: ...1234... (big blind) showed [As Ac Qh 9s] and lost with a flush, Ace high
+Seat 2: Player2 (small blind) folded before Flop
+Seat 3: Player3 (button) showed [7s 5d 4s 3d] and won (\u20ac1003) with a full house, Fives full of Threes
+"""
+
+
+def test_winamax_in_this_layout():
+    here = Configuration.Config(file="HUD_config.test.xml")
+    here.get_site_id = lambda name: 15        # the test config doesn't list Winamax
+    hand = PokerStarsToFpdb.PokerStars(here, autostart=False, sitename='PokerStars').processHand(WINAMAX)
+    assert (str(hand.totalpot), str(hand.rake)) == ('1006.00', '3.00'), (hand.totalpot, hand.rake)
+    assert dict((name, str(won)) for name, won in hand.collectees.items()) == {'Player3': '1003'}, hand.collectees
+    assert [p[1] for p in hand.players] == ['...1234...', 'Player2', 'Player3']

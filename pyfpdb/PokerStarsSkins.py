@@ -34,6 +34,9 @@ returned as it is. The headers seen so far:
       amount tells them from GGPoker's. BetPlay is Colombian: its $ is the peso.
   Winning Poker Network Hand #N:  Hold'em No Limit ($10/$20 USD) - 2025/05/15 6:15:22 UTC
       Made by a hand grabber, from hands of the rooms WinningToFpdb reads.
+  Winamax Hand #N: Omaha Pot Limit (€5/€10 EUR) - 2026/04/07 5:06:07 UTC
+      Also rewritten by another program, with the rake on each street line. Winamax's own
+      hands start with 'Winamax Poker - ' and are read by WinamaxToFpdb.
   BetRivers Poker Hand #N: Tournament #N, $5.00 ($4.58 + $0.42), Hold'em No Limit Level II (60/120) - 2025/08/01 18:17 EDT
       The seat line marks the hero with '[hero]'. Cards that other players showed
       are also listed as if they had been dealt to the reader.
@@ -43,10 +46,10 @@ import re
 from decimal_wrapper import Decimal
 
 EVENBET = u'1WinPoker|BetPlay|PokerPlanets|StockPoker|Weplay'
-NAMES   = u'WinningPoker|ClubGG|PPPoker|Pokerrr2|BetRivers|EvenBet|' + EVENBET
+NAMES   = u'WinningPoker|Winamax|ClubGG|PPPoker|Pokerrr2|BetRivers|EvenBet|' + EVENBET
 
 # What PokerStarsToFpdb.re_Identify needs to know these hands by
-IDENTIFY = (u'(?:Winning\\sPoker\\sNetwork|WinningPoker|ClubGG|PPPoker|Pokerrr2|BetRivers(?:\\sPoker)?|EvenBet|' + EVENBET + u')\\sHand\\s\\#\\d+:'
+IDENTIFY = (u'(?:Winning\\sPoker\\sNetwork|WinningPoker|Winamax|ClubGG|PPPoker|Pokerrr2|BetRivers(?:\\sPoker)?|EvenBet|' + EVENBET + u')\\sHand\\s\\#\\d+:'
             u'|(?<!\\S)Poker\\sHand\\s\\#\\d+:\\s+[^\\n(]*\\([\\d.,]+\\s[$\u20ac]/')
 
 # (site name, site id) by the name in the header
@@ -55,6 +58,7 @@ SITES = {u'ClubGG'    : ('ClubGG', 34),
          u'Pokerrr2'  : ('Pokerrr2', 36),
          u'EvenBet'   : ('EvenBet', 37),
          u'BetRivers' : ('BetRivers', 38),
+         u'Winamax'   : ('Winamax', 15),
          u'WinningPoker' : ('WinningPoker', 24)}
 for name in EVENBET.split(u'|'):
     SITES[name] = SITES[u'EvenBet']
