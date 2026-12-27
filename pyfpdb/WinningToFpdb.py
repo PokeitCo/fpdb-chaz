@@ -196,7 +196,7 @@ class Winning(HandHistoryConverter):
     re_PlayerInfo1 = re.compile(u"""
         ^Seat\s(?P<SEAT>[0-9]+):\s
         (?P<PNAME>.*)\s
-        \((?P<CASH>[%(NUM)s]+)\)
+        \((?P<CASH>[%(NUM)s]+)\)(\s\(chop\sis\son\))?
         \.$
         """ % substitutions, 
         re.MULTILINE|re.VERBOSE
