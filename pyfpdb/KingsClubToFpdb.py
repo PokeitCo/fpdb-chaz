@@ -459,7 +459,9 @@ class KingsClub(HandHistoryConverter):
                            r"(\*\*\* 7TH STREET \*\*\*(?P<SEVENTH>.+))?", hand.handText,re.DOTALL)
         elif hand.gametype['base'] in ("stud"):
             arr = hand.handText.split('*** 3RD STREET ***')
-            if self.re_BringIn.search(arr[0]):
+            # The markers are one street behind when the cards are dealt before the first of them.
+            # The low card may complete at once, so there isn't always a bring-in
+            if self.re_BringIn.search(arr[0]) or self.re_HeroCards.search(arr[0]):
                 m =  re.search(r"(?P<THIRD>.+(?=\*\*\* 3RD STREET \*\*\*)|.+)"
                                r"(\*\*\* 3RD STREET \*\*\*(?P<FOURTH>.+(?=\*\*\* 4TH STREET \*\*\*)|.+))?"
                                r"(\*\*\* 4TH STREET \*\*\*(?P<FIFTH>.+(?=\*\*\* 5TH STREET \*\*\*)|.+))?"
