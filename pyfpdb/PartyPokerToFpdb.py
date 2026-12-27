@@ -117,6 +117,7 @@ class PartyPoker(HandHistoryConverter):
             \*{5}\sHand\sHistory\s(F|f)or\sGame\s(?P<HID>\w+)\s\*{5}(\s\((?P<SITE>Poker\sStars|PokerMaster|Party|IPoker|Pacific|WPN|PokerBros)\))?\s+
             (.+?\shas\sleft\sthe\stable\.\s+)*
             (Please\sstart\sthe\sgame\splay\sor\sin\s\d+\sminutes?\sthe\stable\swill\sclose\.\s+)*
+            (The\shigh\scard\sis\sthe\s\w+\sof\s\w+\.\s[^\n]{1,60}?\swins\sthe\sbutton\.\s+)?
             (.+?\sfinished\sin\s\d+\splace\.\s+)*
             ((?P<CURRENCY>[%(LS)s]))?\s*
             (
@@ -148,6 +149,7 @@ class PartyPoker(HandHistoryConverter):
     re_GameInfoTrny1     = re.compile(u"""
             \*{5}\sHand\sHistory\s(F|f)or\sGame\s(?P<HID>\w+)\s\*{5}\s+
             (Please\sstart\sthe\sgame\splay\sor\sin\s\d+\sminutes?\sthe\stable\swill\sclose\.\s+)*
+            (The\shigh\scard\sis\sthe\s\w+\sof\s\w+\.\s[^\n]{1,60}?\swins\sthe\sbutton\.\s+)?
             (?P<LIMIT>(NL|PL|FL|))\s*
             (?P<GAME>(Texas\sHold\'em|Hold\'?em|Omaha\sHi-Lo|Omaha(\sHi)?|7\sCard\sStud\sHi-Lo|7\sCard\sStud|Double\sHold\'em|Short\sDeck))\s+
             (?:(?P<BUYIN>[%(LS)s]?\s?[%(NUM)s]+)\s*(?P<BUYIN_CURRENCY>%(LEGAL_ISO)s)?\s*Buy-in\s+)?
@@ -166,6 +168,7 @@ class PartyPoker(HandHistoryConverter):
     re_GameInfoTrny2     = re.compile(u"""
             \*{5}\sHand\sHistory\s(F|f)or\sGame\s(?P<HID>\w+)\s\*{5}\s+
             (Please\sstart\sthe\sgame\splay\sor\sin\s\d+\sminutes?\sthe\stable\swill\sclose\.\s+)*
+            (The\shigh\scard\sis\sthe\s\w+\sof\s\w+\.\s[^\n]{1,60}?\swins\sthe\sbutton\.\s+)?
             (?P<LIMIT>(NL|PL|FL|))\s*
             (?P<GAME>(Texas\sHold\'em|Hold\'?em|Omaha\sHi-Lo|Omaha(\sHi)?|7\sCard\sStud\sHi-Lo|7\sCard\sStud|Double\sHold\'em|Short\sDeck))\s+
             (?:(?P<BUYIN>[%(LS)s]?\s?[%(NUM)s]+)\s*(?P<BUYIN_CURRENCY>%(LEGAL_ISO)s)?\s*Buy-in\s+)?
