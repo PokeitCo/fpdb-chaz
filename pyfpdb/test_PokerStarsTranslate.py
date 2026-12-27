@@ -169,3 +169,66 @@ def test_german_until_2015():
 
 def test_byte_order_mark():
     assert translate('\ufeff' + OLD_GERMAN) == translate(OLD_GERMAN)
+
+
+PORTUGUESE_STUD = u"""Mão PokerStars #100000000002: Torneio #200000002, $ 2.94+$ 0.36 USD 7 Card Stud Hi/Lo Limit - Nível I (75/150) - 2022/11/01 10:10:10 BRT [2022/11/01 9:10:10 ET]
+Mesa '200000002 3' 8-max
+Lugar 2: Ana (2985 em fichas) 
+Lugar 4: Bia (95 em fichas) 
+Lugar 5: Caio (5380 em fichas) 
+Ana: coloca ante 15
+Bia: coloca ante 15
+Caio: coloca ante 15
+*** 3º STREET ***
+Ana recebe [7s Th 6h]
+Bia recebe [9d]
+Caio recebe [4h]
+Caio: Sobe 20
+Ana: desiste 
+Bia: aumenta 55 para 75
+Caio: iguala 55
+*** 4º STREET ***
+Bia recebe [9d] [Qh]
+Caio recebe [4h] [2c]
+Bia: aposta 5 e está all-in
+Caio: iguala 5
+*** 5º STREET ***
+Bia recebe [9d Qh] [Ts]
+Caio recebe [4h 2c] [8s]
+*** 6º STREET ***
+Bia recebe [9d Qh Ts] [3s]
+Caio recebe [4h 2c 8s] [Kc]
+*** RIVER ***
+*** SHOW DOWN ***
+Bia: mostra [3d Td 9d Qh Ts 3s Jd] (HI: dois pares, Dez e Três)
+Caio: mostra [Kd 8c 4h 2c 8s Kc Kh] (HI: full house, Rei cheio de Oito)
+Caio recebeu 205 do pote
+Sem mão low
+Bia terminou o torneio
+*** SUMÁRIO ***
+Total pote 205 | comissão 0 
+Lugar 2: Ana desistiu no 3º Street (não apostou)
+Lugar 4: Bia mostrou [3d Td 9d Qh Ts 3s Jd] e perdeu com HI: dois pares, Dez e Três
+Lugar 5: Caio mostrou [Kd 8c 4h 2c 8s Kc Kh] e ganhou (205) com HI: full house, Rei cheio de Oito"""
+
+
+def test_portuguese_stud():
+    """Stud has no button in the table line, a bring-in and streets with a number"""
+    english = translate(PORTUGUESE_STUD).split('\n')
+    assert english[1] == "Table '200000002 3' 8-max "
+    assert [line for line in english if 'STREET' in line] == ['*** %s STREET ***' % n for n in ('3rd', '4th', '5th', '6th')]
+    assert 'Caio: brings in for 20' in english and 'Bia: raises 55 to 75' in english
+    assert 'Dealt to Caio [4h 2c] [8s]' in english
+    assert [line for line in english if line.startswith('Seat 2: Ana folded on the 3rd Street')]
+
+
+def test_untranslated_line_with_an_accent_is_a_parse_error():
+    """Any other error would stop the rest of the file"""
+    from Exceptions import FpdbParseError
+    import Configuration, PokerStarsToFpdb
+    hhc = PokerStarsToFpdb.PokerStars(Configuration.Config(file="HUD_config.test.xml"), autostart=False, sitename='PokerStars')
+    try:
+        hhc.processHand(PORTUGUESE_STUD.replace(u'3º STREET', u'9º STREET'))
+    except FpdbParseError:
+        return
+    assert False
