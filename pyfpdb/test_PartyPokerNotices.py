@@ -75,5 +75,7 @@ def test_an_unknown_player_or_text_is_still_refused():
 
 def test_a_notice_between_the_two_lines_of_the_header():
     plain = told(read(HAND))
-    noticed = HAND.replace(' *****\n', ' *****\nPlease start the game play or in 3 minutes the table will close.\n', 1)
-    assert noticed != HAND and told(read(noticed)) == plain
+    for notice in ('Please start the game play or in 3 minutes the table will close.',
+                   'The high card is the Seven of diamonds. Player2 wins the button.'):
+        noticed = HAND.replace(' *****\n', ' *****\n' + notice + '\n', 1)
+        assert noticed != HAND and told(read(noticed)) == plain
