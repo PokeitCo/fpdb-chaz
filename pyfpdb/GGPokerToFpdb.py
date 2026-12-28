@@ -205,6 +205,8 @@ class GGPoker(HandHistoryConverter):
     re_CollectPot2      = re.compile(r"^%(PLYR)s collected %(CUR)s(?P<POT>[,.\d]+)" %  substitutions, re.MULTILINE)
     re_CollectPot3      = re.compile(r"^%(PLYR)s: Receives Cashout \(%(CUR)s(?P<POT>[,.\d]+)\)" %  substitutions, re.MULTILINE)
     re_CollectPot4      = re.compile(r"^%(PLYR)s: Pays Cashout Risk \(%(CUR)s(?P<POT>[,.\d]+)\)" %  substitutions, re.MULTILINE)
+    #Player1: shows [Ac 8c] (a flush, Ace high)
+    re_ShowdownString   = re.compile(r"^%s: shows \[(?P<CARDS>[^\[\]]+)\] \((?P<STRING>.+)\)[ \t]*$" % substitutions['PLYR'], re.MULTILINE)
     re_CashedOut        = re.compile(r"(Chooses\sto\sEV\sCashout|Receives\sCashout)")
     re_WinningRankOne   = re.compile(u"^%(PLYR)s wins the tournament and receives %(CUR)s(?P<AMT>[,\.0-9]+) - congratulations!$" %  substitutions, re.MULTILINE)
     re_WinningRankOther = re.compile(u"^%(PLYR)s finished the tournament in (?P<RANK>[0-9]+)(st|nd|rd|th) place and received %(CUR)s(?P<AMT>[,.0-9]+)\.$" %  substitutions, re.MULTILINE)
@@ -378,6 +380,10 @@ class GGPoker(HandHistoryConverter):
         return near
 
     def readHandInfo(self, hand):
+        # Copied without the summary, which is only read when the pot adds up (getRake). In a cash game only the summary has the rake
+        if hand.gametype['type'] == 'tour' and '*** SUMMARY ***' not in hand.handText and self.re_CollectPot2.search(hand.handText):
+            hand.noSummary = True
+            hand.handText = hand.handText.rstrip() + '\n*** SUMMARY ***\n'
         #First check if partial
         if hand.handText.count('*** SUMMARY ***')!=1:
             raise FpdbHandPartial(_("Hand is not cleanly split into pre and post Summary"))
@@ -820,6 +826,12 @@ class GGPoker(HandHistoryConverter):
         in a walk the big blind 'collected' both blinds and there is no 'Uncalled
         bet' line. When the collected amounts add up to the hand's total pot, put
         back in the pot what fpdb returned as uncalled."""
+        if getattr(hand, 'noSummary', False):
+            # Nothing was cut off when the 'collected' lines are all that was put in, and the bounty for who is out is there
+            out = [p[1] for p in hand.players if hand.pot.committed.get(p[1]) == Decimal(p[2]) and p[1] not in hand.collectees]
+            bounty = not hand.koBounty or ' eliminati' in hand.handText
+            if hand.cashedOut or not hand.totalcollected or hand.totalpot != hand.totalcollected or (out and not bounty):
+                raise FpdbHandPartial(_("Hand is not cleanly split into pre and post Summary"))
         if (self.re_Ring.match(hand.handText) and hand.totalcollected > hand.totalpot
                 and 'Uncalled bet' not in hand.handText):
             m = self.re_TotalPot.search(hand.handText)
@@ -850,6 +862,9 @@ class GGPoker(HandHistoryConverter):
         pot.pots = pots
 
     def readShownCards(self,hand):                
+        if getattr(hand, 'noSummary', False):
+            for m in self.re_ShowdownString.finditer(hand.handText.split('\n*** ')[-2]):   # after the last street: before it, not all cards are out
+                hand.addShownCards(cards=m.group('CARDS').split(' '), player=m.group('PNAME'), string=m.group('STRING'))
         for m in self.re_ShownCards.finditer(hand.handText):
             if m.group('CARDS') is not None:
                 cards = m.group('CARDS')
