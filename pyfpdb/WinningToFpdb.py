@@ -343,6 +343,9 @@ class Winning(HandHistoryConverter):
         re.MULTILINE|re.VERBOSE
     )
     
+    #Player1 shows [Ac 8c] (a flush, Ace high [Ac 8c 7c 6c 4c])
+    re_ShowDown2 = re.compile(r"^%(PLYR)s:? shows \[(?P<CARDS>[^\[\]]+)\]( \((?P<STRING>.+)\))?\s*$" % substitutions, re.MULTILINE)
+    
     re_CollectPot1 = re.compile(r"""
         ^\*?Player\s%(PLYR)s\s
         (does\snot\sshow|shows|mucks)
@@ -637,6 +640,10 @@ class Winning(HandHistoryConverter):
             hand.tablename = 1
             
     def _readHandInfo2(self, hand):
+        # Copied without the summary, which is only read when the pot adds up (getRake)
+        if '*** SUMMARY ***' not in hand.handText and '*** SHOW DOWN ***' in hand.handText:
+            hand.noSummary = True
+            hand.handText = hand.handText.rstrip() + '\n*** SUMMARY ***\n'
         #First check if partial
         if hand.handText.count('*** SUMMARY ***')!=1:
             raise FpdbHandPartial(_("Hand is not cleanly split into pre and post Summary"))
@@ -1237,6 +1244,10 @@ class Winning(HandHistoryConverter):
                 hand.addShownCards(cards=cards, player=m.group('PNAME'), shown=shown, mucked=mucked, string=string)
     
     def _readShownCards2(self,hand):                
+        if getattr(hand, 'noSummary', False):
+            for m in self.re_ShowDown2.finditer(hand.handText[hand.handText.index('*** SHOW DOWN ***'):]):
+                hand.addShownCards(cards=m.group('CARDS').split(' '), player=m.group('PNAME'), shown=True, mucked=False,
+                                   string=m.group('STRING') and ' ' + m.group('STRING'))   # as from the summary
         for m in self.re_ShownCards2.finditer(hand.handText):
             if m.group('CARDS') is not None:
                 cards = m.group('CARDS')
@@ -1251,6 +1262,15 @@ class Winning(HandHistoryConverter):
 
                 #print "DEBUG: hand.addShownCards(%s, %s, %s, %s)" %(cards, m.group('PNAME'), shown, mucked)
                 hand.addShownCards(cards=cards, player=m.group('PNAME'), shown=shown, mucked=mucked, string=string)
+
+    def getRake(self, hand):
+        if getattr(hand, 'noSummary', False):
+            # Nothing else was cut off when the 'collected' lines and the rake shown with the pots are all that was put in
+            showdown = hand.handText[hand.handText.index('*** SHOW DOWN ***'):]
+            rake = sum(Decimal(self.clearMoneyString(m.group('RAKE'))) for m in self.re_Rake2.finditer(showdown))
+            if not hand.totalcollected or hand.totalpot != hand.totalcollected + rake:
+                raise FpdbHandPartial(_("Hand is not cleanly split into pre and post Summary"))
+        HandHistoryConverter.getRake(self, hand)
 
     @staticmethod
     def getTableTitleRe(type, table_name=None, tournament = None, table_number=None):
