@@ -85,6 +85,7 @@ class MergeSummary(TourneySummary):
     re_DateTimeHH = re.compile(r'(?P<Y>[0-9]{4})\/(?P<M>[0-9]{2})\/(?P<D>[0-9]{2})[\- ]+(?P<H>[0-9]+):(?P<MIN>[0-9]+):(?P<S>[0-9]+)', re.MULTILINE)
     re_turboHH    = re.compile(r'Turbo\s\-\s')
     
+    re_HTMLFinished = re.compile("Status\s+?</th>\s+?<td>Finished\s+?</td>")
     re_HTMLName = re.compile("Name\s+?</th>\s+?<td>(?P<NAME>.+?)\s+?</td>")
     re_HTMLGameType = re.compile("""Game Type\s+?</th>\s+?<td>(?P<LIMIT>Fixed Limit|No Limit|Pot Limit) (?P<GAME>Texas\sHoldem|Omaha|Omaha\sHiLo|2\-7\sLow\sTriple\sDraw|Badugi|Seven\sCard\sStud|Seven\sCard\sStud\sHiLo|Five\sCard\sStud|Razz|HORSE|HA|HO)\s+?</td>""")
     re_HTMLBuyIn = re.compile("Buy In\s+?</th>\s+?<td>(?P<BUYIN>[0-9,.]+)\s+?</td>")
@@ -94,6 +95,7 @@ class MergeSummary(TourneySummary):
     re_HTMLRebuy = re.compile("Rebuys\s+?</th>\s+?<td>(?P<REBUY>.+?)\s+?</td>")
     re_HTMLTourNo = re.compile("Game ID</th>\s+?<td>(?P<TOURNO>[0-9]+)-1</td>")
     re_HTMLPlayer = re.compile(u"""<tr>(<td align="center">)?\s+?(?P<RANK>\d+)</td>\s+?<td>(?P<PNAME>.+?)</td>\s+?<td>(?P<WINNINGS>.+?)</td>\s+?</tr>""")
+    re_HTMLPlayerSignedOut = re.compile(u"""<tr>\s*<td>(?P<RANK>\d+)</td>\s+?<td>(?P<PNAME>.+?)</td>\s+?<td>(?P<WINNINGS>\$[0-9,]+\.\d\d)</td>\s*</tr>""")
     #re_HTMLDetails = re.compile(u"""<p class="text">(?P<LABEL>.+?) : (?P<VALUE>.+?)</p>""")
     re_HTMLPrizepool = re.compile(u"""(Freeroll|Total) Prizepool\s+?</th>\s+?<td>(?P<PRIZEPOOL>[0-9,.]+)\s+?</td>""")
     re_HTMLStartTime = re.compile("Start Time\s+?</th>\s+?<td>(?P<STARTTIME>.+?)\s+?</td>")
@@ -309,6 +311,12 @@ class MergeSummary(TourneySummary):
         self.buyinCurrency = "USD"
         soup = BeautifulSoup(self.summaryText)
         tables = soup.findAll('table')
+        # A page saved while signed out starts with the form to sign in, and its rows look a bit different
+        signedOut = len(tables)>2 and 'name="username"' in str(tables[0]) and 'Game ID' in str(tables[1])
+        re_HTMLPlayer = self.re_HTMLPlayer
+        if signedOut:
+            tables.pop(0)
+            re_HTMLPlayer = self.re_HTMLPlayerSignedOut
         if len(tables)>1:
             table1 = BeautifulSoup(str(tables[0])).findAll('tr')
             table2 = BeautifulSoup(str(tables[1])).findAll('tr')
@@ -379,7 +387,7 @@ class MergeSummary(TourneySummary):
             
             self.currency = self.buyinCurrency
             for p in table2:
-                m = self.re_HTMLPlayer.search(str(p))
+                m = re_HTMLPlayer.search(str(p))
                 if m:
                     self.entries += 1
                     #print "DEBUG: rank: %s pname: %s won: %s" %(m.group('RANK'), m.group('PNAME'), m.group('WINNINGS'))
@@ -401,6 +409,24 @@ class MergeSummary(TourneySummary):
         if self.gametype['category'] is None:
             log.error(_("MergeSummary.parseSummaryFile: Could not parse summary file"))
             raise FpdbParseError           
+        if signedOut:
+            self.checkSignedOut(str(tables[0]), len([p for p in table2 if p.find('td')]))
+
+    def checkSignedOut(self, details, rows):
+        """Only the whole page of a tournament that has finished: all fields are there, and all prizes together are the prize pool.
+        What rebuys and add-ons cost isn't on the page, so there can't be any."""
+        none = [found and found.group(1).strip() == '0' for found in (self.re_HTMLRebuy.search(details), self.re_HTMLAddons.search(details))]
+        ranks = sorted(sum(self.ranks.values(), []))
+        complete = (self.re_HTMLFinished.search(details) and self.re_HTMLBuyIn.search(details) and self.re_HTMLFee.search(details)
+                    and self.re_HTMLPrizepool.search(details) and self.re_HTMLBounty.search(details) and self.re_HTMLName.search(details)
+                    and self.tourNo and self.startTime and all(none)
+                    and 'Five Card Stud' not in details     # games_html has another game for it
+                    and '</html>' in self.summaryText
+                    and self.entries > 0 and self.entries == rows and all(rank <= i + 1 for (i, rank) in enumerate(ranks))
+                    and sum(sum(won) for won in self.winnings.values()) == self.prizepool)
+        if not complete:
+            log.error(_("MergeSummary.checkSignedOut: not finished, or not all of the page: '%s'") % self.tourNo)
+            raise FpdbParseError
                 
     def convert_to_decimal(self, string):
         dec = self.clearMoneyString(string)
