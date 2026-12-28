@@ -919,6 +919,52 @@ class Winning(HandHistoryConverter):
                 hand.addBlind(a.group('PNAME'), 'big blind', a.group('SBBB'))
             else:
                 hand.addBlind(a.group('PNAME'), 'secondsb', a.group('SBBB'))
+                if self._smallBlindIsLive1(hand, a.group('PNAME'), Decimal(self.clearMoneyString(a.group('SBBB')))):
+                    self._blindToBet(hand, a.group('PNAME'))
+
+    def _isBlind(self, hand, player):
+        """Somebody who has a blind as well: what they call says nothing about the second post."""
+        return any(a[0] == player and a[1] in ('small blind', 'big blind') for a in hand.actions['BLINDSANTES'])
+
+    def _blindToBet(self, hand, player):
+        """What was posted as a dead small blind counts towards the bet."""
+        sb = Decimal(str(hand.sb))
+        hand.pot.common[player] -= sb
+        hand.pot.addMoney(player, sb)
+        hand.bets['BLINDSANTES'][player].remove(sb)
+        hand.bets['PREFLOP'][player].append(sb)
+
+    def _smallBlindIsLive1(self, hand, player, posted):
+        """'posts (5)' and then 'calls (5)' with a big blind of 10. Or 'posts (25)' and later 'raises (150)', when the next one in
+        'calls (175)' less what they had in already, not 150."""
+        if posted != Decimal(str(hand.sb)) or self._isBlind(hand, player) or len(self.re_Posts1.findall(hand.handText)) > 1:
+            return False
+        inside, raised = {}, None
+        for (name, kind, amount, allin) in hand.actions['BLINDSANTES']:
+            if kind in ('small blind', 'big blind'):
+                inside[name] = inside.get(name, 0) + amount
+            elif kind != 'ante' and name != player:
+                inside[name] = None     # not known how much of it counts
+        for action in self.re_Action1.finditer(hand.streets['PREFLOP'] or ''):
+            name, what = action.group('PNAME'), action.group('ATYPE')
+            if what in ('folds', 'checks'):
+                if name == player:
+                    return False
+                continue
+            if what not in ('calls', 'raises') or action.group('BET') is None:
+                return False
+            amount = Decimal(self.clearMoneyString(action.group('BET')))
+            if raised is not None:
+                before = inside.get(name, 0)
+                return what == 'calls' and before is not None and amount + before == raised + posted
+            if name == player:
+                if what == 'calls':
+                    return (all(v is not None for v in inside.values())
+                            and amount + posted == max(inside.values() + [Decimal(str(hand.bb))]))
+                raised = amount
+            elif inside.get(name, 0) is not None:
+                inside[name] = inside.get(name, 0) + amount
+        return False
                 
     def _readBlinds2(self, hand):
         liveBlind = True
@@ -933,18 +979,37 @@ class Winning(HandHistoryConverter):
         for a in self.re_PostBB2.finditer(hand.handText):
             hand.addBlind(a.group('PNAME'), 'big blind', a.group('BB'))
         for a in self.re_PostBoth2.finditer(hand.handText):
+            if Decimal(self.clearMoneyString(a.group('SBBB'))) == Decimal(str(hand.sb)) < Decimal(str(hand.bb)):
+                self._addSmallBlind2(hand, a.group('PNAME'), a.group('SBBB'))
+                continue
             hand.addBlind(a.group('PNAME'), 'both', self.clearMoneyString(a.group('SBBB')))
             if self._deadBlindIsLive2(hand, a.group('PNAME'), Decimal(self.clearMoneyString(a.group('SBBB')))):
-                sb = Decimal(str(hand.sb))
-                hand.pot.common[a.group('PNAME')] -= sb
-                hand.pot.addMoney(a.group('PNAME'), sb)
-                hand.bets['BLINDSANTES'][a.group('PNAME')].remove(sb)
-                hand.bets['PREFLOP'][a.group('PNAME')].append(sb)
+                self._blindToBet(hand, a.group('PNAME'))
         for a in self.re_Posts2.finditer(hand.handText):
             if Decimal(self.clearMoneyString(a.group('SBBB'))) == Decimal(hand.bb):
                 hand.addBlind(a.group('PNAME'), 'big blind', a.group('SBBB'))
             else:
-                hand.addBlind(a.group('PNAME'), 'secondsb', a.group('SBBB'))
+                self._addSmallBlind2(hand, a.group('PNAME'), a.group('SBBB'))
+
+    def _addSmallBlind2(self, hand, player, posted):
+        hand.addBlind(player, 'secondsb', posted)
+        if self._smallBlindIsLive2(hand, player, Decimal(self.clearMoneyString(posted))):
+            self._blindToBet(hand, player)
+
+    def _smallBlindIsLive2(self, hand, player, posted):
+        """'posts $15' at $15/$30 can count towards the bet: that player then 'calls $15', not $30, or 'raises $105 to $120'."""
+        bet = Decimal(str(hand.bb))
+        if posted != Decimal(str(hand.sb)) or self._isBlind(hand, player):
+            return False
+        for action in self.re_Action2.finditer(hand.streets['PREFLOP'] or ''):
+            if action.group('PNAME') == player:
+                if action.group('BETTO') is not None:
+                    return Decimal(self.clearMoneyString(action.group('BET'))) + posted == Decimal(self.clearMoneyString(action.group('BETTO')))
+                return (action.group('ATYPE') == ' calls' and 'all-in' not in action.group()
+                        and Decimal(self.clearMoneyString(action.group('BET'))) + posted == bet)
+            if action.group('BETTO') is not None:
+                bet = Decimal(self.clearMoneyString(action.group('BETTO')))
+        return False
 
     def _deadBlindIsLive2(self, hand, player, posted):
         """At some tables all of 'posts dead $150' counts towards the bet: after 'raises $375 to $375' that player 'calls $225', not $275.
@@ -1094,6 +1159,10 @@ class Winning(HandHistoryConverter):
                 # disconnected all in
                 if action.group('BET') == None:
                     amount = str(hand.stacks[player])
+                    told = re.search(r'^\*?Player %s shows.*?Bets: ([\d.,]+)\. Collects: ' % re.escape(player), hand.handText, re.MULTILINE)
+                    back = re.search(r'^Uncalled bet \([\d.,]+\) returned to %s\s*$' % re.escape(player), hand.handText, re.MULTILINE)
+                    if told and not back and Decimal(self.clearMoneyString(told.group(1))) == hand.pot.committed[player] + hand.pot.common[player]:
+                        continue    # nothing more went in than was there already
                 else:
                     amount = self.clearMoneyString(action.group('BET')).replace(u',', u'') #some sites have commas
                 Ai = Decimal(amount)
