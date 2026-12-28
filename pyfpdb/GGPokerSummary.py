@@ -28,7 +28,9 @@
   You received a total of $4.95.
 
 The buy-in is prize pool + fee + bounty: 2805 x (1.12 + 1.2) is the prize pool above.
-Lines in any other wording (re-entries, tickets, chips won in the first part of a
+Somebody who came in again: "You made 1 re-entries and received a total of $4.95.", the
+total of all entries. Each one costs what the first did, so they are stored as rebuys.
+Lines in any other wording (tickets, chips won in the first part of a
 Flip & Go) are an error, because no example has been seen yet.
 """
 
@@ -58,7 +60,7 @@ class GGPokerSummary(TourneySummary):
         \\s*Tournament\\sstarted\\s(?P<DATETIME>\\d{4}/\\d\\d/\\d\\d\\s\\d\\d?:\\d\\d:\\d\\d)\\s*\\n
         \\s*(?P<RANK>\\d+)(st|nd|rd|th)\\s:\\s(?P<PNAME>[^\\n]+),\\s([$\xa5][\\d.,]+|0\\schips)\\s*\\n
         \\s*You\\sfinished\\sthe\\stournament\\sin\\s(?P=RANK)(st|nd|rd|th)\\splace\\.\\s*\\n
-        \\s*You\\sreceived\\sa\\stotal\\sof\\s([$\xa5](?P<WINNINGS>\\d[\\d,]*(\\.\\d+)?)|0\\schips)\\.\\s*$""", re.VERBOSE)
+        \\s*You\\s(made\\s(?P<REENTRIES>\\d+)\\sre-entr(y|ies)\\sand\\s)?received\\sa\\stotal\\sof\\s([$\xa5](?P<WINNINGS>\\d[\\d,]*(\\.\\d+)?)|0\\schips)\\.\\s*$""", re.VERBOSE)
 
     codepage = ("utf8", "cp1252")
 
@@ -94,7 +96,11 @@ class GGPokerSummary(TourneySummary):
         self.startTime = HandHistoryConverter.changeTimezone(self.startTime, "ET", "UTC")
 
         self.hero = mg['PNAME']
-        self.addPlayer(int(mg['RANK']), self.hero, self.cents(mg['WINNINGS']), self.currency, None, None, None)
+        again = int(mg['REENTRIES'] or 0) or None
+        if again:
+            self.isReEntry = self.isRebuy = True
+            self.rebuyCost = self.buyin + self.fee
+        self.addPlayer(int(mg['RANK']), self.hero, self.cents(mg['WINNINGS']), self.currency, again, None, None)
 
     def cents(self, money):
         """'$0.047' is 4.7 cents: rounded, as the database counts in whole cents"""

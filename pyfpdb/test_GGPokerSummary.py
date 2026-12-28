@@ -79,3 +79,12 @@ def test_what_has_not_been_seen_is_an_error():
     assert refused(TEXT.replace(u'$1,234.5', u'5,000 chips'))
     assert refused(TEXT.replace(u"Hold'em No Limit", u'Another Game'))
     assert not refused(TEXT.replace(u'$1,234.5', u'0 chips'))
+
+
+def test_somebody_who_came_in_again():
+    text = TEXT.replace(u'You received', u'You made 2 re-entries and received')
+    s = read(text)
+    assert (s.isReEntry, s.isRebuy, s.rebuyCost, s.rebuyCounts) == (True, True, 2200, {'Hero': [2]})
+    assert (s.ranks, s.winnings) == ({'Hero': [22]}, {'Hero': [123450]})
+    s = read(TEXT)
+    assert (s.isReEntry, s.isRebuy, s.rebuyCost, s.rebuyCounts) == (False, False, 0, {'Hero': [None]})
