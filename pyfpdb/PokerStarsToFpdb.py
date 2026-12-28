@@ -235,6 +235,8 @@ class PokerStars(HandHistoryConverter):
     re_CollectPot       = re.compile(r"Seat (?P<SEAT>[0-9]+): %(PLYR)s %(BRKTS)s(collected|showed \[.*\] and (won|collected)) \(?%(CUR)s(?P<POT>[,.\d]+)\)?(, mucked| with.*|)" %  substitutions, re.MULTILINE)
     #Vinsand88 cashed out the hand for $2.19 | Cash Out Fee $0.02
     re_CollectPot2      = re.compile(r"^%(PLYR)s (collected|cashed out the hand for) %(CUR)s(?P<POT>[,.\d]+)" %  substitutions, re.MULTILINE)
+    #Player1: shows [Ac 8c] (a flush, Ace high)
+    re_ShowdownString   = re.compile(r"^%s: shows \[(?P<CARDS>[^\[\]]+)\] \((?P<STRING>.+)\)[ \t]*$" % substitutions['PLYR'], re.MULTILINE)
     re_CashedOut        = re.compile(r"cashed\sout\sthe\shand")
     re_WinningRankOne   = re.compile(u"^%(PLYR)s wins the tournament and receives %(CUR)s(?P<AMT>[,\.0-9]+) - congratulations!$" %  substitutions, re.MULTILINE)
     re_WinningRankOther = re.compile(u"^%(PLYR)s finished the tournament in (?P<RANK>[0-9]+)(st|nd|rd|th) place and received %(CUR)s(?P<AMT>[,.0-9]+)\.$" %  substitutions, re.MULTILINE)
@@ -544,6 +546,10 @@ class PokerStars(HandHistoryConverter):
         return HandHistoryConverter.changeTimezone(time, "UTC", "UTC")
 
     def readHandInfo(self, hand):
+        # Copied without the summary, which is only read when the pot adds up (getRake). In a cash game only the summary has the rake
+        if hand.gametype['type'] == 'tour' and '*** SUMMARY ***' not in hand.handText and self.re_CollectPot2.search(hand.handText):
+            hand.noSummary = True
+            hand.handText = hand.handText.rstrip() + '\n*** SUMMARY ***\n'
         #First check if partial
         if hand.handText.count('*** SUMMARY ***')!=1:
             raise FpdbHandPartial(_("Hand is not cleanly split into pre and post Summary"))
@@ -1022,6 +1028,9 @@ class PokerStars(HandHistoryConverter):
                 hand.rake = Decimal(m.group('RAKE'))
 
     def readShownCards(self,hand):
+        if getattr(hand, 'noSummary', False):
+            for m in self.re_ShowdownString.finditer(hand.handText.split('\n*** ')[-2]):   # after the last street: before it, not all cards are out
+                hand.addShownCards(cards=m.group('CARDS').split(' '), player=m.group('PNAME'), string=m.group('STRING'))
         if self.siteId == 26:
             re_RevealedCards = re.compile(r"^Dealt to %(PLYR)s(?: \[(?P<OLDCARDS>.+?)\])?( \[(?P<NEWCARDS>.+?)\])" % self.substitutions, re.MULTILINE)
             m = re_RevealedCards.finditer(hand.handText)
@@ -1044,6 +1053,15 @@ class PokerStars(HandHistoryConverter):
                 #print "DEBUG: hand.addShownCards(%s, %s, %s, %s)" %(cards, m.group('PNAME'), shown, mucked)
                 hand.addShownCards(cards=cards, player=m.group('PNAME'), shown=shown, mucked=mucked, string=string)
 
+
+    def getRake(self, hand):
+        if getattr(hand, 'noSummary', False):
+            # Nothing was cut off when the 'collected' lines are all that was put in, and the bounty for who is out is there
+            out = [p[1] for p in hand.players if hand.pot.committed.get(p[1]) == Decimal(p[2]) and p[1] not in hand.collectees]
+            bounty = not hand.koBounty or ' eliminati' in hand.handText
+            if hand.cashedOut or not hand.totalcollected or hand.totalpot != hand.totalcollected or (out and not bounty):
+                raise FpdbHandPartial(_("Hand is not cleanly split into pre and post Summary"))
+        HandHistoryConverter.getRake(self, hand)
 
     @staticmethod
     def getTableTitleRe(type, table_name=None, tournament = None, table_number=None):
