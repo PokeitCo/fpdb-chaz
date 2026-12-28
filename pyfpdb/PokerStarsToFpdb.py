@@ -1061,7 +1061,36 @@ class PokerStars(HandHistoryConverter):
             bounty = not hand.koBounty or ' eliminati' in hand.handText
             if hand.cashedOut or not hand.totalcollected or hand.totalpot != hand.totalcollected or (out and not bounty):
                 raise FpdbHandPartial(_("Hand is not cleanly split into pre and post Summary"))
+        if hand.rake is None and not hand.cashedOut and hand.gametype['buyinType'] not in ('tempest', 'showtime'):
+            rake, least = hand.totalpot - hand.totalcollected, 0
+            if hand.roundPenny:
+                least = -1 if hand.gametype['type'] == 'tour' else Decimal('-0.01')
+            if rake < least or rake > hand.totalpot / 4 and not hand.fastFold:      # it would be refused
+                self.convertedWalk(hand)
         HandHistoryConverter.getRake(self, hand)
+
+    def convertedWalk(self, hand):
+        """Converted hands where everybody folds to the big blind can lack the 'Uncalled bet' line: the winner 'collected' all that
+        was posted, their own blind too. The summary has the same, or only what they won, or nothing that is read. What they
+        collected is then the pot without what nobody called."""
+        pre, post = hand.handText.split('*** SUMMARY ***')
+        acts, took = hand.actions.get('PREFLOP'), list(self.re_CollectPot2.finditer(pre))
+        returned = [(k, v) for (k, v) in hand.pot.returned.items() if v > 0]
+        if (not acts or [a for a in acts if a[1] != 'folds'] or '*** FLOP ***' in pre or self.re_Uncalled.search(pre)
+                or len(took) != 1 or len(returned) != 1 or hand.totalpot <= 0):
+            return
+        (player, uncalled), folded = returned[0], [a[0] for a in acts]
+        posted = hand.totalpot + uncalled
+        won = posted - hand.pot.committed[player] - uncalled
+        said = [(m.group('PNAME').rstrip(), Decimal(self.clearMoneyString(m.group('POT')))) for m in self.re_CollectPot.finditer(post)]
+        total = self.re_Rake.search(post)
+        if (took[0].group('PNAME') != player or Decimal(self.clearMoneyString(took[0].group('POT'))) != posted or player in folded
+                or [k for (k, v) in hand.pot.committed.items() if v > 0 and k != player and k not in folded]
+                or said not in ([], [(player, posted)], [(player, won)])
+                or total and (Decimal(self.clearMoneyString(total.group('POT'))) not in (posted, hand.totalpot)
+                              or Decimal(self.clearMoneyString(total.group('RAKE'))) != 0)):
+            return
+        hand.collected, hand.collectees, hand.totalcollected = [[player, hand.totalpot]], {player: hand.totalpot}, hand.totalpot
 
     @staticmethod
     def getTableTitleRe(type, table_name=None, tournament = None, table_number=None):
