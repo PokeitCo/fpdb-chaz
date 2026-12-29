@@ -83,8 +83,9 @@ class PokerStarsSummary(TourneySummary):
                             'LS' : u"\$|\xe2\x82\xac|\u20AC||\£|\u20b9|\¥|Rs\.\s|" # legal currency symbols - Euro(cp1252, utf-8)
                     }
     
-    re_Identify = re.compile(u'((?P<SITE>PokerStars|Full\sTilt|Run\sIt\sOnce\sPoker)\sTournament\s\#\d+|<title>TOURNEYS:|PokerStars\sTorneio\s\#\d+,)')
+    re_Identify = re.compile(u'((?P<SITE>PokerStars|Full\sTilt|Run\sIt\sOnce\sPoker|Betfair)\sTournament\s\#\d+|<title>TOURNEYS:|PokerStars\sTorneio\s\#\d+,)')
     
+    re_Betfair = re.compile(u'^[\ufeff\\s]*Betfair\sTournament\s\#\d+,')
     re_TourNo = re.compile("\#(?P<TOURNO>[0-9]+),")    
     re_Header = re.compile("History\sRequest\s\-\s")
     re_emailHeader = re.compile("Delivered\-To\:\s")
@@ -213,7 +214,7 @@ class PokerStarsSummary(TourneySummary):
 
     @staticmethod
     def getSplitRe(self, head):
-        re_SplitTourneys = re.compile("(?:PokerStars|Full\sTilt|Run\sIt\sOnce\sPoker) (?:Tournament|Torneio) ")
+        re_SplitTourneys = re.compile("(?:PokerStars|Full\sTilt|Run\sIt\sOnce\sPoker) (?:Tournament|Torneio) |\n(?=Betfair Tournament \#)")   # Betfair keeps its name, for the site
         re_HTMLSplitTourneys = re.compile("tr id=\"row_\d+")
         m = re.search("<title>TOURNEYS:", head)
         if m != None:
@@ -445,6 +446,9 @@ class PokerStarsSummary(TourneySummary):
             re_Player = self.re_PlayerRIO 
         else:
             re_Player = self.re_PlayerStars
+        if self.re_Betfair.search(self.summaryText):
+            self.siteName = 'Betfair'     # on PokerStars' platform now, as in PokerStarsToFpdb
+            self.siteId = 7
 
         if 'TOURNO'    in mg: self.tourNo = mg['TOURNO']
         if 'LIMIT'     in mg and mg['LIMIT'] is not None:
