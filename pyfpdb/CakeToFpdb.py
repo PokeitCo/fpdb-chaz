@@ -105,6 +105,8 @@ class Cake(HandHistoryConverter):
 
     re_DateTime     = re.compile("""(?P<Y>[0-9]{4})[\/\-\.](?P<M>[0-9]{2})[\/\-\.](?P<D>[0-9]{2})[\- ]+(?P<H>[0-9]+):(?P<MIN>[0-9]+):(?P<S>[0-9]+)""", re.MULTILINE)
     re_PostSB       = re.compile(r"^%(PLYR)s: posts small blind %(CUR)s(?P<SB>%(NUM)s)(\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>%(NUM)s)\))?$" %  substitutions, re.MULTILINE)
+    re_NoLevel      = re.compile(r"^([^\n]*Hand#[^\n]+ T\d+ -- [^\n]+ -- )-1/-1/0( (?:NL|PL) )")
+    re_NoSB         = re.compile(r"^((?P<PNAME>[^\n]+): posts small blind )-1(?=\s*$)", re.MULTILINE)
     re_PostBB       = re.compile(r"^%(PLYR)s: posts big blind %(CUR)s(?P<BB>%(NUM)s)(\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>%(NUM)s)\))?$" %  substitutions, re.MULTILINE)
     re_Antes        = re.compile(r"^%(PLYR)s: posts ante of %(CUR)s(?P<ANTE>%(NUM)s)(\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>%(NUM)s)\))?" % substitutions, re.MULTILINE)
     re_BringIn      = re.compile(r"^%(PLYR)s: brings[- ]in( low|) for %(CUR)s(?P<BRINGIN>%(NUM)s)(\s\(EUR\s(%(CUR)s)?(?P<EUROVALUE>%(NUM)s)\))?" % substitutions, re.MULTILINE)
@@ -136,6 +138,41 @@ class Cake(HandHistoryConverter):
                 ["tour", "hold", "pl"],
                 ["tour", "hold", "fl"],
                ]
+
+    def processHand(self, handText):
+        told = self.firstLevel(handText)
+        hand = HandHistoryConverter.processHand(self, told)
+        if told != handText and hand.totalpot != hand.totalcollected:
+            log.error(_("CakeToFpdb.processHand: the first hand's small blind isn't half the big blind: '%s'") % handText[0:200])
+            raise FpdbParseError
+        return hand
+
+    def firstLevel(self, handText):
+        """The first hand of a tournament can have -1 for its blinds: '-1/-1/0 NL', 'posts small blind -1'.
+        The big blind is still told where it is posted. The small blind is half of it when the hand proves that:
+        by what its player calls, or when they fold by the pot, which processHand checks"""
+        small, big = list(self.re_PostSB.finditer(handText)), list(self.re_PostBB.finditer(handText))
+        if not self.re_NoLevel.search(handText) or len(small) + len(self.re_NoSB.findall(handText)) != 1 or len(big) != 1:
+            return handText
+        bb = Decimal(self.clearMoneyString(big[0].group('BB')))
+        if bb <= 0 or bb % 2 or (small and Decimal(self.clearMoneyString(small[0].group('SB'))) != bb / 2):
+            return handText
+        if not small and not self.provesSmallBlind(handText, bb):
+            return handText
+        handText = self.re_NoLevel.sub(ur'\g<1>0/%d/%d\g<2>' % (bb / 2, bb), handText)
+        return self.re_NoSB.sub(ur'\g<1>%d' % (bb / 2), handText)
+
+    def provesSmallBlind(self, handText, bb):
+        pname, top = self.re_NoSB.search(handText).group('PNAME'), bb
+        for m in self.re_Action.finditer(handText.split('*** FLOP ***')[0]):
+            bet = m.group('BET') and Decimal(self.clearMoneyString(m.group('BET')))
+            if m.group('PNAME') == pname:
+                return m.group('ATYPE') == ' folds' or (m.group('ATYPE') == ' calls' and top is not None and top - bet == bb / 2)
+            if m.group('ATYPE') == ' raises':
+                top = bet
+            elif m.group('ATYPE') == ' is all in':
+                top = None
+        return False
 
     def determineGameType(self, handText):
         info = {}
