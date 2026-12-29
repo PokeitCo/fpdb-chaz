@@ -52,6 +52,7 @@ class Betfair(HandHistoryConverter):
             log.debug("player_re: " + player_re)
             self.re_PostSB          = re.compile("^%s posts small blind \[\$?(?P<SB>[.0-9]+)" % player_re, re.MULTILINE)
             self.re_PostBB          = re.compile("^%s posts big blind \[\$?(?P<BB>[.0-9]+)" % player_re, re.MULTILINE)
+            self.re_PostDead        = re.compile("^%s posts big blind \+ dead \[\$?(?P<SBBB>[.0-9]+)" % player_re, re.MULTILINE)
             self.re_Antes           = re.compile("^%s antes asdf sadf sadf" % player_re, re.MULTILINE)
             self.re_BringIn         = re.compile("^%s antes asdf sadf sadf" % player_re, re.MULTILINE)
             self.re_PostBoth        = re.compile("^%s posts small \& big blinds \[\$?(?P<SBBB>[.0-9]+)" % player_re, re.MULTILINE)
@@ -137,15 +138,35 @@ class Betfair(HandHistoryConverter):
             hand.setCommunityCards(street, m.group('CARDS').split(', '))
 
     def readBlinds(self, hand):
-        try:
-            m = self.re_PostSB.search(hand.handText)
-            hand.addBlind(m.group('PNAME'), 'small blind', m.group('SB'))
-        except: # no small blind
+        small = list(self.re_PostSB.finditer(hand.handText))
+        if small:
+            hand.addBlind(small[0].group('PNAME'), 'small blind', small[0].group('SB'))
+        else: # no small blind
             hand.addBlind(None, None, None)
+        self.readReturningSmallBlinds(hand, small)
         for a in self.re_PostBB.finditer(hand.handText):
             hand.addBlind(a.group('PNAME'), 'big blind', a.group('BB'))
         for a in self.re_PostBoth.finditer(hand.handText):
             hand.addBlind(a.group('PNAME'), 'small & big blinds', a.group('SBBB'))
+        for a in self.re_PostDead.finditer(hand.handText):
+            # A returning player's big blind and dead small blind, written as one amount
+            if Decimal(a.group('SBBB')) != Decimal(hand.sb) + Decimal(hand.bb):
+                log.error(_("BetfairToFpdb.readBlinds: Unknown dead blind in hand '%s'") % hand.handid)
+                raise FpdbParseError
+            hand.addBlind(a.group('PNAME'), 'both', a.group('SBBB'))
+
+    def readReturningSmallBlinds(self, hand, small):
+        """Every small blind after the first is a returning player's, and dead"""
+        if len(small) < 2:
+            return
+        seats = dict((player[1], int(player[0])) for player in hand.players)
+        button = int(self.re_Button.search(hand.handText).group('BUTTON'))
+        order = [(seats[a.group('PNAME')] - button - 1) % 10 for a in small]
+        if order[0] != min(order) or [a for a in small[1:] if Decimal(a.group('SB')) != Decimal(hand.sb)]:
+            log.error(_("BetfairToFpdb.readBlinds: Unknown small blinds in hand '%s'") % hand.handid)
+            raise FpdbParseError
+        for a in small[1:]:
+            hand.addBlind(a.group('PNAME'), 'secondsb', a.group('SB'))
 
     def readAntes(self, hand):
         log.debug("reading antes")
