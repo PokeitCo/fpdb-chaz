@@ -35,10 +35,10 @@ class Pkr(HandHistoryConverter):
     siteId   = 13 # Needs to match id entry in Sites database
 
     mixes = { 'HORSE': 'horse', '8-Game': '8game', 'HOSE': 'hose'} # Legal mixed games
-    sym = {'USD': "\$", 'T$': "", 'play': "\$?", "EUR": u"\u20ac", "GBP": u"\£"} # ADD Euro, Sterling, etc HERE
+    sym = {'USD': "\$", 'T$': "", 'play': u"[$\u25cf]?", "EUR": u"\u20ac", "GBP": u"\£"} # ADD Euro, Sterling, etc HERE
     substitutions = {
                      'LEGAL_ISO' : "USD|EUR|GBP",    # legal ISO currency codes
-                            'LS' : u"\$|\xe2\x82\xac|\u20ac|\£|", # legal currency symbols - Euro(cp1252, utf-8)
+                            'LS' : u"\$|\xe2\x82\xac|\u20ac|\£|\u25cf|", # legal currency symbols - Euro(cp1252, utf-8), play money
                            'NUM' : u".,\d",
                     }
 
@@ -65,7 +65,7 @@ class Pkr(HandHistoryConverter):
           Game\sType:\s(?P<GAME>HOLD'EM|OMAHA|OMAHA\sHI/LO)\s
           Limit\sType:\s(?P<LIMIT>NO\sLIMIT|LIMIT|POT\sLIMIT)\s
           Table\sType:\s(RING|TOURNAMENT)\s
-          Money\sType:\s(?P<MONEY>PLAY\sMONEY|REAL\sMONEY|TOURNAMENT\sCHIPS|Real\smoney|Tournament\schips)\s
+          Money\sType:\s(?P<MONEY>PLAY\sMONEY|Play\smoney|REAL\sMONEY|TOURNAMENT\sCHIPS|Real\smoney|Tournament\schips)\s
           Blinds\sare\snow\s(?P<CURRENCY>%(LS)s|)?
           (?P<SB>[%(NUM)s]+)\s?/\s?(%(LS)s)?
           (?P<BB>[%(NUM)s]+)
@@ -154,6 +154,9 @@ class Pkr(HandHistoryConverter):
             info['bb'] = self.clearMoneyString(mg['BB'])
         if 'CURRENCY' in mg:
             if mg['MONEY'].upper() != 'PLAY MONEY':
+                if mg['CURRENCY'] == u'\u25cf':
+                    log.error(_("PkrToFpdb.determineGameType: Play money sign in a hand for '%s'") % mg['MONEY'])
+                    raise FpdbParseError
                 info['currency'] = self.currencies[mg['CURRENCY']]
             else:
                 info['currency'] = 'play'
