@@ -24,6 +24,7 @@ Bodog is Bovada now, and its own later files (BovadaToFpdb) have no names. This 
 - 'uncalled return $2.00' comes at the end, and the cards at the showdown can be told twice.
 - There is no rake: it is what went into the pot and nobody won.
 - The number of the button's seat can be missing.
+- 'posts the big blind $3.00 + dead small blind $1.00' is $3.00 in all.
 
 toStars() rewrites such a hand in PokerStars' layout. It raises NotUnderstood for a line it doesn't know.
 """
@@ -36,13 +37,14 @@ IDENTIFY = u'Bodog\\sHistory\\sfor\\sHand\\s\\#\\d+'
 MAX_RAKE = Decimal('0.1')      # of the pot. With more missing than that, a winner is
 AMT = u'\\$(?P<AMT>[\\d,]+(?:\\.\\d+)?)'
 re_Header  = re.compile(u"^[\ufeff\\s-]*Bodog History for Hand #(?P<HID>\\d+)[ \\t]*\\n"
-                        u"(?P<GAME>(?:Hold'em|Omaha|Omaha Hi/Lo) (?:No|Pot) Limit) \\((?P<SB>\\$[\\d,.]+)/(?P<BB>\\$[\\d,.]+)\\) - "
+                        u"(?P<GAME>(?:Hold'em|Omaha|Omaha Hi/Lo)(?: No| Pot)? Limit) \\((?P<SB>\\$[\\d,.]+)/(?P<BB>\\$[\\d,.]+)\\) - "
                         u"(?P<Y>\\d{4})-(?P<M>\\d\\d)-(?P<D>\\d\\d) (?P<TIME>\\d\\d:\\d\\d:\\d\\d)[ \\t]*\\n"
                         u"Table '(?P<TABLE>.+)' (?P<MAX>\\d+)-max Seat #(?P<BUTTON>\\d*) is the button[ \\t]*\\n")
 re_Seat    = re.compile(u'^Seat (?P<SEAT>\\d+): (?P<PNAME>.+) \\(' + AMT + u'\\)$')
 re_Street  = re.compile(u'^--- DEALING (?P<STREET>POCKETS|FLOP|TURN|RIVER)(?: \\[(?P<CARDS>[^\\]]+)\\])?$')
 re_Dealt   = re.compile(u'^ is dealt \\[(?P<CARDS>[^\\]]+)\\]$')
 re_Post    = re.compile(u'^: posts the (?P<WHAT>small blind|big blind) ' + AMT + u'$')
+re_Dead    = re.compile(u'^: posts the big blind ' + AMT + u' \\+ dead small blind \\$(?P<DEAD>[\\d,]+(?:\\.\\d+)?)$')
 re_Money   = re.compile(u'^: (?P<WHAT>calls|bets|goes all in|raises \\$[\\d,.]+ to) ' + AMT + u'$')
 re_Back    = re.compile(u'^: uncalled return ' + AMT + u'$')
 re_Shows   = re.compile(u'^: shows \\[(?P<CARDS>[^\\]]+)\\]$')
@@ -132,7 +134,8 @@ class Hand(object):
         for pname in sorted(self.seats, key=len, reverse=True):
             if line.startswith((pname + u': ', pname + u' is dealt ')):
                 return self.player(pname, line[len(pname):])
-        raise NotUnderstood(u'line %s' % line)
+        if not line.endswith(u': has left the table'):        # somebody who isn't in the hand
+            raise NotUnderstood(u'line %s' % line)
 
     def seat(self, m):
         pname = m.group('PNAME')
@@ -152,14 +155,14 @@ class Hand(object):
         self.board, self.street = self.board + new, {}
 
     def player(self, pname, rest):
-        for (pattern, read) in ((re_Dealt, self.dealt), (re_Post, self.post), (re_Money, self.money), (re_Back, self.back),
+        for (pattern, read) in ((re_Dealt, self.dealt), (re_Post, self.post), (re_Dead, self.dead), (re_Money, self.money), (re_Back, self.back),
                                 (re_Shows, self.showed), (re_Wins, self.wins)):
             m = pattern.match(rest)
             if m:
                 return read(pname, m)
         if rest in (u': folds', u': checks'):
             self.play.append(pname + rest)
-        elif rest != u': mucks':
+        elif rest not in (u': mucks', u': has left the table'):
             raise NotUnderstood(u'line PLAYER%s' % rest)
 
     def dealt(self, pname, m):
@@ -183,6 +186,17 @@ class Hand(object):
         if m.group('WHAT') == u'small blind':
             self.small = pname
         self.posts.append(u'%s: posts %s %s%s' % (pname, m.group('WHAT'), dollars(amount(m)), self.pay(pname, amount(m))))
+
+    def dead(self, pname, m):
+        """'posts the big blind $3.00 + dead small blind $1.00' is $3.00 in all, and $2.00 of it counts as a bet"""
+        if self.play:
+            raise NotUnderstood(u'a blind after the cards')
+        value, dead = amount(m), Decimal(m.group('DEAD').replace(u',', u''))
+        blinds = [paid for (name, paid) in self.street.items() if name != self.small]
+        if value - dead not in blinds or self.paid.get(self.small) != dead:
+            raise NotUnderstood(u'a dead small blind of %s with %s' % (dead, value))
+        self.posts.append(u'%s: posts small & big blinds %s%s' % (pname, dollars(value), self.pay(pname, value)))
+        self.street[pname] -= dead
 
     def money(self, pname, m):
         what, value = m.group('WHAT'), amount(m)

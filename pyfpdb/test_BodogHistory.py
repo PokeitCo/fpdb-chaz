@@ -92,3 +92,75 @@ def test_what_is_not_understood_is_not_read():
         assert old in HANDS[1]
         with pytest.raises(FpdbParseError):
             read(HANDS[1].replace(old, new))
+
+
+LIMIT = u"""------------------------------
+Bodog History for Hand #1900000005
+Hold'em Limit ($20.00/$40.00) - 2010-01-18 12:00:00
+Table 'TableName (max 6)' 6-max Seat #1 is the button
+Seat 1: Player1 ($800.00)
+Seat 4: Hero ($800.00)
+------------------------------
+NEW HAND
+Player1: posts the small blind $10.00
+Hero: posts the big blind $20.00
+--- DEALING POCKETS
+Hero is dealt [4d,Js]
+Player1: raises $20.00 to $40.00
+Hero: calls $20.00
+--- DEALING FLOP [Ks,8d,9s]
+Hero: checks
+Player1: bets $20.00
+Hero: folds
+Player1: uncalled return $20.00
+Player1: mucks
+Hand 1900000005:
+Player1: wins main pot($78.00)
+------------------------------"""
+
+DEAD = u"""------------------------------
+Bodog History for Hand #1900000006
+Omaha Pot Limit ($1.00/$2.00) - 2011-05-12 12:00:00
+Table 'TableName (max 6)' 6-max Seat #1 is the button
+Seat 1: Hero ($294.85)
+Seat 2: Player2 ($298.80)
+Seat 3: Player3 ($210.75)
+Seat 4: Player4 ($162.69)
+Seat 6: Player6 ($100.00)
+------------------------------
+NEW HAND
+Player2: posts the small blind $1.00
+Player3: posts the big blind $2.00
+Player6: posts the big blind $3.00 + dead small blind $1.00
+--- DEALING POCKETS
+Hero is dealt [Th,Ah,Qc,4h]
+Player4: folds
+Player4: has left the table
+Player5: has left the table
+Player6: raises $5.00 to $7.00
+Hero: calls $7.00
+Player2: folds
+Player3: folds
+--- DEALING FLOP [Ts,Qs,4s]
+Player6: checks
+Hero: bets $10.00
+Player6: folds
+Hero: uncalled return $10.00
+Hero: mucks
+Hand 1900000006:
+Hero: wins main pot($17.10)
+------------------------------"""
+
+
+def test_fixed_limit():
+    hand = read(LIMIT)
+    assert (hand.gametype['category'], hand.gametype['limitType'], hand.gametype['sb'], hand.gametype['bb']) == ('holdem', 'fl', '10.00', '20.00')
+    assert result(hand) == (Decimal('80'), Decimal('2'), {'Player1': Decimal('78')})
+
+
+def test_a_dead_small_blind_and_a_player_who_leaves():
+    hand = read(DEAD)
+    # blinds of 1 and 2, 1 dead and 7 from the player who posted, and Hero's 7
+    assert result(hand) == (Decimal('18'), Decimal('0.90'), {'Hero': Decimal('17.10')})
+    with pytest.raises(FpdbParseError):
+        read(DEAD.replace('$3.00 + dead small blind $1.00', '$2.00 + dead small blind $1.00'))
