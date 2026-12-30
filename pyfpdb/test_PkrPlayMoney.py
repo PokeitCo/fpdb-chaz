@@ -90,3 +90,4 @@ def test_dot_with_real_money_is_refused():
     except FpdbParseError:
         return
     assert False
+
