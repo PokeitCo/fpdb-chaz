@@ -1,0 +1,86 @@
+name: Parser guard
+
+# A merge to chazdazzle goes live by itself, so this looks at each pull request first:
+# a change to site parsers and test files that only reads text passes, anything else waits
+# until a reviewer of the environment parser-review presses "Approve" on the run's page.
+# The branch's rule asks for the job parser-guard.
+#
+# pull_request_target: GitHub takes this file and .github/guard from the live branch, never
+# from the pull request. Nothing of the pull request may be run, built or imported here.
+
+on:
+  pull_request_target:
+    branches: [chazdazzle]
+    types: [opened, synchronize, reopened, edited]
+
+concurrency:
+  group: parser-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      verdict: ${{ steps.look.outputs.verdict }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4.4.0
+        with:
+          ref: chazdazzle
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Look at what would change
+        id: look
+        env:
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git fetch -q origin "refs/pull/$NUMBER/head"
+          git cat-file -e "$HEAD_SHA^{commit}"
+          # The outcome of the merge, not only the branch: that is what goes live
+          if ! tree=$(git merge-tree --write-tree --no-messages HEAD "$HEAD_SHA"); then
+            echo "::error::This can't be merged as it is: bring the branch up to date first"
+            exit 1
+          fi
+          python3 .github/guard/look.py collect HEAD "$tree" "$RUNNER_TEMP/changed"
+          rc=0
+          # python:2.7.18-slim, because the parsers are Python 2.7
+          docker run --rm --network none --read-only -v "$PWD/.github/guard:/guard:ro" -v "$RUNNER_TEMP/changed:/changed:ro" \
+            python@sha256:6c1ffdff499e29ea663e6e67c9b6b9a3b401d554d2c9f061f9a45344e3992363 \
+            python -B /guard/look.py judge /changed > "$RUNNER_TEMP/found.txt" || rc=$?
+          { echo '```'; cat "$RUNNER_TEMP/found.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/found.txt"
+          case $rc in
+            0) echo "verdict=usual" >> "$GITHUB_OUTPUT" ;;
+            3) echo "verdict=ask" >> "$GITHUB_OUTPUT" ;;
+            *) exit 1 ;;
+          esac
+
+  ask:
+    needs: look
+    # Not for forks: a stranger can't make this ask
+    if: needs.look.outputs.verdict == 'ask' && github.event.pull_request.head.repo.full_name == github.repository
+    environment: parser-review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: echo "Approved by a reviewer"
+
+  parser-guard:
+    needs: [look, ask]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - env:
+          LOOK: ${{ needs.look.result }}
+          VERDICT: ${{ needs.look.outputs.verdict }}
+          ASK: ${{ needs.ask.result }}
+        run: |
+          echo "look: $LOOK, $VERDICT; ask: $ASK"
+          [ "$LOOK" = success ] || exit 1
+          [ "$VERDICT" = usual ] || { [ "$VERDICT" = ask ] && [ "$ASK" = success ]; }
