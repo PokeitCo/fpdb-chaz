@@ -1,0 +1,53 @@
+CoinPoker Hand #285478200175: NLH (600/1,200/180) 2026/12/02 18:26:44 MSK
+Tournament '₮5.50 Micro Master Asia' '132916' 7-max Seat #5 is the button
+Seat 1: Player1 (41,528.64 in chips)
+Seat 2: Player2 (49,227.41 in chips)
+Seat 3: Player3 (42,703.59 in chips)
+Seat 4: Player4 (40,095 in chips)
+Seat 5: Player5 (150,653.40 in chips)
+Seat 6: Player6 (78,536.49 in chips)
+Seat 7: Player7 (82.38 in chips)
+Player1: posts ante 180
+Player2: posts ante 180
+Player3: posts ante 180
+Player4: posts ante 180
+Player5: posts ante 180
+Player6: posts ante 180
+Player7: posts ante 82.38 ALLIN
+Player6: posts small blind 600
+Player7: posts big blind 1,200
+*** HOLE CARDS ***
+Dealt to Player1
+Dealt to Player2
+Dealt to Player3
+Dealt to Player4
+Dealt to Player5
+Dealt to Player6
+Dealt to Player7 [8h 2c]
+Player1: folds
+Player2: folds
+Player3: folds
+Player4: folds
+Player5: raises 1,800 to 2,400
+Player6: folds
+Player5: RETURN 1,800
+*** FLOP *** [Ts 5c Qs]
+*** TURN *** [Ts 5c Qs] [2s]
+*** RIVER *** [Ts 5c Qs 2s] [Js]
+*** SHOWDOWN ***
+Player5: shows [Tc 6c] (One Pair)
+Player5 collected 576.66 from pot
+Player5: shows [Tc 6c] (One Pair)
+Player5 collected 1,785.72 from pot
+Player7: shows [8h 2c] (One Pair)
+*** SUMMARY ***
+Total pot 2,362.38
+Board [ Ts 5c Qs 2s Js ]
+Game ended: 2026/12/02 18:27:35 MSK
+Seat 1: Player1 folded before Flop (didn't bet)
+Seat 2: Player2 folded before Flop (didn't bet)
+Seat 3: Player3 folded before Flop (didn't bet)
+Seat 4: Player4 folded before Flop (didn't bet)
+Seat 5: Player5 showed [Tc 6c] and won (2,362.38) with One Pair
+Seat 6: Player6 folded before Flop (didn't bet)
+Seat 7: Player7 showed [8h 2c] and lost with One Pair

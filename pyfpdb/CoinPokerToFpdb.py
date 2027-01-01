@@ -140,6 +140,7 @@ class CoinPoker(PokerStars):
     re_Chips    = re.compile(u'\u20ae(?=[\\d,.])')
     re_BigNumber = re.compile(u'(?<![\\w.])\\d\\.\\d+e\\+\\d\\d(?!\\w)')
     re_Blinds   = re.compile(u'^posts (auto )?(?P<TYPE>small blind|big blind|straddle)(?P<DEAD> \\(dead\\))? (?P<AMT>[,.\\d]+)')
+    re_AnteAllIn = re.compile(u'^posts (the )?ante [,.\\d]+ (ALLIN|and is all-in)$')
     re_DeadSmall = re.compile(u'^posts small blind \\(dead\\) and big blind (?P<AMT>[,.\\d]+)')
     # A seat line with the player's number, and the times some texts add to each line
     re_NumberedSeat = re.compile(u'^Seat \\d+: (?P<PNAME>.+) (?P<NUMBER>\\(\\d{5,9}\\)) \\([\u20ae$\u20ac]?[,.\\d]+ in chips', re.MULTILINE)
@@ -283,6 +284,7 @@ class CoinPoker(PokerStars):
         """Rewrite the lines CoinPoker words its own way. ALLIN is a bet, a call or
         a raise, so this keeps count of what each player has put in on the street."""
         out, players, street, last, summary, autos = [], [], {}, Decimal(0), False, {}
+        broke = set()   # who went all-in with the ante
         for line in lines:
             if summary or self.re_TableLine.match(line):
                 out.append(self.re_Chips.sub(money, line) if summary else line)
@@ -314,6 +316,10 @@ class CoinPoker(PokerStars):
                 autos[pname] = self.amount(self.re_Blinds.match(act))
             elif act.startswith(u'mucks hand ['):
                 act = u'mucks hand'
+            if self.re_AnteAllIn.match(act):
+                broke.add(pname)
+            elif pname in broke and act.startswith(u'posts '):
+                continue   # the client writes the whole blind for them too, but no chips are left to post
             m = self.re_Blinds.match(act)
             if m:
                 act = u'posts %s %s' % (m.group('TYPE'), m.group('AMT'))
