@@ -244,3 +244,52 @@ def test_a_returned_ante_is_not_the_uncalled_bet():
     hand = converter().processHand(RETURNED_ANTE)
     assert (str(hand.totalpot), str(hand.rake)) == ('20.00', '0.00')
     assert str(hand.collectees['Bob']) == '20.00'
+
+
+# Cid is all-in with the ante. The client still gives the whole blind: chips nobody has, that aren't in the pots
+ANTE_ALL_IN = u"""CoinPoker Hand #70000100001: NLH (600/1,200/180) 2026/12/02 18:26:44 MSK
+Tournament '\u20ae5.50 Made Up' '100001' 7-max Seat #1 is the button
+Seat 1: Ann (50,000 in chips)
+Seat 2: Bob (40,000 in chips)
+Seat 3: Cid (82.38 in chips)
+Ann: posts ante 180
+Bob: posts ante 180
+Cid: posts ante 82.38 ALLIN
+Bob: posts small blind 600
+Cid: posts big blind 1,200
+*** HOLE CARDS ***
+Dealt to Ann
+Dealt to Bob
+Dealt to Cid [8h 2c]
+Ann: raises 1,800 to 2,400
+Bob: folds
+Ann: RETURN 1,800
+*** FLOP *** [Ts 5c Qs]
+*** TURN *** [Ts 5c Qs] [2s]
+*** RIVER *** [Ts 5c Qs 2s] [Js]
+*** SHOWDOWN ***
+Ann: shows [Tc 6c] (One Pair)
+Ann collected 247.14 from pot
+Ann: shows [Tc 6c] (One Pair)
+Ann collected 1,395.24 from pot
+Cid: shows [8h 2c] (One Pair)
+*** SUMMARY ***
+Total pot 1,642.38
+Board [ Ts 5c Qs 2s Js ]
+Game ended: 2026/12/02 18:27:35 MSK
+Seat 1: Ann showed [Tc 6c] and won (1,642.38) with One Pair
+Seat 2: Bob folded before Flop (didn't bet)
+Seat 3: Cid showed [8h 2c] and lost with One Pair
+"""
+
+
+def test_no_blind_from_a_player_who_is_all_in_with_the_ante():
+    config.get_site_id = lambda name: 0
+    small = ANTE_ALL_IN.replace(u'Bob: posts small blind 600\nCid: posts big blind 1,200',
+                                u'Cid: posts small blind 600\nBob: posts big blind 1,200') \
+        .replace(u'RETURN 1,800', u'RETURN 1,200').replace(u'1,395.24', u'2,595.24').replace(u'1,642.38', u'2,842.38')
+    for (text, pot, blind) in ((ANTE_ALL_IN, '1642.38', 'small blind'), (small, '2842.38', 'big blind')):
+        hand = converter().processHand(text)
+        assert (str(hand.totalpot), str(hand.rake), str(hand.collectees['Ann'])) == (pot, '0.00', pot)
+        posts = [(act[0], act[1]) for act in hand.actions['BLINDSANTES'] if act[1] != 'ante']
+        assert posts == [('Bob', blind)]
